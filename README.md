@@ -9,14 +9,12 @@ with TypeScript declarations.
 
 ## Quick start
 
-Run `bun pm pack` in the zlog checkout. Install the resulting archive in your app.
-
 ```sh
-bun add /path/to/zlog-0.1.0.tgz
+npm install @suveshmoza/zlog
 ```
 
 ```js
-import { createLogger } from 'zlog';
+import { createLogger } from '@suveshmoza/zlog';
 
 const log = createLogger();
 log.info('Listening on port %d', 3000);
@@ -41,13 +39,13 @@ zlog writes to the native console by default. Use `console` options to customize
 color, or theme. For plain labels, pass `{ console: { prefix: 'label', color: false } }` to
 `createLogger()`.
 
-Pass `reporters` to choose the output. Use `createConsoleReporter()` from `zlog/console` for labels,
-`createFancyReporter()` from `zlog/fancy` for icons, or `createJsonReporter()` from `zlog/json` for
-one JSON record per line.
+Pass `reporters` to choose the output. Use `createConsoleReporter()` from `@suveshmoza/zlog/console`
+for labels, `createFancyReporter()` from `@suveshmoza/zlog/fancy` for icons, or `createJsonReporter()`
+from `@suveshmoza/zlog/json` for one JSON record per line.
 
 ```js
-import { createLogger } from 'zlog';
-import { createJsonReporter } from 'zlog/json';
+import { createLogger } from '@suveshmoza/zlog';
+import { createJsonReporter } from '@suveshmoza/zlog/json';
 
 const log = createLogger({ reporters: [createJsonReporter()] });
 log.info('Job finished', { jobId: 'j17' });
@@ -57,8 +55,8 @@ A custom reporter receives a read-only record with `level`, `timestamp`, `args`,
 `context`. See runnable examples of custom reporters, console themes, and environment checks.
 [Examples](examples/)
 
-For browsers without a bundler, map `zlog` to the served `dist/index.js` and each reporter subpath
-to its matching file in `dist/`. [Import maps](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script/type/importmap)
+For browsers without a bundler, map `@suveshmoza/zlog` to the served `dist/index.js` and each reporter
+subpath to its matching file in `dist/`. [Import maps](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script/type/importmap)
 
 ## Development
 

@@ -3,10 +3,11 @@
 ## Project Structure
 
 zlog is a dependency-free TypeScript logger for Node.js 22+, Bun, and evergreen browsers.
-`src/index.ts` defines the logger and its public types. The `zlog/console`, `zlog/fancy`, and
-`zlog/json` entry points live in `src/`. Shared console formatting and color detection live
-alongside them. Unit tests live in `test/`, runnable examples in `examples/`, and performance
-comparisons in `benchmark/`. `scripts/build.ts` generates ESM and type declarations in `dist/`.
+`src/index.ts` defines the logger and its public types. The `@suveshmoza/zlog/console`,
+`@suveshmoza/zlog/fancy`, and `@suveshmoza/zlog/json` entry points live in `src/`. Shared console
+formatting and color detection live alongside them. Unit tests live in `test/`, runnable examples
+in `examples/`, and performance comparisons in `benchmark/`. `scripts/build.ts` generates ESM and
+type declarations in `dist/`.
 
 ## Build, Test, and Development
 

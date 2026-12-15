@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "zlog",
+      "name": "@suveshmoza/zlog",
       "devDependencies": {
         "@logtape/logtape": "2.4.3",
         "@types/bun": "^1.4.5",

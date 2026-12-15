@@ -1,5 +1,5 @@
 {
-    "name": "zlog",
+    "name": "@suveshmoza/zlog",
     "version": "0.1.0",
     "description": "A small, dependency-free logger for Node.js, Bun, and browsers",
     "keywords": [
@@ -55,6 +55,9 @@
                 "default": "./dist/json.js"
             }
         }
+    },
+    "publishConfig": {
+        "access": "public"
     },
     "scripts": {
         "build": "bun scripts/build.ts",
