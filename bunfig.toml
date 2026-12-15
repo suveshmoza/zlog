@@ -1,0 +1,14 @@
+[fmt]
+tabWidth = 4
+semi = true
+sortImports = true
+sortPackageJson = true
+singleQuote = true
+jsdoc = true
+
+[lint.rules]
+"curly" = "error"
+"eqeqeq" = "error"
+"logical-assignment-operators" = "error"
+"no-array-constructor" = "error"
+"no-implicit-coercion" = "error"

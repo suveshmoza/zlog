@@ -1,0 +1,72 @@
+{
+    "name": "zlog",
+    "version": "0.1.0",
+    "description": "A small, dependency-free logger for Node.js, Bun, and browsers",
+    "keywords": [
+        "browser",
+        "bun",
+        "logger",
+        "logging",
+        "nodejs",
+        "structured-logging",
+        "typescript"
+    ],
+    "homepage": "https://github.com/suveshmoza/zlog#readme",
+    "bugs": {
+        "url": "https://github.com/suveshmoza/zlog/issues"
+    },
+    "author": {
+        "name": "Suvesh Moza",
+        "url": "https://github.com/suveshmoza"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/suveshmoza/zlog.git"
+    },
+    "files": [
+        "dist/*.js",
+        "dist/*.d.ts"
+    ],
+    "type": "module",
+    "sideEffects": false,
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "import": {
+                "types": "./dist/index.d.ts",
+                "default": "./dist/index.js"
+            }
+        },
+        "./console": {
+            "import": {
+                "types": "./dist/console.d.ts",
+                "default": "./dist/console.js"
+            }
+        },
+        "./fancy": {
+            "import": {
+                "types": "./dist/fancy.d.ts",
+                "default": "./dist/fancy.js"
+            }
+        },
+        "./json": {
+            "import": {
+                "types": "./dist/json.d.ts",
+                "default": "./dist/json.js"
+            }
+        }
+    },
+    "scripts": {
+        "build": "bun scripts/build.ts",
+        "prepack": "bun run build",
+        "verify": "bun check && bun lint && bun fmt --check && bun test && bun run build"
+    },
+    "devDependencies": {
+        "@types/bun": "^1.4.5",
+        "@types/node": "22"
+    },
+    "engines": {
+        "node": ">=22"
+    },
+    "packageManager": "bun@1.4.5-canary.20261214.1"
+}
