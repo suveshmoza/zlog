@@ -59,11 +59,20 @@
     "scripts": {
         "build": "bun scripts/build.ts",
         "prepack": "bun run build",
-        "verify": "bun check && bun lint && bun fmt --check && bun test && bun run build"
+        "check:size": "bun run build && bun benchmark/size.ts",
+        "verify": "bun check && bun lint && bun fmt --check && bun test && bun run check:size",
+        "benchmark": "bun run build && bun benchmark/compare.ts"
     },
     "devDependencies": {
+        "@logtape/logtape": "2.4.3",
         "@types/bun": "^1.4.5",
-        "@types/node": "22"
+        "@types/debug": "4.1.13",
+        "@types/node": "22",
+        "consola": "3.4.2",
+        "debug": "4.4.3",
+        "loglevel": "1.9.2",
+        "pino": "10.4.0",
+        "tslog": "5.5.1"
     },
     "engines": {
         "node": ">=22"

@@ -5,8 +5,8 @@
 zlog is a dependency-free TypeScript logger for Node.js 22+, Bun, and evergreen browsers.
 `src/index.ts` defines the logger and its public types. The `zlog/console`, `zlog/fancy`, and
 `zlog/json` entry points live in `src/`. Shared console formatting and color detection live
-alongside them. Unit tests live in `test/`. `scripts/build.ts` generates ESM and type declarations
-in `dist/`.
+alongside them. Unit tests live in `test/`, runnable examples in `examples/`, and performance
+comparisons in `benchmark/`. `scripts/build.ts` generates ESM and type declarations in `dist/`.
 
 ## Build, Test, and Development
 
@@ -14,8 +14,12 @@ Use the Bun version pinned in `package.json` and run commands from the repositor
 
 - `bun install --frozen-lockfile` installs development dependencies from `bun.lock`.
 - `bun run build` generates the publishable files in `dist/`.
+- `bun examples/basic.ts` runs a usage example directly from source.
 - `bun test` runs the test suite. Use `bun test test/console.test.ts` for a focused run.
-- `bun run verify` runs type checking, linting, formatting checks, tests, and the build.
+- `bun run verify` runs type checking, linting, formatting checks, tests, and the 3 KiB gzip
+  budget check for the main entry point.
+- `bun run benchmark` compares logging performance on Node.js, Bun, and headless Chrome. Use
+  `--runtime bun` to select one runtime and `--output FILE_STEM` to write a separate report.
 
 ## Coding Style and Naming
 
@@ -32,7 +36,7 @@ depend on environment variables. Coverage reports are optional (`bun test --cove
 
 ## Commits and Pull Requests
 
-Use Conventional Commits with a short, imperative subject, such as `feat: add JSON output`
+Use Conventional Commits with a short, imperative subject, such as `feat: add usage examples`
 or `fix(console): preserve argument formatting`. The scope is optional.
 
 Keep each commit focused on one logical change, including its tests and docs. If independent

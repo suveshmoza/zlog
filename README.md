@@ -149,11 +149,26 @@ encoded record as a string without the trailing newline. Errors retain their mes
 and enumerable fields where present. Bigints become decimal strings and circular references become
 `"[Circular]"`.
 
+## Examples
+
+Run these standalone scripts from the repository root. Bun loads the TypeScript source directly.
+
+| Example                                               | Run                                  |
+| ----------------------------------------------------- | ------------------------------------ |
+| [Console formatting](examples/basic.ts)               | `bun examples/basic.ts`              |
+| [Levels and labels](examples/levels.ts)               | `bun examples/levels.ts`             |
+| [Child scopes and context](examples/child-loggers.ts) | `bun examples/child-loggers.ts`      |
+| [Custom reporters](examples/custom-reporters.ts)      | `bun examples/custom-reporters.ts`   |
+| [Fancy console output](examples/fancy-reporter.ts)    | `bun examples/fancy-reporter.ts`     |
+| [Custom console theme](examples/themed-console.ts)    | `bun examples/themed-console.ts`     |
+| [Custom environment](examples/custom-environment.ts)  | `bun examples/custom-environment.ts` |
+| [Structured JSON](examples/json-output.ts)            | `bun examples/json-output.ts`        |
+
 ## Development
 
 Use the [Bun canary build] pinned in `package.json`, or another release with `bun build --dts`.
-Bun type-checks the library and tests. It builds portable JavaScript and TypeScript declarations
-into `dist/`. Install the development type packages with `bun install`.
+Bun type-checks the library, tests, benchmarks, and examples. It builds portable JavaScript and
+TypeScript declarations into `dist/`. Install the development type packages with `bun install`.
 
 [Bun canary build]: https://bun.com/docs/installation#canary-builds
 
@@ -165,5 +180,18 @@ bun test
 bun run build
 ```
 
-Run `bun run verify` to run the checks, tests, and build. Run `bun fmt` to apply the project's
-four-space, 100-column formatting settings.
+Run `bun run verify` to run the checks, tests, and the 3 KiB gzip size check. Run `bun fmt` to apply
+the project's four-space, 100-column formatting settings.
+
+## Benchmarks
+
+Run `bun install --frozen-lockfile --ignore-scripts`, then `bun run benchmark` to compare the
+built package on Node, Bun, and headless Chrome. Set `NODE_BINARY` or `CHROME_PATH`, or pass
+`--node PATH` or `--chrome PATH`, to select a runtime binary. Use `--runtime node`, `--runtime bun`,
+or `--runtime chrome` to run one target and `--output FILE_STEM` to keep a separate report.
+
+The same libraries run on all three targets: zlog, Consola, Pino, loglevel, debug, LogTape, and
+tslog. The suite measures filtered calls, console handoff, and JSON serialization with in-memory
+sinks where supported. It verifies record delivery and reports the median duration across repeated
+measurements.
+[Results and methodology](benchmark/results.md) · [Raw samples](benchmark/results.json)

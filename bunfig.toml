@@ -5,6 +5,7 @@ sortImports = true
 sortPackageJson = true
 singleQuote = true
 jsdoc = true
+ignorePatterns = ["benchmark/results.md", "benchmark/results.json"]
 
 [lint.rules]
 "curly" = "error"
