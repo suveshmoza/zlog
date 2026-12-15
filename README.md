@@ -75,3 +75,5 @@ and package size.
 
 Try `bun examples/basic.ts` from the repo root. For performance comparisons and reproduction
 commands, see the [benchmark results](benchmark/results.md).
+
+[Contributing guide](contributing.md)

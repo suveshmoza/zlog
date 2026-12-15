@@ -1,0 +1,35 @@
+# Contributing to zlog
+
+## Set up
+
+This project uses `bun>=v1.4.5`. For the full development checks, use a build that supports
+`bun lint` and `bun build --dts`, such as the Bun v1.5.0 canary.
+
+From the repository root, run `bun install --frozen-lockfile`.
+
+The install enables the pre-commit hook when Git has no hook path configured. If you used
+`--ignore-scripts`, run `bun run prepare` to enable it. The hook lints and formats staged files
+and type-checks the project.
+
+## Make and verify a change
+
+- Edit the library in `src/`. Update the docs or runnable scripts in `examples/` when usage changes.
+- Use strict TypeScript and native ESM. Use `kebab-case` for multiword filenames. Run `bun fmt` to apply the
+  repository's formatting rules.
+- Add regression coverage in `test/<feature>.test.ts` when behavior changes. Use `bun:test` and
+  `node:assert/strict`, and name tests for the behavior they verify.
+
+Run `bun test test/console.test.ts` for a focused check. Before opening a pull request, run
+`bun run verify` for type checking, lint, formatting, tests, the build, and the 3 KiB gzip budget
+for the main entry point.
+
+For performance changes, use the reproduction commands in the [benchmark guide](benchmark/results.md).
+
+## Commits and pull requests
+
+Use Conventional Commits, such as `fix(console): preserve format substitutions`. Keep each commit
+focused on one logical change. Use `git add -p` when unrelated changes touch the same file, then
+review `git diff --staged`.
+
+In the pull request, explain the problem, the change, and how you verified it. Link any related
+issue and include sample output if the change affects console formatting.
