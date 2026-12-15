@@ -166,7 +166,7 @@ Run these standalone scripts from the repository root. Bun loads the TypeScript 
 
 ## Development
 
-Use the [Bun canary build] pinned in `package.json`, or another release with `bun build --dts`.
+Use a [Bun canary build] with `bun lint` and `bun build --dts`, or a release that supports both.
 Bun type-checks the library, tests, benchmarks, and examples. It builds portable JavaScript and
 TypeScript declarations into `dist/`. Install the development type packages with `bun install`.
 
@@ -182,6 +182,14 @@ bun run build
 
 Run `bun run verify` to run the checks, tests, and the 3 KiB gzip size check. Run `bun fmt` to apply
 the project's four-space, 100-column formatting settings.
+
+### Git hooks
+
+`bun install` enables the pre-commit hook in a Git checkout and respects existing `core.hooksPath`
+settings. If you installed with `--ignore-scripts`, run `bun run prepare` to enable the hook.
+
+The hook fixes lint and formatting issues in staged files, then type-checks the working tree.
+If a partially staged file needs a fix, Bun stops the commit so you can stage the intended changes.
 
 ## Benchmarks
 
