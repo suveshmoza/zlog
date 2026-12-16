@@ -1,3 +1,10 @@
+import { rmSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
+const root = new URL('../', import.meta.url);
+// Remove old hashed chunks so repeated builds do not ship unused files.
+rmSync(new URL('dist', root), { recursive: true, force: true });
+
 const build = Bun.spawnSync(
     [
         process.execPath,
@@ -8,11 +15,12 @@ const build = Bun.spawnSync(
         'src/json.ts',
         '--target=browser',
         '--outdir=dist',
+        '--splitting',
         '--dts',
         '--minify-whitespace',
         '--minify-syntax',
     ],
-    { stdout: 'inherit', stderr: 'inherit' },
+    { cwd: fileURLToPath(root), stdout: 'inherit', stderr: 'inherit' },
 );
 
 process.exitCode = build.exitCode;
