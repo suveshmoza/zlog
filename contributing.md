@@ -20,8 +20,7 @@ and type-checks the project.
   `node:assert/strict`, and name tests for the behavior they verify.
 
 Run `bun test test/console.test.ts` for a focused check. Before opening a pull request, run
-`bun run verify` for type checking, lint, formatting, tests, the build, and the 3 KiB gzip budget
-for the main entry point.
+`bun run verify` for type checking, lint, formatting, tests, and the build.
 
 For performance changes, use the reproduction commands in the [benchmark guide](benchmark/results.md).
 

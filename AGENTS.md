@@ -17,8 +17,7 @@ Use the Bun version pinned in `package.json` and run commands from the repositor
 - `bun run build` generates the publishable files in `dist/`.
 - `bun examples/basic.ts` runs a usage example directly from source.
 - `bun test` runs the test suite. Use `bun test test/console.test.ts` for a focused run.
-- `bun run verify` runs type checking, linting, formatting checks, tests, and the 3 KiB gzip
-  budget check for the main entry point.
+- `bun run verify` runs type checking, linting, formatting checks, tests, and the build.
 - `bun run benchmark` compares logging performance on Node.js, Bun, and headless Chrome. Use
   `--runtime bun` to select one runtime and `--output FILE_STEM` to write a separate report.
 

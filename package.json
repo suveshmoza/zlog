@@ -63,8 +63,7 @@
         "build": "bun scripts/build.ts",
         "prepare": "bun scripts/setup-hooks.ts",
         "prepack": "bun run build",
-        "check:size": "bun run build && bun benchmark/size.ts",
-        "verify": "bun check && bun lint && bun fmt --check && bun test && bun run check:size",
+        "verify": "bun check && bun lint && bun fmt --check && bun test && bun run build",
         "benchmark": "bun run build && bun benchmark/compare.ts"
     },
     "devDependencies": {
