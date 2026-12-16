@@ -2,3 +2,4 @@ node_modules/
 dist/
 /.zlog-bench-*/
 /*.tgz
+.DS_Store
