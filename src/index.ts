@@ -1,5 +1,7 @@
 import { createPrefixedConsoleReporter } from './console-reporter.js';
+import { directWriters, type Emit } from './direct.js';
 
+// Inline these positions in the method guards so filtered calls can be elided.
 const thresholdLevels = ['trace', 'debug', 'info', 'warn', 'error'] as const;
 type ThresholdLevel = (typeof thresholdLevels)[number];
 
@@ -89,13 +91,8 @@ export interface ConsoleTarget {
     error?(...logArguments: unknown[]): void;
 }
 
-interface LoggerState {
-    thresholdIndex: number;
-    reporters: readonly Reporter[];
-    onReporterError: LoggerOptions['onReporterError'];
-}
-
 const silentLevelIndex = thresholdLevels.length;
+
 export function createLogger(options: LoggerOptions = {}): Logger {
     const {
         level = 'info',
@@ -145,12 +142,10 @@ export function createLogger(options: LoggerOptions = {}): Logger {
         reporterSnapshot.push(reporter);
     }
 
-    const state = {
+    return createFamily(
         thresholdIndex,
-        reporters: reporterSnapshot,
-        onReporterError,
-    };
-    return buildLogger(state);
+        createEmitter(reporterSnapshot, onReporterError),
+    );
 }
 
 function getThresholdLevelIndex(level: ThresholdLevel): number {
@@ -172,38 +167,36 @@ function getThresholdIndex(level: LogThreshold): number {
     return getThresholdLevelIndex(level);
 }
 
-function createLogMethod(
-    state: LoggerState,
-    level: LogLevel,
-    scope: string | undefined,
-    context: LogContext | undefined,
-): Logger['info'] {
-    const levelIndex = getLogLevelIndex(level);
-    const { reporters, onReporterError } = state;
-    const reporterCount = reporters.length;
-
-    return (...logArguments) => {
-        if (levelIndex < state.thresholdIndex) {
-            return;
+function createEmitter(
+    reporters: readonly Reporter[],
+    onReporterError: LoggerOptions['onReporterError'],
+): Emit | undefined {
+    if (reporters.length === 0) {
+        return undefined;
+    }
+    if (reporters.length === 1 && !onReporterError) {
+        const write = directWriters.get(reporters[0]!);
+        if (write) {
+            return (level, args, scope, context) => {
+                try {
+                    write(level, args, scope, context);
+                } catch {
+                    // Isolate failures just like the general reporter path.
+                }
+            };
         }
-        if (reporterCount === 0) {
-            return;
-        }
+    }
 
+    return (level, args, scope, context) => {
         const record: LogRecord = {
             level,
             timestamp: Date.now(),
-            args: logArguments,
+            args,
             scope,
             context,
         };
-        for (
-            let reporterIndex = 0;
-            reporterIndex < reporterCount;
-            reporterIndex++
-        ) {
-            // The private snapshot has exactly reporterCount callable entries.
-            const reporter = reporters[reporterIndex]!;
+        for (let index = 0; index < reporters.length; index++) {
+            const reporter = reporters[index]!;
             try {
                 reporter(record);
             } catch (error) {
@@ -234,52 +227,78 @@ function mergeContext(
     throw new TypeError('Logger context must be an object');
 }
 
-function buildLogger(
-    state: LoggerState,
-    scope?: string,
-    context?: LogContext,
-): Logger {
-    const info = createLogMethod(state, 'info', scope, context);
-
-    return {
-        get level() {
-            // The silent threshold is one index past the last log level.
-            return thresholdLevels[state.thresholdIndex] ?? 'silent';
+function createFamily(thresholdIndex: number, emit: Emit | undefined): Logger {
+    // Share the level accessors and emitter across children. Each child's methods
+    // close over its metadata together, so detached calls need no receiver.
+    const state = { thresholdIndex };
+    const level = {
+        enumerable: true,
+        configurable: true,
+        get: () => thresholdLevels[state.thresholdIndex] ?? 'silent',
+        set(value: LogThreshold) {
+            state.thresholdIndex = getThresholdIndex(value);
         },
-        set level(level) {
-            state.thresholdIndex = getThresholdIndex(level);
-        },
-        isEnabled(level) {
-            const levelIndex = getLogLevelIndex(level);
-            if (levelIndex < state.thresholdIndex) {
-                return false;
-            }
-            return state.reporters.length > 0;
-        },
-        child({ scope: name, context: fields } = {}) {
-            let childScope = scope;
-            if (name !== undefined) {
-                if (typeof name !== 'string') {
-                    throw new TypeError('Logger scope must be a string');
-                }
-                if (name.length > 0) {
-                    childScope =
-                        scope === undefined ? name : `${scope}:${name}`;
-                }
-            }
-
-            return buildLogger(
-                state,
-                childScope,
-                mergeContext(context, fields),
-            );
-        },
-        trace: createLogMethod(state, 'trace', scope, context),
-        debug: createLogMethod(state, 'debug', scope, context),
-        info,
-        success: createLogMethod(state, 'success', scope, context),
-        log: info,
-        warn: createLogMethod(state, 'warn', scope, context),
-        error: createLogMethod(state, 'error', scope, context),
     };
+
+    function isEnabled(level: LogLevel): boolean {
+        return (
+            getLogLevelIndex(level) >= state.thresholdIndex &&
+            emit !== undefined
+        );
+    }
+
+    function buildLogger(scope?: string, context?: LogContext): Logger {
+        const info: Logger['info'] = (...args) => {
+            if (state.thresholdIndex <= 2) {
+                emit?.('info', args, scope, context);
+            }
+        };
+        const logger = {
+            isEnabled,
+            child({ scope: name, context: fields }: ChildOptions = {}) {
+                let childScope = scope;
+                if (name !== undefined) {
+                    if (typeof name !== 'string') {
+                        throw new TypeError('Logger scope must be a string');
+                    }
+                    if (name.length > 0) {
+                        childScope =
+                            scope === undefined ? name : `${scope}:${name}`;
+                    }
+                }
+
+                return buildLogger(childScope, mergeContext(context, fields));
+            },
+            trace(...args: unknown[]) {
+                if (state.thresholdIndex <= 0) {
+                    emit?.('trace', args, scope, context);
+                }
+            },
+            debug(...args: unknown[]) {
+                if (state.thresholdIndex <= 1) {
+                    emit?.('debug', args, scope, context);
+                }
+            },
+            info,
+            success(...args: unknown[]) {
+                if (state.thresholdIndex <= 2) {
+                    emit?.('success', args, scope, context);
+                }
+            },
+            log: info,
+            warn(...args: unknown[]) {
+                if (state.thresholdIndex <= 3) {
+                    emit?.('warn', args, scope, context);
+                }
+            },
+            error(...args: unknown[]) {
+                if (state.thresholdIndex <= 4) {
+                    emit?.('error', args, scope, context);
+                }
+            },
+        };
+        return Object.defineProperty(logger, 'level', level) as Logger;
+    }
+
+    return buildLogger();
 }

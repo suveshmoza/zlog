@@ -86,6 +86,33 @@ test('applies every threshold to the log methods and isEnabled', () => {
     }
 });
 
+test('detached child methods and the log alias follow shared level changes', () => {
+    const records: LogRecord[] = [];
+    const root = createLogger({
+        reporters: [(record) => records.push(record)],
+    });
+    const child = root.child({ scope: 'api' });
+    const { debug, info, log, isEnabled } = child;
+    assert.equal(log, info);
+
+    root.level = 'silent';
+    log('filtered');
+    assert.equal(isEnabled('info'), false);
+    child.level = 'debug';
+    debug('request');
+    log('response');
+    root.level = 'info';
+    debug('filtered');
+
+    assert.deepEqual(
+        records.map(({ level, scope, args }) => [level, scope, args[0]]),
+        [
+            ['debug', 'api', 'request'],
+            ['info', 'api', 'response'],
+        ],
+    );
+});
+
 test('rejects invalid levels and preserves the previous threshold', () => {
     const logger = createLogger({ level: 'warn', reporters: [() => {}] });
 
@@ -174,6 +201,48 @@ test('reads the clock once per emitted record and skips filtered calls', () => {
         context: undefined,
     });
     assert.equal(records[0]?.args[0], error);
+});
+
+test('isolates lone console failures and timestamps records only for an observer', () => {
+    const failure = new Error('console failed');
+    const writes: unknown[][] = [];
+    const reporter = createConsoleReporter({
+        info(...args) {
+            writes.push(args);
+            throw failure;
+        },
+    });
+    const direct = createLogger({ reporters: [reporter] });
+    const errors: [unknown, LogRecord, Reporter][] = [];
+    const observed = createLogger({
+        reporters: [reporter],
+        onReporterError: (...args) => errors.push(args),
+    });
+    const clock = spyOn(Date, 'now').mockImplementation(() => writes.length);
+    try {
+        direct.info('item %d', 1);
+        direct.info('item %d', 2);
+        assert.equal(clock.mock.calls.length, 0);
+        observed.info('count %d', 3);
+        assert.equal(clock.mock.calls.length, 1);
+    } finally {
+        clock.mockRestore();
+    }
+    assert.deepEqual(writes, [
+        ['[INFO] item %d', 1],
+        ['[INFO] item %d', 2],
+        ['[INFO] count %d', 3],
+    ]);
+    assert.equal(errors.length, 1);
+    assert.equal(errors[0]?.[0], failure);
+    assert.equal(errors[0]?.[2], reporter);
+    assert.deepEqual(errors[0]?.[1], {
+        level: 'info',
+        timestamp: 2,
+        args: ['count %d', 3],
+        scope: undefined,
+        context: undefined,
+    });
 });
 
 test('merges child context and shares configuration within a logger family', () => {

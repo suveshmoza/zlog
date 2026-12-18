@@ -82,6 +82,42 @@ test('an empty icon leaves no separator before native text or scope', () => {
     );
 });
 
+test('preserves native argument lists when the log shape or target method changes', () => {
+    const calls: unknown[][] = [];
+    const target = {
+        info(...args: unknown[]) {
+            calls.push(args);
+        },
+    };
+    const root = createLogger({ reporters: [createConsoleReporter(target)] });
+    const field = { count: 3 };
+    root.info();
+    root.info('count %d');
+    root.info('count %d', 1);
+    root.info(field, 'detail');
+    root.info('count %d', 2, field);
+    target.info = Object.assign(
+        (...args: unknown[]) => calls.push(['new', ...args]),
+        {
+            call: null,
+        },
+    );
+    root.info('count %d', 3);
+    root.child({ scope: 'api' }).info('count %d', 4);
+    root.child({ context: field }).info('count %d');
+
+    assert.deepEqual(calls, [
+        ['[INFO]'],
+        ['[INFO] %s', 'count %d'],
+        ['[INFO] count %d', 1],
+        ['[INFO]', field, 'detail'],
+        ['[INFO] count %d', 2, field],
+        ['new', '[INFO] count %d', 3],
+        ['new', '[INFO] [%s] count %d', 'api', 4],
+        ['new', '[INFO] %O %s', field, 'count %d'],
+    ]);
+});
+
 test('rejects control characters in icons and invalid hex colors at construction', () => {
     assert.throws(() =>
         createLogger({
