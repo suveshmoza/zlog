@@ -1,5 +1,5 @@
 {
-  "measured_at": "2026-12-15T11:28:22.455Z",
+  "measured_at": "2026-12-18T19:23:02.031Z",
   "host": {
     "platform": "darwin",
     "architecture": "arm64",
@@ -14,7 +14,7 @@
     "seed": 24819
   },
   "packages": {
-    "zlog": "0.1.0",
+    "zlog": "0.1.2",
     "consola": "3.4.2",
     "pino": "10.4.0",
     "loglevel": "1.9.2",
@@ -25,2518 +25,2518 @@
   "runs": [
     {
       "runtime": "node",
-      "version": "26.15.0",
+      "version": "26.15.1",
       "samples": [
         {
           "name": "debug",
           "scenario": "console",
           "round": 0,
-          "calls": 120682,
-          "elapsed_ms": 62.289166,
-          "delivered": 120682,
+          "calls": 120107,
+          "elapsed_ms": 63.141666,
+          "delivered": 120107,
           "warmup_calls": 65536,
-          "warmup_ms": 35.298125
+          "warmup_ms": 35.467084
         },
         {
           "name": "pino",
           "scenario": "structured",
           "round": 0,
-          "calls": 229554,
-          "elapsed_ms": 65.635375,
-          "delivered": 229554,
-          "warmup_calls": 126976,
-          "warmup_ms": 35.954167
+          "calls": 217185,
+          "elapsed_ms": 68.940166,
+          "delivered": 217185,
+          "warmup_calls": 118784,
+          "warmup_ms": 35.550208
         },
         {
           "name": "@logtape/logtape",
           "scenario": "structured",
           "round": 0,
-          "calls": 27127,
-          "elapsed_ms": 56.58625000000001,
-          "delivered": 27127,
+          "calls": 25568,
+          "elapsed_ms": 59.77562500000002,
+          "delivered": 25568,
           "warmup_calls": 16384,
-          "warmup_ms": 39.258375
+          "warmup_ms": 41.652666999999994
         },
         {
           "name": "@logtape/logtape",
           "scenario": "filtered",
           "round": 0,
-          "calls": 3147762,
-          "elapsed_ms": 60.40495799999999,
-          "delivered": 0,
-          "warmup_calls": 1695744,
-          "warmup_ms": 35.01641699999999
-        },
-        {
-          "name": "@logtape/logtape",
-          "scenario": "console",
-          "round": 0,
-          "calls": 36225,
-          "elapsed_ms": 57.81208400000001,
-          "delivered": 36225,
-          "warmup_calls": 20480,
-          "warmup_ms": 36.747792000000004
-        },
-        {
-          "name": "loglevel",
-          "scenario": "filtered",
-          "round": 0,
-          "calls": 50000000,
-          "elapsed_ms": 13.914917000000003,
-          "delivered": 0,
-          "warmup_calls": 50003968,
-          "warmup_ms": 20.221
-        },
-        {
-          "name": "consola",
-          "scenario": "console",
-          "round": 0,
-          "calls": 246863,
-          "elapsed_ms": 56.839957999999996,
-          "delivered": 246863,
-          "warmup_calls": 135168,
-          "warmup_ms": 35.590209
-        },
-        {
-          "name": "pino",
-          "scenario": "filtered",
-          "round": 0,
-          "calls": 22778442,
-          "elapsed_ms": 62.775042,
-          "delivered": 0,
-          "warmup_calls": 12267520,
-          "warmup_ms": 35.006292
-        },
-        {
-          "name": "tslog",
-          "scenario": "console",
-          "round": 0,
-          "calls": 30193,
-          "elapsed_ms": 57.31629199999999,
-          "delivered": 30193,
-          "warmup_calls": 16384,
-          "warmup_ms": 35.27208400000001
-        },
-        {
-          "name": "zlog",
-          "scenario": "console",
-          "round": 0,
-          "calls": 1136744,
-          "elapsed_ms": 60.170542,
-          "delivered": 1136744,
-          "warmup_calls": 614400,
-          "warmup_ms": 35.131916000000004
-        },
-        {
-          "name": "loglevel",
-          "scenario": "console",
-          "round": 0,
-          "calls": 13876938,
-          "elapsed_ms": 62.20729200000001,
-          "delivered": 13876938,
-          "warmup_calls": 7479296,
-          "warmup_ms": 35.03325000000001
-        },
-        {
-          "name": "debug",
-          "scenario": "filtered",
-          "round": 0,
-          "calls": 13945564,
-          "elapsed_ms": 61.326833,
-          "delivered": 0,
-          "warmup_calls": 7512064,
-          "warmup_ms": 35.013583999999994
-        },
-        {
-          "name": "zlog",
-          "scenario": "filtered",
-          "round": 0,
-          "calls": 21981017,
-          "elapsed_ms": 64.88399999999999,
-          "delivered": 0,
-          "warmup_calls": 11837440,
-          "warmup_ms": 35.004458
-        },
-        {
-          "name": "consola",
-          "scenario": "filtered",
-          "round": 0,
-          "calls": 12655415,
-          "elapsed_ms": 61.587792,
-          "delivered": 0,
-          "warmup_calls": 6815744,
-          "warmup_ms": 35.006625
-        },
-        {
-          "name": "tslog",
-          "scenario": "filtered",
-          "round": 0,
-          "calls": 15347130,
-          "elapsed_ms": 61.742333,
-          "delivered": 0,
-          "warmup_calls": 8265728,
-          "warmup_ms": 35.008
-        },
-        {
-          "name": "tslog",
-          "scenario": "structured",
-          "round": 0,
-          "calls": 52728,
-          "elapsed_ms": 53.081666999999996,
-          "delivered": 52728,
-          "warmup_calls": 28672,
-          "warmup_ms": 35.345124999999996
-        },
-        {
-          "name": "zlog",
-          "scenario": "structured",
-          "round": 0,
-          "calls": 110985,
-          "elapsed_ms": 60.928166000000004,
-          "delivered": 110985,
-          "warmup_calls": 61440,
-          "warmup_ms": 35.983375
-        },
-        {
-          "name": "zlog",
-          "scenario": "filtered",
-          "round": 1,
-          "calls": 20228220,
-          "elapsed_ms": 60.877375,
-          "delivered": 0,
-          "warmup_calls": 10895360,
-          "warmup_ms": 35.010416
-        },
-        {
-          "name": "tslog",
-          "scenario": "console",
-          "round": 1,
-          "calls": 29799,
-          "elapsed_ms": 53.943541999999994,
-          "delivered": 29799,
-          "warmup_calls": 16384,
-          "warmup_ms": 35.738167000000004
-        },
-        {
-          "name": "zlog",
-          "scenario": "structured",
-          "round": 1,
-          "calls": 109341,
-          "elapsed_ms": 61.613625,
-          "delivered": 109341,
-          "warmup_calls": 61440,
-          "warmup_ms": 36.524291
-        },
-        {
-          "name": "tslog",
-          "scenario": "filtered",
-          "round": 1,
-          "calls": 15392211,
-          "elapsed_ms": 62.246249999999996,
-          "delivered": 0,
-          "warmup_calls": 8290304,
-          "warmup_ms": 35.009249999999994
-        },
-        {
-          "name": "loglevel",
-          "scenario": "console",
-          "round": 1,
-          "calls": 13823967,
-          "elapsed_ms": 62.104957999999996,
-          "delivered": 13823967,
-          "warmup_calls": 7446528,
-          "warmup_ms": 35.013417000000004
-        },
-        {
-          "name": "consola",
-          "scenario": "filtered",
-          "round": 1,
-          "calls": 12350948,
-          "elapsed_ms": 59.218500000000006,
-          "delivered": 0,
-          "warmup_calls": 6651904,
-          "warmup_ms": 35.007334
-        },
-        {
-          "name": "consola",
-          "scenario": "console",
-          "round": 1,
-          "calls": 243413,
-          "elapsed_ms": 62.3775,
-          "delivered": 243413,
-          "warmup_calls": 131072,
-          "warmup_ms": 35.000875
-        },
-        {
-          "name": "pino",
-          "scenario": "filtered",
-          "round": 1,
-          "calls": 18189669,
-          "elapsed_ms": 65.10662500000001,
-          "delivered": 0,
-          "warmup_calls": 9797632,
-          "warmup_ms": 35.011417
-        },
-        {
-          "name": "@logtape/logtape",
-          "scenario": "structured",
-          "round": 1,
-          "calls": 26718,
-          "elapsed_ms": 57.28554199999999,
-          "delivered": 26718,
-          "warmup_calls": 16384,
-          "warmup_ms": 39.858917000000005
-        },
-        {
-          "name": "loglevel",
-          "scenario": "filtered",
-          "round": 1,
-          "calls": 50000000,
-          "elapsed_ms": 13.450333999999998,
-          "delivered": 0,
-          "warmup_calls": 50003968,
-          "warmup_ms": 20.378125
-        },
-        {
-          "name": "debug",
-          "scenario": "filtered",
-          "round": 1,
-          "calls": 14081915,
-          "elapsed_ms": 61.323042,
-          "delivered": 0,
-          "warmup_calls": 7585792,
-          "warmup_ms": 35.014875
-        },
-        {
-          "name": "@logtape/logtape",
-          "scenario": "filtered",
-          "round": 1,
-          "calls": 3236576,
-          "elapsed_ms": 60.41287500000001,
+          "calls": 3238905,
+          "elapsed_ms": 60.28370900000001,
           "delivered": 0,
           "warmup_calls": 1744896,
-          "warmup_ms": 35.042666
-        },
-        {
-          "name": "debug",
-          "scenario": "console",
-          "round": 1,
-          "calls": 117750,
-          "elapsed_ms": 63.91533299999999,
-          "delivered": 117750,
-          "warmup_calls": 65536,
-          "warmup_ms": 36.177083999999994
-        },
-        {
-          "name": "zlog",
-          "scenario": "console",
-          "round": 1,
-          "calls": 1143758,
-          "elapsed_ms": 61.002917,
-          "delivered": 1143758,
-          "warmup_calls": 618496,
-          "warmup_ms": 35.14925
+          "warmup_ms": 35.017459
         },
         {
           "name": "@logtape/logtape",
           "scenario": "console",
-          "round": 1,
-          "calls": 35101,
-          "elapsed_ms": 57.171458,
-          "delivered": 35101,
+          "round": 0,
+          "calls": 34330,
+          "elapsed_ms": 57.331582999999995,
+          "delivered": 34330,
           "warmup_calls": 20480,
-          "warmup_ms": 37.924583999999996
+          "warmup_ms": 38.77625
+        },
+        {
+          "name": "loglevel",
+          "scenario": "filtered",
+          "round": 0,
+          "calls": 50000000,
+          "elapsed_ms": 13.389791000000002,
+          "delivered": 0,
+          "warmup_calls": 50003968,
+          "warmup_ms": 20.365791
+        },
+        {
+          "name": "consola",
+          "scenario": "console",
+          "round": 0,
+          "calls": 237656,
+          "elapsed_ms": 57.955,
+          "delivered": 237656,
+          "warmup_calls": 131072,
+          "warmup_ms": 35.848792
+        },
+        {
+          "name": "pino",
+          "scenario": "filtered",
+          "round": 0,
+          "calls": 16454657,
+          "elapsed_ms": 59.635000000000005,
+          "delivered": 0,
+          "warmup_calls": 8863744,
+          "warmup_ms": 35.013999999999996
+        },
+        {
+          "name": "tslog",
+          "scenario": "console",
+          "round": 0,
+          "calls": 29927,
+          "elapsed_ms": 54.873582999999996,
+          "delivered": 29927,
+          "warmup_calls": 16384,
+          "warmup_ms": 35.584875000000004
+        },
+        {
+          "name": "zlog",
+          "scenario": "console",
+          "round": 0,
+          "calls": 6034701,
+          "elapsed_ms": 62.232,
+          "delivered": 6034701,
+          "warmup_calls": 3252224,
+          "warmup_ms": 35.029834
+        },
+        {
+          "name": "loglevel",
+          "scenario": "console",
+          "round": 0,
+          "calls": 13938955,
+          "elapsed_ms": 62.43962500000001,
+          "delivered": 13938955,
+          "warmup_calls": 7507968,
+          "warmup_ms": 35.011083
+        },
+        {
+          "name": "debug",
+          "scenario": "filtered",
+          "round": 0,
+          "calls": 13778278,
+          "elapsed_ms": 61.084584,
+          "delivered": 0,
+          "warmup_calls": 7421952,
+          "warmup_ms": 35.013583000000004
+        },
+        {
+          "name": "zlog",
+          "scenario": "filtered",
+          "round": 0,
+          "calls": 50000000,
+          "elapsed_ms": 13.453374999999994,
+          "delivered": 0,
+          "warmup_calls": 38109184,
+          "warmup_ms": 35.008292
+        },
+        {
+          "name": "consola",
+          "scenario": "filtered",
+          "round": 0,
+          "calls": 11962866,
+          "elapsed_ms": 60.89941699999999,
+          "delivered": 0,
+          "warmup_calls": 6443008,
+          "warmup_ms": 35.007959
+        },
+        {
+          "name": "tslog",
+          "scenario": "filtered",
+          "round": 0,
+          "calls": 14771954,
+          "elapsed_ms": 60.67716699999999,
+          "delivered": 0,
+          "warmup_calls": 7954432,
+          "warmup_ms": 35.001334
         },
         {
           "name": "tslog",
           "scenario": "structured",
-          "round": 1,
-          "calls": 55089,
-          "elapsed_ms": 55.59058300000001,
-          "delivered": 55089,
+          "round": 0,
+          "calls": 54378,
+          "elapsed_ms": 55.463125000000005,
+          "delivered": 54378,
           "warmup_calls": 32768,
-          "warmup_ms": 38.663250000000005
+          "warmup_ms": 39.16862499999999
+        },
+        {
+          "name": "zlog",
+          "scenario": "structured",
+          "round": 0,
+          "calls": 393902,
+          "elapsed_ms": 62.20791700000001,
+          "delivered": 393902,
+          "warmup_calls": 212992,
+          "warmup_ms": 35.147041
+        },
+        {
+          "name": "zlog",
+          "scenario": "filtered",
+          "round": 1,
+          "calls": 50000000,
+          "elapsed_ms": 13.462625000000003,
+          "delivered": 0,
+          "warmup_calls": 40501248,
+          "warmup_ms": 35.001000000000005
+        },
+        {
+          "name": "tslog",
+          "scenario": "console",
+          "round": 1,
+          "calls": 28926,
+          "elapsed_ms": 53.64979099999999,
+          "delivered": 28926,
+          "warmup_calls": 16384,
+          "warmup_ms": 36.81720800000001
+        },
+        {
+          "name": "zlog",
+          "scenario": "structured",
+          "round": 1,
+          "calls": 393846,
+          "elapsed_ms": 62.293124999999996,
+          "delivered": 393846,
+          "warmup_calls": 212992,
+          "warmup_ms": 35.152041999999994
+        },
+        {
+          "name": "tslog",
+          "scenario": "filtered",
+          "round": 1,
+          "calls": 14714293,
+          "elapsed_ms": 61.06375,
+          "delivered": 0,
+          "warmup_calls": 7925760,
+          "warmup_ms": 35.011834
+        },
+        {
+          "name": "loglevel",
+          "scenario": "console",
+          "round": 1,
+          "calls": 13879144,
+          "elapsed_ms": 63.42229199999999,
+          "delivered": 13879144,
+          "warmup_calls": 7475200,
+          "warmup_ms": 35.0085
+        },
+        {
+          "name": "consola",
+          "scenario": "filtered",
+          "round": 1,
+          "calls": 11438493,
+          "elapsed_ms": 62.950458,
+          "delivered": 0,
+          "warmup_calls": 6160384,
+          "warmup_ms": 35.006792
+        },
+        {
+          "name": "consola",
+          "scenario": "console",
+          "round": 1,
+          "calls": 245592,
+          "elapsed_ms": 59.173,
+          "delivered": 245592,
+          "warmup_calls": 135168,
+          "warmup_ms": 35.774417
+        },
+        {
+          "name": "pino",
+          "scenario": "filtered",
+          "round": 1,
+          "calls": 18035321,
+          "elapsed_ms": 63.87995900000001,
+          "delivered": 0,
+          "warmup_calls": 9711616,
+          "warmup_ms": 35.001042
+        },
+        {
+          "name": "@logtape/logtape",
+          "scenario": "structured",
+          "round": 1,
+          "calls": 16890,
+          "elapsed_ms": 55.002334000000005,
+          "delivered": 16890,
+          "warmup_calls": 12288,
+          "warmup_ms": 47.2905
+        },
+        {
+          "name": "loglevel",
+          "scenario": "filtered",
+          "round": 1,
+          "calls": 50000000,
+          "elapsed_ms": 16.829875,
+          "delivered": 0,
+          "warmup_calls": 50003968,
+          "warmup_ms": 22.693582999999997
+        },
+        {
+          "name": "debug",
+          "scenario": "filtered",
+          "round": 1,
+          "calls": 13302620,
+          "elapsed_ms": 65.004416,
+          "delivered": 0,
+          "warmup_calls": 7163904,
+          "warmup_ms": 35.00466599999999
+        },
+        {
+          "name": "@logtape/logtape",
+          "scenario": "filtered",
+          "round": 1,
+          "calls": 2562763,
+          "elapsed_ms": 60.809250000000006,
+          "delivered": 0,
+          "warmup_calls": 1380352,
+          "warmup_ms": 35.010209
+        },
+        {
+          "name": "debug",
+          "scenario": "console",
+          "round": 1,
+          "calls": 114517,
+          "elapsed_ms": 65.226208,
+          "delivered": 114517,
+          "warmup_calls": 65536,
+          "warmup_ms": 37.19820800000001
+        },
+        {
+          "name": "zlog",
+          "scenario": "console",
+          "round": 1,
+          "calls": 5974239,
+          "elapsed_ms": 62.11658299999999,
+          "delivered": 5974239,
+          "warmup_calls": 3219456,
+          "warmup_ms": 35.027832999999994
+        },
+        {
+          "name": "@logtape/logtape",
+          "scenario": "console",
+          "round": 1,
+          "calls": 34749,
+          "elapsed_ms": 60.20941699999999,
+          "delivered": 34749,
+          "warmup_calls": 20480,
+          "warmup_ms": 38.30908300000001
+        },
+        {
+          "name": "tslog",
+          "scenario": "structured",
+          "round": 1,
+          "calls": 52982,
+          "elapsed_ms": 54.938916000000006,
+          "delivered": 52982,
+          "warmup_calls": 28672,
+          "warmup_ms": 35.17570800000001
         },
         {
           "name": "pino",
           "scenario": "structured",
           "round": 1,
-          "calls": 219517,
-          "elapsed_ms": 66.01024999999998,
-          "delivered": 219517,
+          "calls": 219759,
+          "elapsed_ms": 66.60220900000002,
+          "delivered": 219759,
           "warmup_calls": 118784,
-          "warmup_ms": 35.172540999999995
+          "warmup_ms": 35.133750000000006
         },
         {
           "name": "zlog",
           "scenario": "filtered",
           "round": 2,
-          "calls": 20789120,
-          "elapsed_ms": 56.656333,
+          "calls": 50000000,
+          "elapsed_ms": 13.262041999999994,
           "delivered": 0,
-          "warmup_calls": 11194368,
-          "warmup_ms": 35.000708
+          "warmup_calls": 37855232,
+          "warmup_ms": 35.010916
         },
         {
           "name": "consola",
           "scenario": "console",
           "round": 2,
-          "calls": 239632,
-          "elapsed_ms": 57.177292,
-          "delivered": 239632,
+          "calls": 241687,
+          "elapsed_ms": 57.88529100000001,
+          "delivered": 241687,
           "warmup_calls": 131072,
-          "warmup_ms": 35.553208999999995
+          "warmup_ms": 35.250833
         },
         {
           "name": "consola",
           "scenario": "filtered",
           "round": 2,
-          "calls": 12162829,
-          "elapsed_ms": 60.321667,
+          "calls": 11993158,
+          "elapsed_ms": 60.530125,
           "delivered": 0,
-          "warmup_calls": 6549504,
-          "warmup_ms": 35.001540999999996
+          "warmup_calls": 6459392,
+          "warmup_ms": 35.008333
         },
         {
           "name": "loglevel",
           "scenario": "filtered",
           "round": 2,
           "calls": 50000000,
-          "elapsed_ms": 13.373917000000006,
+          "elapsed_ms": 13.767459000000002,
           "delivered": 0,
           "warmup_calls": 50003968,
-          "warmup_ms": 20.4845
+          "warmup_ms": 20.876042
         },
         {
           "name": "@logtape/logtape",
           "scenario": "structured",
           "round": 2,
-          "calls": 26823,
-          "elapsed_ms": 59.67058299999999,
-          "delivered": 26823,
+          "calls": 26879,
+          "elapsed_ms": 58.769542,
+          "delivered": 26879,
           "warmup_calls": 16384,
-          "warmup_ms": 39.702665999999994
+          "warmup_ms": 39.619833
         },
         {
           "name": "zlog",
           "scenario": "console",
           "round": 2,
-          "calls": 1135154,
-          "elapsed_ms": 60.385332999999996,
-          "delivered": 1135154,
-          "warmup_calls": 614400,
-          "warmup_ms": 35.181125
+          "calls": 5863749,
+          "elapsed_ms": 59.958292,
+          "delivered": 5863749,
+          "warmup_calls": 3158016,
+          "warmup_ms": 35.006792000000004
         },
         {
           "name": "loglevel",
           "scenario": "console",
           "round": 2,
-          "calls": 13899576,
-          "elapsed_ms": 62.785875000000004,
-          "delivered": 13899576,
-          "warmup_calls": 7487488,
-          "warmup_ms": 35.0145
-        },
-        {
-          "name": "@logtape/logtape",
-          "scenario": "filtered",
-          "round": 2,
-          "calls": 3141183,
-          "elapsed_ms": 61.13975,
-          "delivered": 0,
-          "warmup_calls": 1691648,
-          "warmup_ms": 35.004999999999995
-        },
-        {
-          "name": "zlog",
-          "scenario": "structured",
-          "round": 2,
-          "calls": 107920,
-          "elapsed_ms": 59.392834,
-          "delivered": 107920,
-          "warmup_calls": 61440,
-          "warmup_ms": 37.005250000000004
-        },
-        {
-          "name": "@logtape/logtape",
-          "scenario": "console",
-          "round": 2,
-          "calls": 33975,
-          "elapsed_ms": 55.78699999999999,
-          "delivered": 33975,
-          "warmup_calls": 20480,
-          "warmup_ms": 39.18166600000001
-        },
-        {
-          "name": "tslog",
-          "scenario": "console",
-          "round": 2,
-          "calls": 29578,
-          "elapsed_ms": 54.069666999999995,
-          "delivered": 29578,
-          "warmup_calls": 16384,
-          "warmup_ms": 36.00516700000001
-        },
-        {
-          "name": "pino",
-          "scenario": "filtered",
-          "round": 2,
-          "calls": 17017663,
-          "elapsed_ms": 65.639458,
-          "delivered": 0,
-          "warmup_calls": 9166848,
-          "warmup_ms": 35.013334
-        },
-        {
-          "name": "debug",
-          "scenario": "console",
-          "round": 2,
-          "calls": 115667,
-          "elapsed_ms": 66.38125,
-          "delivered": 115667,
-          "warmup_calls": 65536,
-          "warmup_ms": 36.828374999999994
-        },
-        {
-          "name": "debug",
-          "scenario": "filtered",
-          "round": 2,
-          "calls": 13373488,
-          "elapsed_ms": 61.61475,
-          "delivered": 0,
-          "warmup_calls": 7204864,
-          "warmup_ms": 35.018249999999995
-        },
-        {
-          "name": "tslog",
-          "scenario": "filtered",
-          "round": 2,
-          "calls": 14855679,
-          "elapsed_ms": 60.685375,
-          "delivered": 0,
-          "warmup_calls": 7999488,
-          "warmup_ms": 35.001209
-        },
-        {
-          "name": "tslog",
-          "scenario": "structured",
-          "round": 2,
-          "calls": 52537,
-          "elapsed_ms": 52.51970800000001,
-          "delivered": 52537,
-          "warmup_calls": 28672,
-          "warmup_ms": 35.473708
-        },
-        {
-          "name": "pino",
-          "scenario": "structured",
-          "round": 2,
-          "calls": 219926,
-          "elapsed_ms": 65.320583,
-          "delivered": 219926,
-          "warmup_calls": 118784,
-          "warmup_ms": 35.107084
-        },
-        {
-          "name": "zlog",
-          "scenario": "filtered",
-          "round": 3,
-          "calls": 21005738,
-          "elapsed_ms": 65.49295900000001,
-          "delivered": 0,
-          "warmup_calls": 11313152,
-          "warmup_ms": 35.007333
-        },
-        {
-          "name": "consola",
-          "scenario": "console",
-          "round": 3,
-          "calls": 234886,
-          "elapsed_ms": 55.30566700000001,
-          "delivered": 234886,
-          "warmup_calls": 126976,
-          "warmup_ms": 35.138125
-        },
-        {
-          "name": "zlog",
-          "scenario": "structured",
-          "round": 3,
-          "calls": 107864,
-          "elapsed_ms": 62.560041,
-          "delivered": 107864,
-          "warmup_calls": 61440,
-          "warmup_ms": 37.024417
-        },
-        {
-          "name": "zlog",
-          "scenario": "console",
-          "round": 3,
-          "calls": 1100713,
-          "elapsed_ms": 59.057666,
-          "delivered": 1100713,
-          "warmup_calls": 593920,
-          "warmup_ms": 35.072542
-        },
-        {
-          "name": "pino",
-          "scenario": "structured",
-          "round": 3,
-          "calls": 209946,
-          "elapsed_ms": 66.554375,
-          "delivered": 209946,
-          "warmup_calls": 114688,
-          "warmup_ms": 35.507833000000005
-        },
-        {
-          "name": "debug",
-          "scenario": "console",
-          "round": 3,
-          "calls": 115847,
-          "elapsed_ms": 63.642416999999995,
-          "delivered": 115847,
-          "warmup_calls": 65536,
-          "warmup_ms": 36.771125000000005
-        },
-        {
-          "name": "tslog",
-          "scenario": "console",
-          "round": 3,
-          "calls": 28747,
-          "elapsed_ms": 54.075,
-          "delivered": 28747,
-          "warmup_calls": 16384,
-          "warmup_ms": 37.046291999999994
-        },
-        {
-          "name": "tslog",
-          "scenario": "filtered",
-          "round": 3,
-          "calls": 14923094,
-          "elapsed_ms": 61.345333000000004,
-          "delivered": 0,
-          "warmup_calls": 8040448,
-          "warmup_ms": 35.0215
-        },
-        {
-          "name": "loglevel",
-          "scenario": "console",
-          "round": 3,
-          "calls": 13744527,
-          "elapsed_ms": 62.567917,
-          "delivered": 13744527,
-          "warmup_calls": 7401472,
-          "warmup_ms": 35.002708
-        },
-        {
-          "name": "pino",
-          "scenario": "filtered",
-          "round": 3,
-          "calls": 20222420,
-          "elapsed_ms": 63.175875000000005,
-          "delivered": 0,
-          "warmup_calls": 10891264,
-          "warmup_ms": 35.007292
-        },
-        {
-          "name": "@logtape/logtape",
-          "scenario": "structured",
-          "round": 3,
-          "calls": 27182,
-          "elapsed_ms": 60.13729199999999,
-          "delivered": 27182,
-          "warmup_calls": 16384,
-          "warmup_ms": 39.1785
-        },
-        {
-          "name": "@logtape/logtape",
-          "scenario": "filtered",
-          "round": 3,
-          "calls": 3227044,
-          "elapsed_ms": 62.36154200000001,
-          "delivered": 0,
-          "warmup_calls": 1740800,
-          "warmup_ms": 35.063666999999995
-        },
-        {
-          "name": "consola",
-          "scenario": "filtered",
-          "round": 3,
-          "calls": 11718972,
-          "elapsed_ms": 62.840458000000005,
-          "delivered": 0,
-          "warmup_calls": 6311936,
-          "warmup_ms": 35.009541
-        },
-        {
-          "name": "@logtape/logtape",
-          "scenario": "console",
-          "round": 3,
-          "calls": 22411,
-          "elapsed_ms": 53.590917000000005,
-          "delivered": 22411,
-          "warmup_calls": 12288,
-          "warmup_ms": 35.63983399999999
-        },
-        {
-          "name": "debug",
-          "scenario": "filtered",
-          "round": 3,
-          "calls": 8655480,
-          "elapsed_ms": 63.97491599999999,
-          "delivered": 0,
-          "warmup_calls": 4661248,
-          "warmup_ms": 35.004541
-        },
-        {
-          "name": "tslog",
-          "scenario": "structured",
-          "round": 3,
-          "calls": 44736,
-          "elapsed_ms": 55.04900000000001,
-          "delivered": 44736,
-          "warmup_calls": 24576,
-          "warmup_ms": 35.708124999999995
-        },
-        {
-          "name": "loglevel",
-          "scenario": "filtered",
-          "round": 3,
-          "calls": 50000000,
-          "elapsed_ms": 14.617667000000004,
-          "delivered": 0,
-          "warmup_calls": 50003968,
-          "warmup_ms": 22.444333999999998
-        },
-        {
-          "name": "zlog",
-          "scenario": "filtered",
-          "round": 4,
-          "calls": 19941215,
-          "elapsed_ms": 56.442750000000004,
-          "delivered": 0,
-          "warmup_calls": 10739712,
-          "warmup_ms": 35.006958
-        },
-        {
-          "name": "zlog",
-          "scenario": "structured",
-          "round": 4,
-          "calls": 104117,
-          "elapsed_ms": 61.53170899999999,
-          "delivered": 104117,
-          "warmup_calls": 57344,
-          "warmup_ms": 35.799707999999995
-        },
-        {
-          "name": "loglevel",
-          "scenario": "filtered",
-          "round": 4,
-          "calls": 50000000,
-          "elapsed_ms": 15.03575,
-          "delivered": 0,
-          "warmup_calls": 50003968,
-          "warmup_ms": 22.812917
-        },
-        {
-          "name": "loglevel",
-          "scenario": "console",
-          "round": 4,
-          "calls": 12885019,
-          "elapsed_ms": 59.4765,
-          "delivered": 12885019,
-          "warmup_calls": 6938624,
-          "warmup_ms": 35.002708000000005
-        },
-        {
-          "name": "consola",
-          "scenario": "console",
-          "round": 4,
-          "calls": 223079,
-          "elapsed_ms": 54.30008400000001,
-          "delivered": 223079,
-          "warmup_calls": 122880,
-          "warmup_ms": 35.804333
-        },
-        {
-          "name": "pino",
-          "scenario": "structured",
-          "round": 4,
-          "calls": 216503,
-          "elapsed_ms": 74.230333,
-          "delivered": 216503,
-          "warmup_calls": 118784,
-          "warmup_ms": 35.662124999999996
-        },
-        {
-          "name": "tslog",
-          "scenario": "console",
-          "round": 4,
-          "calls": 28688,
-          "elapsed_ms": 53.283249999999995,
-          "delivered": 28688,
-          "warmup_calls": 16384,
-          "warmup_ms": 37.121875
-        },
-        {
-          "name": "@logtape/logtape",
-          "scenario": "filtered",
-          "round": 4,
-          "calls": 3142811,
-          "elapsed_ms": 60.764416999999995,
-          "delivered": 0,
-          "warmup_calls": 1695744,
-          "warmup_ms": 35.071583
-        },
-        {
-          "name": "debug",
-          "scenario": "filtered",
-          "round": 4,
-          "calls": 13925105,
-          "elapsed_ms": 61.565291,
-          "delivered": 0,
-          "warmup_calls": 7499776,
-          "warmup_ms": 35.007667
-        },
-        {
-          "name": "tslog",
-          "scenario": "filtered",
-          "round": 4,
-          "calls": 14538444,
-          "elapsed_ms": 60.664417,
-          "delivered": 0,
-          "warmup_calls": 7831552,
-          "warmup_ms": 35.01412499999999
-        },
-        {
-          "name": "consola",
-          "scenario": "filtered",
-          "round": 4,
-          "calls": 11713528,
-          "elapsed_ms": 59.568625000000004,
-          "delivered": 0,
-          "warmup_calls": 6307840,
-          "warmup_ms": 35.003083000000004
-        },
-        {
-          "name": "zlog",
-          "scenario": "console",
-          "round": 4,
-          "calls": 1109207,
-          "elapsed_ms": 60.265291999999995,
-          "delivered": 1109207,
-          "warmup_calls": 598016,
-          "warmup_ms": 35.044
-        },
-        {
-          "name": "debug",
-          "scenario": "console",
-          "round": 4,
-          "calls": 114619,
-          "elapsed_ms": 63.619249999999994,
-          "delivered": 114619,
-          "warmup_calls": 65536,
-          "warmup_ms": 37.165082999999996
-        },
-        {
-          "name": "@logtape/logtape",
-          "scenario": "console",
-          "round": 4,
-          "calls": 34204,
-          "elapsed_ms": 57.166084,
-          "delivered": 34204,
-          "warmup_calls": 20480,
-          "warmup_ms": 38.919
-        },
-        {
-          "name": "pino",
-          "scenario": "filtered",
-          "round": 4,
-          "calls": 21074637,
-          "elapsed_ms": 63.011,
-          "delivered": 0,
-          "warmup_calls": 11350016,
-          "warmup_ms": 35.006584000000004
-        },
-        {
-          "name": "tslog",
-          "scenario": "structured",
-          "round": 4,
-          "calls": 52971,
-          "elapsed_ms": 53.943167,
-          "delivered": 52971,
-          "warmup_calls": 28672,
-          "warmup_ms": 35.182709
-        },
-        {
-          "name": "@logtape/logtape",
-          "scenario": "structured",
-          "round": 4,
-          "calls": 26559,
-          "elapsed_ms": 58.402375000000006,
-          "delivered": 26559,
-          "warmup_calls": 16384,
-          "warmup_ms": 40.097750000000005
-        },
-        {
-          "name": "zlog",
-          "scenario": "filtered",
-          "round": 5,
-          "calls": 22281805,
-          "elapsed_ms": 64.002333,
-          "delivered": 0,
-          "warmup_calls": 12001280,
-          "warmup_ms": 35.009875
-        },
-        {
-          "name": "pino",
-          "scenario": "structured",
-          "round": 5,
-          "calls": 208121,
-          "elapsed_ms": 65.27324999999999,
-          "delivered": 208121,
-          "warmup_calls": 114688,
-          "warmup_ms": 35.819125
-        },
-        {
-          "name": "debug",
-          "scenario": "console",
-          "round": 5,
-          "calls": 114708,
-          "elapsed_ms": 63.27291699999999,
-          "delivered": 114708,
-          "warmup_calls": 65536,
-          "warmup_ms": 37.13633300000001
-        },
-        {
-          "name": "loglevel",
-          "scenario": "filtered",
-          "round": 5,
-          "calls": 50000000,
-          "elapsed_ms": 13.381416000000002,
-          "delivered": 0,
-          "warmup_calls": 50003968,
-          "warmup_ms": 20.622125
-        },
-        {
-          "name": "zlog",
-          "scenario": "structured",
-          "round": 5,
-          "calls": 108662,
-          "elapsed_ms": 61.376541,
-          "delivered": 108662,
-          "warmup_calls": 61440,
-          "warmup_ms": 36.75233300000001
-        },
-        {
-          "name": "zlog",
-          "scenario": "console",
-          "round": 5,
-          "calls": 1116605,
-          "elapsed_ms": 60.43150000000001,
-          "delivered": 1116605,
-          "warmup_calls": 602112,
-          "warmup_ms": 35.050250000000005
-        },
-        {
-          "name": "loglevel",
-          "scenario": "console",
-          "round": 5,
-          "calls": 13774280,
-          "elapsed_ms": 62.31462499999999,
-          "delivered": 13774280,
-          "warmup_calls": 7417856,
-          "warmup_ms": 35.004417
-        },
-        {
-          "name": "@logtape/logtape",
-          "scenario": "console",
-          "round": 5,
-          "calls": 34743,
-          "elapsed_ms": 58.261583,
-          "delivered": 34743,
-          "warmup_calls": 20480,
-          "warmup_ms": 38.315167
-        },
-        {
-          "name": "@logtape/logtape",
-          "scenario": "structured",
-          "round": 5,
-          "calls": 26118,
-          "elapsed_ms": 59.325917000000004,
-          "delivered": 26118,
-          "warmup_calls": 16384,
-          "warmup_ms": 40.775166999999996
-        },
-        {
-          "name": "debug",
-          "scenario": "filtered",
-          "round": 5,
-          "calls": 13871786,
-          "elapsed_ms": 61.55950000000001,
-          "delivered": 0,
-          "warmup_calls": 7471104,
-          "warmup_ms": 35.007875
-        },
-        {
-          "name": "consola",
-          "scenario": "console",
-          "round": 5,
-          "calls": 237994,
-          "elapsed_ms": 57.953084000000004,
-          "delivered": 237994,
-          "warmup_calls": 131072,
-          "warmup_ms": 35.797834
-        },
-        {
-          "name": "tslog",
-          "scenario": "console",
-          "round": 5,
-          "calls": 28797,
-          "elapsed_ms": 54.504000000000005,
-          "delivered": 28797,
-          "warmup_calls": 16384,
-          "warmup_ms": 36.98133300000001
-        },
-        {
-          "name": "pino",
-          "scenario": "filtered",
-          "round": 5,
-          "calls": 20946492,
-          "elapsed_ms": 68.661125,
-          "delivered": 0,
-          "warmup_calls": 11280384,
-          "warmup_ms": 35.004667000000005
-        },
-        {
-          "name": "tslog",
-          "scenario": "filtered",
-          "round": 5,
-          "calls": 14750156,
-          "elapsed_ms": 61.18787499999999,
-          "delivered": 0,
-          "warmup_calls": 7946240,
+          "calls": 13852982,
+          "elapsed_ms": 62.731209,
+          "delivered": 13852982,
+          "warmup_calls": 7462912,
           "warmup_ms": 35.016958
         },
         {
           "name": "@logtape/logtape",
           "scenario": "filtered",
-          "round": 5,
-          "calls": 3192182,
-          "elapsed_ms": 61.380958,
+          "round": 2,
+          "calls": 2969346,
+          "elapsed_ms": 60.99020900000001,
           "delivered": 0,
-          "warmup_calls": 1720320,
-          "warmup_ms": 35.029584
+          "warmup_calls": 1601536,
+          "warmup_ms": 35.058167
+        },
+        {
+          "name": "zlog",
+          "scenario": "structured",
+          "round": 2,
+          "calls": 391751,
+          "elapsed_ms": 62.05316599999999,
+          "delivered": 391751,
+          "warmup_calls": 212992,
+          "warmup_ms": 35.34
+        },
+        {
+          "name": "@logtape/logtape",
+          "scenario": "console",
+          "round": 2,
+          "calls": 35046,
+          "elapsed_ms": 57.395832999999996,
+          "delivered": 35046,
+          "warmup_calls": 20480,
+          "warmup_ms": 37.984542
+        },
+        {
+          "name": "tslog",
+          "scenario": "console",
+          "round": 2,
+          "calls": 29172,
+          "elapsed_ms": 53.42058300000001,
+          "delivered": 29172,
+          "warmup_calls": 16384,
+          "warmup_ms": 36.50675
+        },
+        {
+          "name": "pino",
+          "scenario": "filtered",
+          "round": 2,
+          "calls": 19836322,
+          "elapsed_ms": 64.50370800000002,
+          "delivered": 0,
+          "warmup_calls": 10682368,
+          "warmup_ms": 35.004166999999995
+        },
+        {
+          "name": "debug",
+          "scenario": "console",
+          "round": 2,
+          "calls": 116289,
+          "elapsed_ms": 63.645917,
+          "delivered": 116289,
+          "warmup_calls": 65536,
+          "warmup_ms": 36.631541999999996
+        },
+        {
+          "name": "debug",
+          "scenario": "filtered",
+          "round": 2,
+          "calls": 13065967,
+          "elapsed_ms": 60.861416000000006,
+          "delivered": 0,
+          "warmup_calls": 7036928,
+          "warmup_ms": 35.007000000000005
+        },
+        {
+          "name": "tslog",
+          "scenario": "filtered",
+          "round": 2,
+          "calls": 14564947,
+          "elapsed_ms": 61.210042,
+          "delivered": 0,
+          "warmup_calls": 7843840,
+          "warmup_ms": 35.00524999999999
+        },
+        {
+          "name": "tslog",
+          "scenario": "structured",
+          "round": 2,
+          "calls": 54452,
+          "elapsed_ms": 56.182249999999996,
+          "delivered": 54452,
+          "warmup_calls": 32768,
+          "warmup_ms": 39.11525
+        },
+        {
+          "name": "pino",
+          "scenario": "structured",
+          "round": 2,
+          "calls": 208839,
+          "elapsed_ms": 64.76162500000001,
+          "delivered": 208839,
+          "warmup_calls": 114688,
+          "warmup_ms": 35.695959
+        },
+        {
+          "name": "zlog",
+          "scenario": "filtered",
+          "round": 3,
+          "calls": 50000000,
+          "elapsed_ms": 13.409832999999999,
+          "delivered": 0,
+          "warmup_calls": 37859328,
+          "warmup_ms": 35.017542
+        },
+        {
+          "name": "consola",
+          "scenario": "console",
+          "round": 3,
+          "calls": 240800,
+          "elapsed_ms": 56.978832999999995,
+          "delivered": 240800,
+          "warmup_calls": 131072,
+          "warmup_ms": 35.380750000000006
+        },
+        {
+          "name": "zlog",
+          "scenario": "structured",
+          "round": 3,
+          "calls": 393474,
+          "elapsed_ms": 61.162957999999996,
+          "delivered": 393474,
+          "warmup_calls": 212992,
+          "warmup_ms": 35.185207999999996
+        },
+        {
+          "name": "zlog",
+          "scenario": "console",
+          "round": 3,
+          "calls": 5876617,
+          "elapsed_ms": 61.9635,
+          "delivered": 5876617,
+          "warmup_calls": 3166208,
+          "warmup_ms": 35.02075
+        },
+        {
+          "name": "pino",
+          "scenario": "structured",
+          "round": 3,
+          "calls": 219555,
+          "elapsed_ms": 68.17620900000001,
+          "delivered": 219555,
+          "warmup_calls": 118784,
+          "warmup_ms": 35.166375
+        },
+        {
+          "name": "debug",
+          "scenario": "console",
+          "round": 3,
+          "calls": 116504,
+          "elapsed_ms": 63.106291999999996,
+          "delivered": 116504,
+          "warmup_calls": 65536,
+          "warmup_ms": 36.563917
+        },
+        {
+          "name": "tslog",
+          "scenario": "console",
+          "round": 3,
+          "calls": 27585,
+          "elapsed_ms": 52.195459,
+          "delivered": 27585,
+          "warmup_calls": 16384,
+          "warmup_ms": 38.606334
+        },
+        {
+          "name": "tslog",
+          "scenario": "filtered",
+          "round": 3,
+          "calls": 14502772,
+          "elapsed_ms": 60.68466600000001,
+          "delivered": 0,
+          "warmup_calls": 7811072,
+          "warmup_ms": 35.008458000000005
+        },
+        {
+          "name": "loglevel",
+          "scenario": "console",
+          "round": 3,
+          "calls": 13813000,
+          "elapsed_ms": 62.282208,
+          "delivered": 13813000,
+          "warmup_calls": 7438336,
+          "warmup_ms": 35.002667
+        },
+        {
+          "name": "pino",
+          "scenario": "filtered",
+          "round": 3,
+          "calls": 19882999,
+          "elapsed_ms": 59.19241600000001,
+          "delivered": 0,
+          "warmup_calls": 10706944,
+          "warmup_ms": 35.00233299999999
+        },
+        {
+          "name": "@logtape/logtape",
+          "scenario": "structured",
+          "round": 3,
+          "calls": 25661,
+          "elapsed_ms": 63.34225000000001,
+          "delivered": 25661,
+          "warmup_calls": 16384,
+          "warmup_ms": 41.501166
+        },
+        {
+          "name": "@logtape/logtape",
+          "scenario": "filtered",
+          "round": 3,
+          "calls": 3128453,
+          "elapsed_ms": 60.511416000000004,
+          "delivered": 0,
+          "warmup_calls": 1687552,
+          "warmup_ms": 35.062334
+        },
+        {
+          "name": "consola",
+          "scenario": "filtered",
+          "round": 3,
+          "calls": 12038086,
+          "elapsed_ms": 60.173792,
+          "delivered": 0,
+          "warmup_calls": 6483968,
+          "warmup_ms": 35.010375
+        },
+        {
+          "name": "@logtape/logtape",
+          "scenario": "console",
+          "round": 3,
+          "calls": 34366,
+          "elapsed_ms": 57.041957999999994,
+          "delivered": 34366,
+          "warmup_calls": 20480,
+          "warmup_ms": 38.73575
+        },
+        {
+          "name": "debug",
+          "scenario": "filtered",
+          "round": 3,
+          "calls": 13844200,
+          "elapsed_ms": 60.941958,
+          "delivered": 0,
+          "warmup_calls": 7454720,
+          "warmup_ms": 35.000709
+        },
+        {
+          "name": "tslog",
+          "scenario": "structured",
+          "round": 3,
+          "calls": 55194,
+          "elapsed_ms": 55.45895900000001,
+          "delivered": 55194,
+          "warmup_calls": 32768,
+          "warmup_ms": 38.589375000000004
+        },
+        {
+          "name": "loglevel",
+          "scenario": "filtered",
+          "round": 3,
+          "calls": 50000000,
+          "elapsed_ms": 13.586917,
+          "delivered": 0,
+          "warmup_calls": 50003968,
+          "warmup_ms": 20.888709000000002
+        },
+        {
+          "name": "zlog",
+          "scenario": "filtered",
+          "round": 4,
+          "calls": 50000000,
+          "elapsed_ms": 13.693417000000004,
+          "delivered": 0,
+          "warmup_calls": 37638144,
+          "warmup_ms": 35.005666000000005
+        },
+        {
+          "name": "zlog",
+          "scenario": "structured",
+          "round": 4,
+          "calls": 388587,
+          "elapsed_ms": 62.158041999999995,
+          "delivered": 388587,
+          "warmup_calls": 212992,
+          "warmup_ms": 35.627791
+        },
+        {
+          "name": "loglevel",
+          "scenario": "filtered",
+          "round": 4,
+          "calls": 50000000,
+          "elapsed_ms": 13.631500000000003,
+          "delivered": 0,
+          "warmup_calls": 50003968,
+          "warmup_ms": 20.791958
+        },
+        {
+          "name": "loglevel",
+          "scenario": "console",
+          "round": 4,
+          "calls": 12767612,
+          "elapsed_ms": 62.657374999999995,
+          "delivered": 12767612,
+          "warmup_calls": 6877184,
+          "warmup_ms": 35.011791
+        },
+        {
+          "name": "consola",
+          "scenario": "console",
+          "round": 4,
+          "calls": 241604,
+          "elapsed_ms": 58.197333,
+          "delivered": 241604,
+          "warmup_calls": 131072,
+          "warmup_ms": 35.263042
+        },
+        {
+          "name": "pino",
+          "scenario": "structured",
+          "round": 4,
+          "calls": 216897,
+          "elapsed_ms": 65.535417,
+          "delivered": 216897,
+          "warmup_calls": 118784,
+          "warmup_ms": 35.597375
+        },
+        {
+          "name": "tslog",
+          "scenario": "console",
+          "round": 4,
+          "calls": 29613,
+          "elapsed_ms": 54.64079099999999,
+          "delivered": 29613,
+          "warmup_calls": 16384,
+          "warmup_ms": 35.96308400000001
+        },
+        {
+          "name": "@logtape/logtape",
+          "scenario": "filtered",
+          "round": 4,
+          "calls": 3296980,
+          "elapsed_ms": 60.947666999999996,
+          "delivered": 0,
+          "warmup_calls": 1777664,
+          "warmup_ms": 35.046666
+        },
+        {
+          "name": "debug",
+          "scenario": "filtered",
+          "round": 4,
+          "calls": 12955807,
+          "elapsed_ms": 60.978584000000005,
+          "delivered": 0,
+          "warmup_calls": 6979584,
+          "warmup_ms": 35.016959
+        },
+        {
+          "name": "tslog",
+          "scenario": "filtered",
+          "round": 4,
+          "calls": 14645036,
+          "elapsed_ms": 61.511167,
+          "delivered": 0,
+          "warmup_calls": 7888896,
+          "warmup_ms": 35.013791999999995
+        },
+        {
+          "name": "consola",
+          "scenario": "filtered",
+          "round": 4,
+          "calls": 12070947,
+          "elapsed_ms": 62.196374999999996,
+          "delivered": 0,
+          "warmup_calls": 6500352,
+          "warmup_ms": 35.003292
+        },
+        {
+          "name": "zlog",
+          "scenario": "console",
+          "round": 4,
+          "calls": 5858254,
+          "elapsed_ms": 60.49175,
+          "delivered": 5858254,
+          "warmup_calls": 3158016,
+          "warmup_ms": 35.039625
+        },
+        {
+          "name": "debug",
+          "scenario": "console",
+          "round": 4,
+          "calls": 96176,
+          "elapsed_ms": 52.799499999999995,
+          "delivered": 96176,
+          "warmup_calls": 57344,
+          "warmup_ms": 38.755750000000006
+        },
+        {
+          "name": "@logtape/logtape",
+          "scenario": "console",
+          "round": 4,
+          "calls": 35451,
+          "elapsed_ms": 60.280167000000006,
+          "delivered": 35451,
+          "warmup_calls": 20480,
+          "warmup_ms": 37.550042000000005
+        },
+        {
+          "name": "pino",
+          "scenario": "filtered",
+          "round": 4,
+          "calls": 21513242,
+          "elapsed_ms": 69.414041,
+          "delivered": 0,
+          "warmup_calls": 11587584,
+          "warmup_ms": 35.010667
+        },
+        {
+          "name": "tslog",
+          "scenario": "structured",
+          "round": 4,
+          "calls": 54852,
+          "elapsed_ms": 56.792874999999995,
+          "delivered": 54852,
+          "warmup_calls": 32768,
+          "warmup_ms": 38.83008400000001
+        },
+        {
+          "name": "@logtape/logtape",
+          "scenario": "structured",
+          "round": 4,
+          "calls": 26734,
+          "elapsed_ms": 62.26508299999999,
+          "delivered": 26734,
+          "warmup_calls": 16384,
+          "warmup_ms": 39.83525
+        },
+        {
+          "name": "zlog",
+          "scenario": "filtered",
+          "round": 5,
+          "calls": 50000000,
+          "elapsed_ms": 13.769833000000006,
+          "delivered": 0,
+          "warmup_calls": 37789696,
+          "warmup_ms": 35.013999999999996
+        },
+        {
+          "name": "pino",
+          "scenario": "structured",
+          "round": 5,
+          "calls": 218254,
+          "elapsed_ms": 69.433167,
+          "delivered": 218254,
+          "warmup_calls": 118784,
+          "warmup_ms": 35.376042
+        },
+        {
+          "name": "debug",
+          "scenario": "console",
+          "round": 5,
+          "calls": 116543,
+          "elapsed_ms": 62.610291000000004,
+          "delivered": 116543,
+          "warmup_calls": 65536,
+          "warmup_ms": 36.551791
+        },
+        {
+          "name": "loglevel",
+          "scenario": "filtered",
+          "round": 5,
+          "calls": 50000000,
+          "elapsed_ms": 13.461834000000003,
+          "delivered": 0,
+          "warmup_calls": 50003968,
+          "warmup_ms": 20.864458
+        },
+        {
+          "name": "zlog",
+          "scenario": "structured",
+          "round": 5,
+          "calls": 389991,
+          "elapsed_ms": 64.371083,
+          "delivered": 389991,
+          "warmup_calls": 212992,
+          "warmup_ms": 35.4995
+        },
+        {
+          "name": "zlog",
+          "scenario": "console",
+          "round": 5,
+          "calls": 5934625,
+          "elapsed_ms": 60.602166999999994,
+          "delivered": 5934625,
+          "warmup_calls": 3198976,
+          "warmup_ms": 35.037333
+        },
+        {
+          "name": "loglevel",
+          "scenario": "console",
+          "round": 5,
+          "calls": 13878638,
+          "elapsed_ms": 61.850790999999994,
+          "delivered": 13878638,
+          "warmup_calls": 7479296,
+          "warmup_ms": 35.028958
+        },
+        {
+          "name": "@logtape/logtape",
+          "scenario": "console",
+          "round": 5,
+          "calls": 35549,
+          "elapsed_ms": 57.855917000000005,
+          "delivered": 35549,
+          "warmup_calls": 20480,
+          "warmup_ms": 37.447333
+        },
+        {
+          "name": "@logtape/logtape",
+          "scenario": "structured",
+          "round": 5,
+          "calls": 24982,
+          "elapsed_ms": 57.79775000000001,
+          "delivered": 24982,
+          "warmup_calls": 16384,
+          "warmup_ms": 42.62958300000001
+        },
+        {
+          "name": "debug",
+          "scenario": "filtered",
+          "round": 5,
+          "calls": 13607226,
+          "elapsed_ms": 60.676666999999995,
+          "delivered": 0,
+          "warmup_calls": 7327744,
+          "warmup_ms": 35.003708
+        },
+        {
+          "name": "consola",
+          "scenario": "console",
+          "round": 5,
+          "calls": 239944,
+          "elapsed_ms": 59.055667,
+          "delivered": 239944,
+          "warmup_calls": 131072,
+          "warmup_ms": 35.50699999999999
+        },
+        {
+          "name": "tslog",
+          "scenario": "console",
+          "round": 5,
+          "calls": 28331,
+          "elapsed_ms": 54.07537500000001,
+          "delivered": 28331,
+          "warmup_calls": 16384,
+          "warmup_ms": 37.590208000000004
+        },
+        {
+          "name": "pino",
+          "scenario": "filtered",
+          "round": 5,
+          "calls": 21505074,
+          "elapsed_ms": 64.01558299999999,
+          "delivered": 0,
+          "warmup_calls": 11583488,
+          "warmup_ms": 35.011584
+        },
+        {
+          "name": "tslog",
+          "scenario": "filtered",
+          "round": 5,
+          "calls": 14785776,
+          "elapsed_ms": 61.623999999999995,
+          "delivered": 0,
+          "warmup_calls": 7962624,
+          "warmup_ms": 35.004625
+        },
+        {
+          "name": "@logtape/logtape",
+          "scenario": "filtered",
+          "round": 5,
+          "calls": 2958363,
+          "elapsed_ms": 57.97179199999999,
+          "delivered": 0,
+          "warmup_calls": 1593344,
+          "warmup_ms": 35.008333
         },
         {
           "name": "tslog",
           "scenario": "structured",
           "round": 5,
-          "calls": 52727,
-          "elapsed_ms": 53.394792,
-          "delivered": 52727,
-          "warmup_calls": 28672,
-          "warmup_ms": 35.345583000000005
+          "calls": 54378,
+          "elapsed_ms": 55.32245800000001,
+          "delivered": 54378,
+          "warmup_calls": 32768,
+          "warmup_ms": 39.16900000000001
         },
         {
           "name": "consola",
           "scenario": "filtered",
           "round": 5,
-          "calls": 12015316,
-          "elapsed_ms": 60.282833,
+          "calls": 11933028,
+          "elapsed_ms": 60.242791000000004,
           "delivered": 0,
-          "warmup_calls": 6471680,
-          "warmup_ms": 35.010250000000006
+          "warmup_calls": 6426624,
+          "warmup_ms": 35.006249999999994
         },
         {
           "name": "pino",
           "scenario": "structured",
           "round": 6,
-          "calls": 220168,
-          "elapsed_ms": 66.79454199999999,
-          "delivered": 220168,
-          "warmup_calls": 118784,
-          "warmup_ms": 35.0685
+          "calls": 206493,
+          "elapsed_ms": 63.853375,
+          "delivered": 206493,
+          "warmup_calls": 114688,
+          "warmup_ms": 36.101625
         },
         {
           "name": "consola",
           "scenario": "console",
           "round": 6,
-          "calls": 233135,
-          "elapsed_ms": 56.660208000000004,
-          "delivered": 233135,
-          "warmup_calls": 126976,
-          "warmup_ms": 35.402
+          "calls": 242311,
+          "elapsed_ms": 58.645084,
+          "delivered": 242311,
+          "warmup_calls": 131072,
+          "warmup_ms": 35.160125
         },
         {
           "name": "zlog",
           "scenario": "structured",
           "round": 6,
-          "calls": 108715,
-          "elapsed_ms": 61.344917,
-          "delivered": 108715,
-          "warmup_calls": 61440,
-          "warmup_ms": 36.734583
+          "calls": 385455,
+          "elapsed_ms": 62.281458,
+          "delivered": 385455,
+          "warmup_calls": 208896,
+          "warmup_ms": 35.226541
         },
         {
           "name": "zlog",
           "scenario": "console",
           "round": 6,
-          "calls": 1124639,
-          "elapsed_ms": 60.135458,
-          "delivered": 1124639,
-          "warmup_calls": 606208,
-          "warmup_ms": 35.036584000000005
+          "calls": 5845053,
+          "elapsed_ms": 60.195667,
+          "delivered": 5845053,
+          "warmup_calls": 3149824,
+          "warmup_ms": 35.027666999999994
         },
         {
           "name": "@logtape/logtape",
           "scenario": "filtered",
           "round": 6,
-          "calls": 3217283,
-          "elapsed_ms": 60.59974999999999,
+          "calls": 3213378,
+          "elapsed_ms": 60.954750000000004,
           "delivered": 0,
           "warmup_calls": 1732608,
-          "warmup_ms": 35.004542
+          "warmup_ms": 35.047083
         },
         {
           "name": "loglevel",
           "scenario": "filtered",
           "round": 6,
           "calls": 50000000,
-          "elapsed_ms": 13.362917000000003,
+          "elapsed_ms": 13.451625,
           "delivered": 0,
           "warmup_calls": 50003968,
-          "warmup_ms": 20.62375
+          "warmup_ms": 20.904083
         },
         {
           "name": "tslog",
           "scenario": "console",
           "round": 6,
-          "calls": 29148,
-          "elapsed_ms": 54.63933299999999,
-          "delivered": 29148,
+          "calls": 28344,
+          "elapsed_ms": 53.726457999999994,
+          "delivered": 28344,
           "warmup_calls": 16384,
-          "warmup_ms": 36.53570800000001
+          "warmup_ms": 37.572334
         },
         {
           "name": "pino",
           "scenario": "filtered",
           "round": 6,
-          "calls": 19544993,
-          "elapsed_ms": 63.05425,
+          "calls": 20575128,
+          "elapsed_ms": 66.401792,
           "delivered": 0,
-          "warmup_calls": 10526720,
-          "warmup_ms": 35.008291
+          "warmup_calls": 11079680,
+          "warmup_ms": 35.002416999999994
         },
         {
           "name": "@logtape/logtape",
           "scenario": "console",
           "round": 6,
-          "calls": 34403,
-          "elapsed_ms": 58.04691699999999,
-          "delivered": 34403,
+          "calls": 35104,
+          "elapsed_ms": 59.18770900000001,
+          "delivered": 35104,
           "warmup_calls": 20480,
-          "warmup_ms": 38.694
+          "warmup_ms": 37.921291999999994
         },
         {
           "name": "debug",
           "scenario": "console",
           "round": 6,
-          "calls": 116439,
-          "elapsed_ms": 62.661625,
-          "delivered": 116439,
-          "warmup_calls": 65536,
-          "warmup_ms": 36.584166999999994
+          "calls": 112580,
+          "elapsed_ms": 62.643083000000004,
+          "delivered": 112580,
+          "warmup_calls": 61440,
+          "warmup_ms": 35.473333999999994
         },
         {
           "name": "tslog",
           "scenario": "filtered",
           "round": 6,
-          "calls": 14810163,
-          "elapsed_ms": 62.323375,
+          "calls": 14775286,
+          "elapsed_ms": 61.400875,
           "delivered": 0,
-          "warmup_calls": 7974912,
-          "warmup_ms": 35.000917
+          "warmup_calls": 7958528,
+          "warmup_ms": 35.011458000000005
         },
         {
           "name": "debug",
           "scenario": "filtered",
           "round": 6,
-          "calls": 13697553,
-          "elapsed_ms": 60.63566599999999,
+          "calls": 13139471,
+          "elapsed_ms": 61.055209,
           "delivered": 0,
-          "warmup_calls": 7376896,
-          "warmup_ms": 35.006125
+          "warmup_calls": 7077888,
+          "warmup_ms": 35.013791999999995
         },
         {
           "name": "@logtape/logtape",
           "scenario": "structured",
           "round": 6,
-          "calls": 25369,
-          "elapsed_ms": 56.958916,
-          "delivered": 25369,
+          "calls": 27274,
+          "elapsed_ms": 60.29729200000001,
+          "delivered": 27274,
           "warmup_calls": 16384,
-          "warmup_ms": 41.978624999999994
+          "warmup_ms": 39.046959
         },
         {
           "name": "consola",
           "scenario": "filtered",
           "round": 6,
-          "calls": 12000763,
-          "elapsed_ms": 60.54675,
+          "calls": 11500733,
+          "elapsed_ms": 57.87504199999999,
           "delivered": 0,
-          "warmup_calls": 6463488,
-          "warmup_ms": 35.00833299999999
+          "warmup_calls": 6193152,
+          "warmup_ms": 35.002542000000005
         },
         {
           "name": "loglevel",
           "scenario": "console",
           "round": 6,
-          "calls": 13394336,
-          "elapsed_ms": 61.989875000000005,
-          "delivered": 13394336,
-          "warmup_calls": 7213056,
-          "warmup_ms": 35.0035
+          "calls": 13797640,
+          "elapsed_ms": 61.904458,
+          "delivered": 13797640,
+          "warmup_calls": 7430144,
+          "warmup_ms": 35.003042
         },
         {
           "name": "tslog",
           "scenario": "structured",
           "round": 6,
-          "calls": 52779,
-          "elapsed_ms": 53.703875,
-          "delivered": 52779,
-          "warmup_calls": 28672,
-          "warmup_ms": 35.31091699999999
+          "calls": 54868,
+          "elapsed_ms": 55.66220800000001,
+          "delivered": 54868,
+          "warmup_calls": 32768,
+          "warmup_ms": 38.818917
         },
         {
           "name": "zlog",
           "scenario": "filtered",
           "round": 6,
-          "calls": 21950803,
-          "elapsed_ms": 64.79120899999998,
+          "calls": 50000000,
+          "elapsed_ms": 13.423042000000002,
           "delivered": 0,
-          "warmup_calls": 11821056,
-          "warmup_ms": 35.004125
+          "warmup_calls": 37830656,
+          "warmup_ms": 35.000042
         }
       ]
     },
     {
       "runtime": "bun",
-      "version": "1.5.0 (174554cc2)",
+      "version": "1.4.5 (a7733435c)",
       "samples": [
         {
           "name": "debug",
           "scenario": "console",
           "round": 0,
-          "calls": 298539,
-          "elapsed_ms": 61.60875,
-          "delivered": 298539,
-          "warmup_calls": 163840,
-          "warmup_ms": 35.672375
+          "calls": 229844,
+          "elapsed_ms": 54.252083999999996,
+          "delivered": 229844,
+          "warmup_calls": 126976,
+          "warmup_ms": 35.908875
         },
         {
           "name": "pino",
           "scenario": "structured",
           "round": 0,
-          "calls": 367002,
-          "elapsed_ms": 59.309167,
-          "delivered": 367002,
-          "warmup_calls": 200704,
-          "warmup_ms": 35.546875
+          "calls": 269793,
+          "elapsed_ms": 54.06037500000001,
+          "delivered": 269793,
+          "warmup_calls": 147456,
+          "warmup_ms": 35.525875
         },
         {
           "name": "@logtape/logtape",
           "scenario": "structured",
           "round": 0,
-          "calls": 59130,
-          "elapsed_ms": 48.396,
-          "delivered": 59130,
+          "calls": 57050,
+          "elapsed_ms": 47.148542,
+          "delivered": 57050,
           "warmup_calls": 32768,
-          "warmup_ms": 36.020959000000005
+          "warmup_ms": 37.334125
         },
         {
           "name": "@logtape/logtape",
           "scenario": "filtered",
           "round": 0,
-          "calls": 1420877,
-          "elapsed_ms": 57.961875000000006,
+          "calls": 1372192,
+          "elapsed_ms": 58.428583999999994,
           "delivered": 0,
-          "warmup_calls": 765952,
-          "warmup_ms": 35.039542
+          "warmup_calls": 741376,
+          "warmup_ms": 35.118583
         },
         {
           "name": "@logtape/logtape",
           "scenario": "console",
           "round": 0,
-          "calls": 85516,
-          "elapsed_ms": 51.371084,
-          "delivered": 85516,
-          "warmup_calls": 49152,
-          "warmup_ms": 37.359875
-        },
-        {
-          "name": "loglevel",
-          "scenario": "filtered",
-          "round": 0,
-          "calls": 50000000,
-          "elapsed_ms": 5.638874999999999,
-          "delivered": 0,
-          "warmup_calls": 50003968,
-          "warmup_ms": 6.829249999999998
-        },
-        {
-          "name": "consola",
-          "scenario": "console",
-          "round": 0,
-          "calls": 200440,
-          "elapsed_ms": 51.612333,
-          "delivered": 200440,
-          "warmup_calls": 110592,
-          "warmup_ms": 35.8635
-        },
-        {
-          "name": "pino",
-          "scenario": "filtered",
-          "round": 0,
-          "calls": 50000000,
-          "elapsed_ms": 5.677125,
-          "delivered": 0,
-          "warmup_calls": 50003968,
-          "warmup_ms": 6.915583
-        },
-        {
-          "name": "tslog",
-          "scenario": "console",
-          "round": 0,
-          "calls": 56926,
-          "elapsed_ms": 54.11950000000001,
-          "delivered": 56926,
-          "warmup_calls": 32768,
-          "warmup_ms": 37.415875
-        },
-        {
-          "name": "zlog",
-          "scenario": "console",
-          "round": 0,
-          "calls": 1642205,
-          "elapsed_ms": 59.606084,
-          "delivered": 1642205,
-          "warmup_calls": 888832,
-          "warmup_ms": 35.180792
-        },
-        {
-          "name": "loglevel",
-          "scenario": "console",
-          "round": 0,
-          "calls": 16152542,
-          "elapsed_ms": 60.72525,
-          "delivered": 16152542,
-          "warmup_calls": 8699904,
-          "warmup_ms": 35.009584000000004
-        },
-        {
-          "name": "debug",
-          "scenario": "filtered",
-          "round": 0,
-          "calls": 14025108,
-          "elapsed_ms": 57.775292,
-          "delivered": 0,
-          "warmup_calls": 7553024,
-          "warmup_ms": 35.004833000000005
-        },
-        {
-          "name": "zlog",
-          "scenario": "filtered",
-          "round": 0,
-          "calls": 50000000,
-          "elapsed_ms": 11.372083000000003,
-          "delivered": 0,
-          "warmup_calls": 50003968,
-          "warmup_ms": 13.205750000000002
-        },
-        {
-          "name": "consola",
-          "scenario": "filtered",
-          "round": 0,
-          "calls": 50000000,
-          "elapsed_ms": 35.139,
-          "delivered": 0,
-          "warmup_calls": 44425216,
-          "warmup_ms": 35.001
-        },
-        {
-          "name": "tslog",
-          "scenario": "filtered",
-          "round": 0,
-          "calls": 23370057,
-          "elapsed_ms": 50.605833000000004,
-          "delivered": 0,
-          "warmup_calls": 12587008,
-          "warmup_ms": 35.008708999999996
-        },
-        {
-          "name": "tslog",
-          "scenario": "structured",
-          "round": 0,
-          "calls": 65103,
-          "elapsed_ms": 49.538875,
-          "delivered": 65103,
-          "warmup_calls": 36864,
-          "warmup_ms": 36.805792
-        },
-        {
-          "name": "zlog",
-          "scenario": "structured",
-          "round": 0,
-          "calls": 127068,
-          "elapsed_ms": 62.20275,
-          "delivered": 127068,
-          "warmup_calls": 69632,
-          "warmup_ms": 35.619458
-        },
-        {
-          "name": "zlog",
-          "scenario": "filtered",
-          "round": 1,
-          "calls": 50000000,
-          "elapsed_ms": 11.235375000000001,
-          "delivered": 0,
-          "warmup_calls": 50003968,
-          "warmup_ms": 13.218000000000002
-        },
-        {
-          "name": "tslog",
-          "scenario": "console",
-          "round": 1,
-          "calls": 56316,
-          "elapsed_ms": 52.946707999999994,
-          "delivered": 56316,
-          "warmup_calls": 32768,
-          "warmup_ms": 37.821125
-        },
-        {
-          "name": "zlog",
-          "scenario": "structured",
-          "round": 1,
-          "calls": 128469,
-          "elapsed_ms": 63.923834,
-          "delivered": 128469,
-          "warmup_calls": 69632,
-          "warmup_ms": 35.231
-        },
-        {
-          "name": "tslog",
-          "scenario": "filtered",
-          "round": 1,
-          "calls": 23919152,
-          "elapsed_ms": 51.842833,
-          "delivered": 0,
-          "warmup_calls": 12881920,
-          "warmup_ms": 35.006457999999995
-        },
-        {
-          "name": "loglevel",
-          "scenario": "console",
-          "round": 1,
-          "calls": 15565214,
-          "elapsed_ms": 57.901582999999995,
-          "delivered": 15565214,
-          "warmup_calls": 8384512,
-          "warmup_ms": 35.013542
-        },
-        {
-          "name": "consola",
-          "scenario": "filtered",
-          "round": 1,
-          "calls": 50000000,
-          "elapsed_ms": 35.591708999999994,
-          "delivered": 0,
-          "warmup_calls": 43843584,
-          "warmup_ms": 35.001375
-        },
-        {
-          "name": "consola",
-          "scenario": "console",
-          "round": 1,
-          "calls": 201747,
-          "elapsed_ms": 54.100458,
-          "delivered": 201747,
-          "warmup_calls": 110592,
-          "warmup_ms": 35.631125
-        },
-        {
-          "name": "pino",
-          "scenario": "filtered",
-          "round": 1,
-          "calls": 50000000,
-          "elapsed_ms": 5.652750000000001,
-          "delivered": 0,
-          "warmup_calls": 50003968,
-          "warmup_ms": 7.092167000000002
-        },
-        {
-          "name": "@logtape/logtape",
-          "scenario": "structured",
-          "round": 1,
-          "calls": 62613,
-          "elapsed_ms": 53.414333000000006,
-          "delivered": 62613,
-          "warmup_calls": 36864,
-          "warmup_ms": 38.269082999999995
-        },
-        {
-          "name": "loglevel",
-          "scenario": "filtered",
-          "round": 1,
-          "calls": 50000000,
-          "elapsed_ms": 5.717917,
-          "delivered": 0,
-          "warmup_calls": 50003968,
-          "warmup_ms": 7.153041999999999
-        },
-        {
-          "name": "debug",
-          "scenario": "filtered",
-          "round": 1,
-          "calls": 15515920,
-          "elapsed_ms": 58.158167,
-          "delivered": 0,
-          "warmup_calls": 8355840,
-          "warmup_ms": 35.004667
-        },
-        {
-          "name": "@logtape/logtape",
-          "scenario": "filtered",
-          "round": 1,
-          "calls": 1404625,
-          "elapsed_ms": 58.338917,
-          "delivered": 0,
-          "warmup_calls": 757760,
-          "warmup_ms": 35.065875
-        },
-        {
-          "name": "debug",
-          "scenario": "console",
-          "round": 1,
-          "calls": 297873,
-          "elapsed_ms": 62.239000000000004,
-          "delivered": 297873,
-          "warmup_calls": 163840,
-          "warmup_ms": 35.752125
-        },
-        {
-          "name": "zlog",
-          "scenario": "console",
-          "round": 1,
-          "calls": 1596754,
-          "elapsed_ms": 58.92770900000001,
-          "delivered": 1596754,
-          "warmup_calls": 860160,
-          "warmup_ms": 35.015041
-        },
-        {
-          "name": "@logtape/logtape",
-          "scenario": "console",
-          "round": 1,
-          "calls": 81178,
-          "elapsed_ms": 49.752917,
-          "delivered": 81178,
+          "calls": 78951,
+          "elapsed_ms": 51.111833,
+          "delivered": 78951,
           "warmup_calls": 45056,
-          "warmup_ms": 36.076958000000005
-        },
-        {
-          "name": "tslog",
-          "scenario": "structured",
-          "round": 1,
-          "calls": 65613,
-          "elapsed_ms": 49.859584,
-          "delivered": 65613,
-          "warmup_calls": 36864,
-          "warmup_ms": 36.51941599999999
-        },
-        {
-          "name": "pino",
-          "scenario": "structured",
-          "round": 1,
-          "calls": 356812,
-          "elapsed_ms": 58.525833000000006,
-          "delivered": 356812,
-          "warmup_calls": 192512,
-          "warmup_ms": 35.069708000000006
-        },
-        {
-          "name": "zlog",
-          "scenario": "filtered",
-          "round": 2,
-          "calls": 50000000,
-          "elapsed_ms": 11.355834000000005,
-          "delivered": 0,
-          "warmup_calls": 50003968,
-          "warmup_ms": 13.093917
-        },
-        {
-          "name": "consola",
-          "scenario": "console",
-          "round": 2,
-          "calls": 202982,
-          "elapsed_ms": 54.430583999999996,
-          "delivered": 202982,
-          "warmup_calls": 110592,
-          "warmup_ms": 35.414292
-        },
-        {
-          "name": "consola",
-          "scenario": "filtered",
-          "round": 2,
-          "calls": 50000000,
-          "elapsed_ms": 35.007875,
-          "delivered": 0,
-          "warmup_calls": 43524096,
-          "warmup_ms": 35.0025
+          "warmup_ms": 37.094167
         },
         {
           "name": "loglevel",
           "scenario": "filtered",
-          "round": 2,
+          "round": 0,
           "calls": 50000000,
-          "elapsed_ms": 5.6165829999999985,
+          "elapsed_ms": 5.936167000000001,
           "delivered": 0,
           "warmup_calls": 50003968,
-          "warmup_ms": 6.935709000000001
-        },
-        {
-          "name": "@logtape/logtape",
-          "scenario": "structured",
-          "round": 2,
-          "calls": 58275,
-          "elapsed_ms": 48.937667,
-          "delivered": 58275,
-          "warmup_calls": 32768,
-          "warmup_ms": 36.549333
-        },
-        {
-          "name": "zlog",
-          "scenario": "console",
-          "round": 2,
-          "calls": 1616665,
-          "elapsed_ms": 58.94129099999999,
-          "delivered": 1616665,
-          "warmup_calls": 872448,
-          "warmup_ms": 35.077834
-        },
-        {
-          "name": "loglevel",
-          "scenario": "console",
-          "round": 2,
-          "calls": 16281842,
-          "elapsed_ms": 61.702667,
-          "delivered": 16281842,
-          "warmup_calls": 8769536,
-          "warmup_ms": 35.009542
-        },
-        {
-          "name": "@logtape/logtape",
-          "scenario": "filtered",
-          "round": 2,
-          "calls": 1399067,
-          "elapsed_ms": 59.13841599999999,
-          "delivered": 0,
-          "warmup_calls": 753664,
-          "warmup_ms": 35.014875
-        },
-        {
-          "name": "zlog",
-          "scenario": "structured",
-          "round": 2,
-          "calls": 127433,
-          "elapsed_ms": 62.299375000000005,
-          "delivered": 127433,
-          "warmup_calls": 69632,
-          "warmup_ms": 35.517375
-        },
-        {
-          "name": "@logtape/logtape",
-          "scenario": "console",
-          "round": 2,
-          "calls": 82625,
-          "elapsed_ms": 50.115624999999994,
-          "delivered": 82625,
-          "warmup_calls": 45056,
-          "warmup_ms": 35.444958
-        },
-        {
-          "name": "tslog",
-          "scenario": "console",
-          "round": 2,
-          "calls": 54706,
-          "elapsed_ms": 52.396167,
-          "delivered": 54706,
-          "warmup_calls": 32768,
-          "warmup_ms": 38.933749999999996
-        },
-        {
-          "name": "pino",
-          "scenario": "filtered",
-          "round": 2,
-          "calls": 50000000,
-          "elapsed_ms": 5.643750000000001,
-          "delivered": 0,
-          "warmup_calls": 50003968,
-          "warmup_ms": 6.957875
-        },
-        {
-          "name": "debug",
-          "scenario": "console",
-          "round": 2,
-          "calls": 290327,
-          "elapsed_ms": 61.992708,
-          "delivered": 290327,
-          "warmup_calls": 159744,
-          "warmup_ms": 35.764334000000005
-        },
-        {
-          "name": "debug",
-          "scenario": "filtered",
-          "round": 2,
-          "calls": 15303758,
-          "elapsed_ms": 57.832834000000005,
-          "delivered": 0,
-          "warmup_calls": 8241152,
-          "warmup_ms": 35.002832999999995
-        },
-        {
-          "name": "tslog",
-          "scenario": "filtered",
-          "round": 2,
-          "calls": 22715841,
-          "elapsed_ms": 49.889291,
-          "delivered": 0,
-          "warmup_calls": 12234752,
-          "warmup_ms": 35.009
-        },
-        {
-          "name": "tslog",
-          "scenario": "structured",
-          "round": 2,
-          "calls": 60114,
-          "elapsed_ms": 48.066041999999996,
-          "delivered": 60114,
-          "warmup_calls": 32768,
-          "warmup_ms": 35.431208999999996
-        },
-        {
-          "name": "pino",
-          "scenario": "structured",
-          "round": 2,
-          "calls": 345098,
-          "elapsed_ms": 59.896041,
-          "delivered": 345098,
-          "warmup_calls": 188416,
-          "warmup_ms": 35.488541999999995
-        },
-        {
-          "name": "zlog",
-          "scenario": "filtered",
-          "round": 3,
-          "calls": 50000000,
-          "elapsed_ms": 11.477332999999998,
-          "delivered": 0,
-          "warmup_calls": 50003968,
-          "warmup_ms": 13.785125
+          "warmup_ms": 7.269082999999998
         },
         {
           "name": "consola",
           "scenario": "console",
-          "round": 3,
-          "calls": 201818,
-          "elapsed_ms": 54.533791,
-          "delivered": 201818,
-          "warmup_calls": 110592,
-          "warmup_ms": 35.618542000000005
-        },
-        {
-          "name": "zlog",
-          "scenario": "structured",
-          "round": 3,
-          "calls": 122404,
-          "elapsed_ms": 67.43629100000001,
-          "delivered": 122404,
-          "warmup_calls": 69632,
-          "warmup_ms": 36.976584
-        },
-        {
-          "name": "zlog",
-          "scenario": "console",
-          "round": 3,
-          "calls": 1259694,
-          "elapsed_ms": 49.005708999999996,
-          "delivered": 1259694,
-          "warmup_calls": 679936,
-          "warmup_ms": 35.08458300000001
-        },
-        {
-          "name": "pino",
-          "scenario": "structured",
-          "round": 3,
-          "calls": 353277,
-          "elapsed_ms": 58.138958,
-          "delivered": 353277,
-          "warmup_calls": 192512,
-          "warmup_ms": 35.420625
-        },
-        {
-          "name": "debug",
-          "scenario": "console",
-          "round": 3,
-          "calls": 290949,
-          "elapsed_ms": 61.807125000000006,
-          "delivered": 290949,
-          "warmup_calls": 159744,
-          "warmup_ms": 35.687916
-        },
-        {
-          "name": "tslog",
-          "scenario": "console",
-          "round": 3,
-          "calls": 55612,
-          "elapsed_ms": 54.040541999999995,
-          "delivered": 55612,
-          "warmup_calls": 32768,
-          "warmup_ms": 38.299334
-        },
-        {
-          "name": "tslog",
-          "scenario": "filtered",
-          "round": 3,
-          "calls": 23432040,
-          "elapsed_ms": 50.040375,
-          "delivered": 0,
-          "warmup_calls": 12619776,
-          "warmup_ms": 35.007
-        },
-        {
-          "name": "loglevel",
-          "scenario": "console",
-          "round": 3,
-          "calls": 16215175,
-          "elapsed_ms": 60.857166,
-          "delivered": 16215175,
-          "warmup_calls": 8732672,
-          "warmup_ms": 35.005708
+          "round": 0,
+          "calls": 131282,
+          "elapsed_ms": 51.84745899999999,
+          "delivered": 131282,
+          "warmup_calls": 73728,
+          "warmup_ms": 36.503917
         },
         {
           "name": "pino",
           "scenario": "filtered",
-          "round": 3,
+          "round": 0,
           "calls": 50000000,
-          "elapsed_ms": 5.948916999999998,
+          "elapsed_ms": 5.873666,
           "delivered": 0,
           "warmup_calls": 50003968,
-          "warmup_ms": 7.029166
-        },
-        {
-          "name": "@logtape/logtape",
-          "scenario": "structured",
-          "round": 3,
-          "calls": 62800,
-          "elapsed_ms": 52.116459,
-          "delivered": 62800,
-          "warmup_calls": 36864,
-          "warmup_ms": 38.155125
-        },
-        {
-          "name": "@logtape/logtape",
-          "scenario": "filtered",
-          "round": 3,
-          "calls": 1406388,
-          "elapsed_ms": 58.881125000000004,
-          "delivered": 0,
-          "warmup_calls": 757760,
-          "warmup_ms": 35.021917
-        },
-        {
-          "name": "consola",
-          "scenario": "filtered",
-          "round": 3,
-          "calls": 50000000,
-          "elapsed_ms": 36.373292,
-          "delivered": 0,
-          "warmup_calls": 43376640,
-          "warmup_ms": 35.000167
-        },
-        {
-          "name": "@logtape/logtape",
-          "scenario": "console",
-          "round": 3,
-          "calls": 82367,
-          "elapsed_ms": 51.605999999999995,
-          "delivered": 82367,
-          "warmup_calls": 45056,
-          "warmup_ms": 35.555792
-        },
-        {
-          "name": "debug",
-          "scenario": "filtered",
-          "round": 3,
-          "calls": 15758481,
-          "elapsed_ms": 58.29558300000001,
-          "delivered": 0,
-          "warmup_calls": 8486912,
-          "warmup_ms": 35.0065
+          "warmup_ms": 7.312250000000002
         },
         {
           "name": "tslog",
-          "scenario": "structured",
-          "round": 3,
-          "calls": 64403,
-          "elapsed_ms": 49.97583300000001,
-          "delivered": 64403,
-          "warmup_calls": 36864,
-          "warmup_ms": 37.205583000000004
-        },
-        {
-          "name": "loglevel",
-          "scenario": "filtered",
-          "round": 3,
-          "calls": 50000000,
-          "elapsed_ms": 5.866,
-          "delivered": 0,
-          "warmup_calls": 50003968,
-          "warmup_ms": 7.1737079999999995
+          "scenario": "console",
+          "round": 0,
+          "calls": 42845,
+          "elapsed_ms": 51.311082999999996,
+          "delivered": 42845,
+          "warmup_calls": 24576,
+          "warmup_ms": 37.284499999999994
         },
         {
           "name": "zlog",
-          "scenario": "filtered",
-          "round": 4,
-          "calls": 50000000,
-          "elapsed_ms": 11.493040999999998,
-          "delivered": 0,
-          "warmup_calls": 50003968,
-          "warmup_ms": 13.549916999999999
-        },
-        {
-          "name": "zlog",
-          "scenario": "structured",
-          "round": 4,
-          "calls": 127610,
-          "elapsed_ms": 62.546708,
-          "delivered": 127610,
-          "warmup_calls": 69632,
-          "warmup_ms": 35.468125
-        },
-        {
-          "name": "loglevel",
-          "scenario": "filtered",
-          "round": 4,
-          "calls": 50000000,
-          "elapsed_ms": 5.684207999999998,
-          "delivered": 0,
-          "warmup_calls": 50003968,
-          "warmup_ms": 7.225833999999999
+          "scenario": "console",
+          "round": 0,
+          "calls": 3604149,
+          "elapsed_ms": 57.28854100000001,
+          "delivered": 3604149,
+          "warmup_calls": 1941504,
+          "warmup_ms": 35.014583
         },
         {
           "name": "loglevel",
           "scenario": "console",
-          "round": 4,
-          "calls": 15936157,
-          "elapsed_ms": 59.997916999999994,
-          "delivered": 15936157,
-          "warmup_calls": 8581120,
-          "warmup_ms": 35.000459000000006
-        },
-        {
-          "name": "consola",
-          "scenario": "console",
-          "round": 4,
-          "calls": 201361,
-          "elapsed_ms": 53.299208,
-          "delivered": 201361,
-          "warmup_calls": 110592,
-          "warmup_ms": 35.699542
-        },
-        {
-          "name": "pino",
-          "scenario": "structured",
-          "round": 4,
-          "calls": 359650,
-          "elapsed_ms": 58.992958,
-          "delivered": 359650,
-          "warmup_calls": 196608,
-          "warmup_ms": 35.533208
-        },
-        {
-          "name": "tslog",
-          "scenario": "console",
-          "round": 4,
-          "calls": 56454,
-          "elapsed_ms": 53.75975,
-          "delivered": 56454,
-          "warmup_calls": 32768,
-          "warmup_ms": 37.728375
-        },
-        {
-          "name": "@logtape/logtape",
-          "scenario": "filtered",
-          "round": 4,
-          "calls": 1378390,
-          "elapsed_ms": 58.024375,
-          "delivered": 0,
-          "warmup_calls": 745472,
-          "warmup_ms": 35.153834
-        },
-        {
-          "name": "debug",
-          "scenario": "filtered",
-          "round": 4,
-          "calls": 15794403,
-          "elapsed_ms": 57.730667000000004,
-          "delivered": 0,
-          "warmup_calls": 8507392,
-          "warmup_ms": 35.011165999999996
-        },
-        {
-          "name": "tslog",
-          "scenario": "filtered",
-          "round": 4,
-          "calls": 24330252,
-          "elapsed_ms": 52.729417,
-          "delivered": 0,
-          "warmup_calls": 13103104,
-          "warmup_ms": 35.005874999999996
-        },
-        {
-          "name": "consola",
-          "scenario": "filtered",
-          "round": 4,
-          "calls": 50000000,
-          "elapsed_ms": 35.646583,
-          "delivered": 0,
-          "warmup_calls": 43425792,
-          "warmup_ms": 35.000457999999995
-        },
-        {
-          "name": "zlog",
-          "scenario": "console",
-          "round": 4,
-          "calls": 1635428,
-          "elapsed_ms": 59.523875,
-          "delivered": 1635428,
-          "warmup_calls": 880640,
-          "warmup_ms": 35.001
-        },
-        {
-          "name": "debug",
-          "scenario": "console",
-          "round": 4,
-          "calls": 296303,
-          "elapsed_ms": 61.375457999999995,
-          "delivered": 296303,
-          "warmup_calls": 159744,
-          "warmup_ms": 35.043083
-        },
-        {
-          "name": "@logtape/logtape",
-          "scenario": "console",
-          "round": 4,
-          "calls": 86246,
-          "elapsed_ms": 52.636917000000004,
-          "delivered": 86246,
-          "warmup_calls": 49152,
-          "warmup_ms": 37.043958
-        },
-        {
-          "name": "pino",
-          "scenario": "filtered",
-          "round": 4,
-          "calls": 50000000,
-          "elapsed_ms": 5.799917000000001,
-          "delivered": 0,
-          "warmup_calls": 50003968,
-          "warmup_ms": 6.980207999999999
-        },
-        {
-          "name": "tslog",
-          "scenario": "structured",
-          "round": 4,
-          "calls": 65239,
-          "elapsed_ms": 49.892500000000005,
-          "delivered": 65239,
-          "warmup_calls": 36864,
-          "warmup_ms": 36.728916999999996
-        },
-        {
-          "name": "@logtape/logtape",
-          "scenario": "structured",
-          "round": 4,
-          "calls": 59155,
-          "elapsed_ms": 49.62183300000001,
-          "delivered": 59155,
-          "warmup_calls": 32768,
-          "warmup_ms": 36.0055
-        },
-        {
-          "name": "zlog",
-          "scenario": "filtered",
-          "round": 5,
-          "calls": 50000000,
-          "elapsed_ms": 11.360084,
-          "delivered": 0,
-          "warmup_calls": 50003968,
-          "warmup_ms": 13.27
-        },
-        {
-          "name": "pino",
-          "scenario": "structured",
-          "round": 5,
-          "calls": 365496,
-          "elapsed_ms": 59.039583,
-          "delivered": 365496,
-          "warmup_calls": 200704,
-          "warmup_ms": 35.693291
-        },
-        {
-          "name": "debug",
-          "scenario": "console",
-          "round": 5,
-          "calls": 294673,
-          "elapsed_ms": 60.940707999999994,
-          "delivered": 294673,
-          "warmup_calls": 159744,
-          "warmup_ms": 35.236833000000004
-        },
-        {
-          "name": "loglevel",
-          "scenario": "filtered",
-          "round": 5,
-          "calls": 50000000,
-          "elapsed_ms": 5.8757909999999995,
-          "delivered": 0,
-          "warmup_calls": 50003968,
-          "warmup_ms": 7.209249999999999
-        },
-        {
-          "name": "zlog",
-          "scenario": "structured",
-          "round": 5,
-          "calls": 124545,
-          "elapsed_ms": 61.730416999999996,
-          "delivered": 124545,
-          "warmup_calls": 69632,
-          "warmup_ms": 36.340917
-        },
-        {
-          "name": "zlog",
-          "scenario": "console",
-          "round": 5,
-          "calls": 1601318,
-          "elapsed_ms": 58.288709000000004,
-          "delivered": 1601318,
-          "warmup_calls": 864256,
-          "warmup_ms": 35.081500000000005
-        },
-        {
-          "name": "loglevel",
-          "scenario": "console",
-          "round": 5,
-          "calls": 16282482,
-          "elapsed_ms": 60.033542,
-          "delivered": 16282482,
-          "warmup_calls": 8769536,
-          "warmup_ms": 35.008165999999996
-        },
-        {
-          "name": "@logtape/logtape",
-          "scenario": "console",
-          "round": 5,
-          "calls": 83551,
-          "elapsed_ms": 50.713625,
-          "delivered": 83551,
-          "warmup_calls": 45056,
-          "warmup_ms": 35.051958
-        },
-        {
-          "name": "@logtape/logtape",
-          "scenario": "structured",
-          "round": 5,
-          "calls": 58394,
-          "elapsed_ms": 48.411916999999995,
-          "delivered": 58394,
-          "warmup_calls": 32768,
-          "warmup_ms": 36.474708
-        },
-        {
-          "name": "debug",
-          "scenario": "filtered",
-          "round": 5,
-          "calls": 15948944,
-          "elapsed_ms": 59.44116699999999,
-          "delivered": 0,
-          "warmup_calls": 8609792,
-          "warmup_ms": 35.08925
-        },
-        {
-          "name": "consola",
-          "scenario": "console",
-          "round": 5,
-          "calls": 199431,
-          "elapsed_ms": 53.629332999999995,
-          "delivered": 199431,
-          "warmup_calls": 110592,
-          "warmup_ms": 36.044875000000005
-        },
-        {
-          "name": "tslog",
-          "scenario": "console",
-          "round": 5,
-          "calls": 55652,
-          "elapsed_ms": 52.808167,
-          "delivered": 55652,
-          "warmup_calls": 32768,
-          "warmup_ms": 38.271792000000005
-        },
-        {
-          "name": "pino",
-          "scenario": "filtered",
-          "round": 5,
-          "calls": 50000000,
-          "elapsed_ms": 5.809833000000001,
-          "delivered": 0,
-          "warmup_calls": 50003968,
-          "warmup_ms": 7.108708000000002
-        },
-        {
-          "name": "tslog",
-          "scenario": "filtered",
-          "round": 5,
-          "calls": 22976596,
-          "elapsed_ms": 49.997459000000006,
-          "delivered": 0,
-          "warmup_calls": 12374016,
-          "warmup_ms": 35.005666000000005
-        },
-        {
-          "name": "@logtape/logtape",
-          "scenario": "filtered",
-          "round": 5,
-          "calls": 1412565,
-          "elapsed_ms": 59.345499999999994,
-          "delivered": 0,
-          "warmup_calls": 761856,
-          "warmup_ms": 35.05725
-        },
-        {
-          "name": "tslog",
-          "scenario": "structured",
-          "round": 5,
-          "calls": 64804,
-          "elapsed_ms": 49.38633300000001,
-          "delivered": 64804,
-          "warmup_calls": 36864,
-          "warmup_ms": 36.97525
-        },
-        {
-          "name": "consola",
-          "scenario": "filtered",
-          "round": 5,
-          "calls": 50000000,
-          "elapsed_ms": 35.866209,
-          "delivered": 0,
-          "warmup_calls": 44412928,
-          "warmup_ms": 35.001792
-        },
-        {
-          "name": "pino",
-          "scenario": "structured",
-          "round": 6,
-          "calls": 355962,
-          "elapsed_ms": 58.71295799999999,
-          "delivered": 355962,
-          "warmup_calls": 192512,
-          "warmup_ms": 35.153416
-        },
-        {
-          "name": "consola",
-          "scenario": "console",
-          "round": 6,
-          "calls": 193972,
-          "elapsed_ms": 51.526832999999996,
-          "delivered": 193972,
-          "warmup_calls": 106496,
-          "warmup_ms": 35.686833
-        },
-        {
-          "name": "zlog",
-          "scenario": "structured",
-          "round": 6,
-          "calls": 127475,
-          "elapsed_ms": 63.022375000000004,
-          "delivered": 127475,
-          "warmup_calls": 69632,
-          "warmup_ms": 35.505666
-        },
-        {
-          "name": "zlog",
-          "scenario": "console",
-          "round": 6,
-          "calls": 1587687,
-          "elapsed_ms": 58.048292,
-          "delivered": 1587687,
-          "warmup_calls": 860160,
-          "warmup_ms": 35.215
-        },
-        {
-          "name": "@logtape/logtape",
-          "scenario": "filtered",
-          "round": 6,
-          "calls": 1383898,
-          "elapsed_ms": 58.604834000000004,
-          "delivered": 0,
-          "warmup_calls": 745472,
-          "warmup_ms": 35.013917
-        },
-        {
-          "name": "loglevel",
-          "scenario": "filtered",
-          "round": 6,
-          "calls": 50000000,
-          "elapsed_ms": 5.839791999999999,
-          "delivered": 0,
-          "warmup_calls": 50003968,
-          "warmup_ms": 7.200332999999999
-        },
-        {
-          "name": "tslog",
-          "scenario": "console",
-          "round": 6,
-          "calls": 56154,
-          "elapsed_ms": 52.801792000000006,
-          "delivered": 56154,
-          "warmup_calls": 32768,
-          "warmup_ms": 37.930084
-        },
-        {
-          "name": "pino",
-          "scenario": "filtered",
-          "round": 6,
-          "calls": 50000000,
-          "elapsed_ms": 5.986584000000001,
-          "delivered": 0,
-          "warmup_calls": 50003968,
-          "warmup_ms": 7.137125000000001
-        },
-        {
-          "name": "@logtape/logtape",
-          "scenario": "console",
-          "round": 6,
-          "calls": 81983,
-          "elapsed_ms": 50.265916,
-          "delivered": 81983,
-          "warmup_calls": 45056,
-          "warmup_ms": 35.722334000000004
-        },
-        {
-          "name": "debug",
-          "scenario": "console",
-          "round": 6,
-          "calls": 294698,
-          "elapsed_ms": 61.017125,
-          "delivered": 294698,
-          "warmup_calls": 159744,
-          "warmup_ms": 35.233958
-        },
-        {
-          "name": "tslog",
-          "scenario": "filtered",
-          "round": 6,
-          "calls": 23622905,
-          "elapsed_ms": 51.767333,
-          "delivered": 0,
-          "warmup_calls": 12722176,
-          "warmup_ms": 35.005916
-        },
-        {
-          "name": "debug",
-          "scenario": "filtered",
-          "round": 6,
-          "calls": 14368686,
-          "elapsed_ms": 58.69975,
-          "delivered": 0,
-          "warmup_calls": 7737344,
-          "warmup_ms": 35.001625000000004
-        },
-        {
-          "name": "@logtape/logtape",
-          "scenario": "structured",
-          "round": 6,
-          "calls": 57767,
-          "elapsed_ms": 50.256375000000006,
-          "delivered": 57767,
-          "warmup_calls": 32768,
-          "warmup_ms": 36.870833
-        },
-        {
-          "name": "consola",
-          "scenario": "filtered",
-          "round": 6,
-          "calls": 50000000,
-          "elapsed_ms": 35.801917,
-          "delivered": 0,
-          "warmup_calls": 42614784,
-          "warmup_ms": 35.000416
-        },
-        {
-          "name": "loglevel",
-          "scenario": "console",
-          "round": 6,
-          "calls": 16079307,
-          "elapsed_ms": 59.77975,
-          "delivered": 16079307,
-          "warmup_calls": 8658944,
+          "round": 0,
+          "calls": 16307490,
+          "elapsed_ms": 60.555292,
+          "delivered": 16307490,
+          "warmup_calls": 8781824,
           "warmup_ms": 35.003459
         },
         {
+          "name": "debug",
+          "scenario": "filtered",
+          "round": 0,
+          "calls": 16045159,
+          "elapsed_ms": 57.738125000000004,
+          "delivered": 0,
+          "warmup_calls": 8642560,
+          "warmup_ms": 35.011583
+        },
+        {
+          "name": "zlog",
+          "scenario": "filtered",
+          "round": 0,
+          "calls": 50000000,
+          "elapsed_ms": 5.941458000000001,
+          "delivered": 0,
+          "warmup_calls": 50003968,
+          "warmup_ms": 7.9296250000000015
+        },
+        {
+          "name": "consola",
+          "scenario": "filtered",
+          "round": 0,
+          "calls": 50000000,
+          "elapsed_ms": 37.288125,
+          "delivered": 0,
+          "warmup_calls": 42205184,
+          "warmup_ms": 35.001416000000006
+        },
+        {
+          "name": "tslog",
+          "scenario": "filtered",
+          "round": 0,
+          "calls": 22788543,
+          "elapsed_ms": 48.03512500000001,
+          "delivered": 0,
+          "warmup_calls": 12271616,
+          "warmup_ms": 35.002459
+        },
+        {
+          "name": "tslog",
+          "scenario": "structured",
+          "round": 0,
+          "calls": 65300,
+          "elapsed_ms": 48.537957999999996,
+          "delivered": 65300,
+          "warmup_calls": 36864,
+          "warmup_ms": 36.694833
+        },
+        {
+          "name": "zlog",
+          "scenario": "structured",
+          "round": 0,
+          "calls": 553642,
+          "elapsed_ms": 58.658417,
+          "delivered": 553642,
+          "warmup_calls": 299008,
+          "warmup_ms": 35.10487499999999
+        },
+        {
+          "name": "zlog",
+          "scenario": "filtered",
+          "round": 1,
+          "calls": 50000000,
+          "elapsed_ms": 5.988792,
+          "delivered": 0,
+          "warmup_calls": 50003968,
+          "warmup_ms": 7.998749999999998
+        },
+        {
+          "name": "tslog",
+          "scenario": "console",
+          "round": 1,
+          "calls": 43871,
+          "elapsed_ms": 52.17358399999999,
+          "delivered": 43871,
+          "warmup_calls": 24576,
+          "warmup_ms": 36.4125
+        },
+        {
+          "name": "zlog",
+          "scenario": "structured",
+          "round": 1,
+          "calls": 561087,
+          "elapsed_ms": 57.659375,
+          "delivered": 561087,
+          "warmup_calls": 307200,
+          "warmup_ms": 35.588083999999995
+        },
+        {
+          "name": "tslog",
+          "scenario": "filtered",
+          "round": 1,
+          "calls": 23433045,
+          "elapsed_ms": 49.39525,
+          "delivered": 0,
+          "warmup_calls": 12619776,
+          "warmup_ms": 35.0055
+        },
+        {
+          "name": "loglevel",
+          "scenario": "console",
+          "round": 1,
+          "calls": 16149965,
+          "elapsed_ms": 60.424917,
+          "delivered": 16149965,
+          "warmup_calls": 8712192,
+          "warmup_ms": 35.064625
+        },
+        {
+          "name": "consola",
+          "scenario": "filtered",
+          "round": 1,
+          "calls": 50000000,
+          "elapsed_ms": 37.258666999999996,
+          "delivered": 0,
+          "warmup_calls": 41902080,
+          "warmup_ms": 35.002958
+        },
+        {
+          "name": "consola",
+          "scenario": "console",
+          "round": 1,
+          "calls": 131959,
+          "elapsed_ms": 52.237666999999995,
+          "delivered": 131959,
+          "warmup_calls": 73728,
+          "warmup_ms": 36.316666999999995
+        },
+        {
+          "name": "pino",
+          "scenario": "filtered",
+          "round": 1,
+          "calls": 50000000,
+          "elapsed_ms": 5.948499999999999,
+          "delivered": 0,
+          "warmup_calls": 50003968,
+          "warmup_ms": 7.228875000000002
+        },
+        {
+          "name": "@logtape/logtape",
+          "scenario": "structured",
+          "round": 1,
+          "calls": 60281,
+          "elapsed_ms": 51.30491599999999,
+          "delivered": 60281,
+          "warmup_calls": 32768,
+          "warmup_ms": 35.333333999999994
+        },
+        {
+          "name": "loglevel",
+          "scenario": "filtered",
+          "round": 1,
+          "calls": 50000000,
+          "elapsed_ms": 5.9062909999999995,
+          "delivered": 0,
+          "warmup_calls": 50003968,
+          "warmup_ms": 7.366790999999999
+        },
+        {
+          "name": "debug",
+          "scenario": "filtered",
+          "round": 1,
+          "calls": 16101991,
+          "elapsed_ms": 57.937417,
+          "delivered": 0,
+          "warmup_calls": 8671232,
+          "warmup_ms": 35.00375
+        },
+        {
+          "name": "@logtape/logtape",
+          "scenario": "filtered",
+          "round": 1,
+          "calls": 1362824,
+          "elapsed_ms": 59.1035,
+          "delivered": 0,
+          "warmup_calls": 737280,
+          "warmup_ms": 35.164625
+        },
+        {
+          "name": "debug",
+          "scenario": "console",
+          "round": 1,
+          "calls": 249045,
+          "elapsed_ms": 59.122792,
+          "delivered": 249045,
+          "warmup_calls": 135168,
+          "warmup_ms": 35.278458
+        },
+        {
+          "name": "zlog",
+          "scenario": "console",
+          "round": 1,
+          "calls": 3799394,
+          "elapsed_ms": 59.364208,
+          "delivered": 3799394,
+          "warmup_calls": 2048000,
+          "warmup_ms": 35.037167
+        },
+        {
+          "name": "@logtape/logtape",
+          "scenario": "console",
+          "round": 1,
+          "calls": 79854,
+          "elapsed_ms": 52.287917,
+          "delivered": 79854,
+          "warmup_calls": 45056,
+          "warmup_ms": 36.674709
+        },
+        {
+          "name": "tslog",
+          "scenario": "structured",
+          "round": 1,
+          "calls": 68260,
+          "elapsed_ms": 48.404292,
+          "delivered": 68260,
+          "warmup_calls": 36864,
+          "warmup_ms": 35.10325
+        },
+        {
+          "name": "pino",
+          "scenario": "structured",
+          "round": 1,
+          "calls": 283082,
+          "elapsed_ms": 57.077875,
+          "delivered": 283082,
+          "warmup_calls": 155648,
+          "warmup_ms": 35.739167
+        },
+        {
+          "name": "zlog",
+          "scenario": "filtered",
+          "round": 2,
+          "calls": 50000000,
+          "elapsed_ms": 5.906834,
+          "delivered": 0,
+          "warmup_calls": 50003968,
+          "warmup_ms": 7.890834000000002
+        },
+        {
+          "name": "consola",
+          "scenario": "console",
+          "round": 2,
+          "calls": 113935,
+          "elapsed_ms": 46.123,
+          "delivered": 113935,
+          "warmup_calls": 61440,
+          "warmup_ms": 35.051708000000005
+        },
+        {
+          "name": "consola",
+          "scenario": "filtered",
+          "round": 2,
+          "calls": 50000000,
+          "elapsed_ms": 36.74616699999999,
+          "delivered": 0,
+          "warmup_calls": 42041344,
+          "warmup_ms": 35.002334000000005
+        },
+        {
+          "name": "loglevel",
+          "scenario": "filtered",
+          "round": 2,
+          "calls": 50000000,
+          "elapsed_ms": 5.898208,
+          "delivered": 0,
+          "warmup_calls": 50003968,
+          "warmup_ms": 7.280083000000001
+        },
+        {
+          "name": "@logtape/logtape",
+          "scenario": "structured",
+          "round": 2,
+          "calls": 62490,
+          "elapsed_ms": 51.465583,
+          "delivered": 62490,
+          "warmup_calls": 36864,
+          "warmup_ms": 38.344625
+        },
+        {
+          "name": "zlog",
+          "scenario": "console",
+          "round": 2,
+          "calls": 3806640,
+          "elapsed_ms": 58.600375,
+          "delivered": 3806640,
+          "warmup_calls": 2052096,
+          "warmup_ms": 35.040417
+        },
+        {
+          "name": "loglevel",
+          "scenario": "console",
+          "round": 2,
+          "calls": 16305278,
+          "elapsed_ms": 60.45025,
+          "delivered": 16305278,
+          "warmup_calls": 8781824,
+          "warmup_ms": 35.008207999999996
+        },
+        {
+          "name": "@logtape/logtape",
+          "scenario": "filtered",
+          "round": 2,
+          "calls": 1363167,
+          "elapsed_ms": 58.761334,
+          "delivered": 0,
+          "warmup_calls": 737280,
+          "warmup_ms": 35.155792000000005
+        },
+        {
+          "name": "zlog",
+          "scenario": "structured",
+          "round": 2,
+          "calls": 565501,
+          "elapsed_ms": 57.95391699999999,
+          "delivered": 565501,
+          "warmup_calls": 307200,
+          "warmup_ms": 35.31029100000001
+        },
+        {
+          "name": "@logtape/logtape",
+          "scenario": "console",
+          "round": 2,
+          "calls": 79451,
+          "elapsed_ms": 51.81587499999999,
+          "delivered": 79451,
+          "warmup_calls": 45056,
+          "warmup_ms": 36.860958
+        },
+        {
+          "name": "tslog",
+          "scenario": "console",
+          "round": 2,
+          "calls": 42972,
+          "elapsed_ms": 51.12654199999999,
+          "delivered": 42972,
+          "warmup_calls": 24576,
+          "warmup_ms": 37.173583
+        },
+        {
+          "name": "pino",
+          "scenario": "filtered",
+          "round": 2,
+          "calls": 50000000,
+          "elapsed_ms": 5.925209000000002,
+          "delivered": 0,
+          "warmup_calls": 50003968,
+          "warmup_ms": 7.335583
+        },
+        {
+          "name": "debug",
+          "scenario": "console",
+          "round": 2,
+          "calls": 255707,
+          "elapsed_ms": 61.394999999999996,
+          "delivered": 255707,
+          "warmup_calls": 139264,
+          "warmup_ms": 35.4005
+        },
+        {
+          "name": "debug",
+          "scenario": "filtered",
+          "round": 2,
+          "calls": 16562490,
+          "elapsed_ms": 58.662708,
+          "delivered": 0,
+          "warmup_calls": 8921088,
+          "warmup_ms": 35.011084000000004
+        },
+        {
+          "name": "tslog",
+          "scenario": "filtered",
+          "round": 2,
+          "calls": 22100028,
+          "elapsed_ms": 47.335083000000004,
+          "delivered": 0,
+          "warmup_calls": 11902976,
+          "warmup_ms": 35.008708
+        },
+        {
+          "name": "tslog",
+          "scenario": "structured",
+          "round": 2,
+          "calls": 68452,
+          "elapsed_ms": 48.441125,
+          "delivered": 68452,
+          "warmup_calls": 36864,
+          "warmup_ms": 35.004833000000005
+        },
+        {
+          "name": "pino",
+          "scenario": "structured",
+          "round": 2,
+          "calls": 283655,
+          "elapsed_ms": 56.919709,
+          "delivered": 283655,
+          "warmup_calls": 155648,
+          "warmup_ms": 35.667
+        },
+        {
+          "name": "zlog",
+          "scenario": "filtered",
+          "round": 3,
+          "calls": 50000000,
+          "elapsed_ms": 6.521458000000003,
+          "delivered": 0,
+          "warmup_calls": 50003968,
+          "warmup_ms": 8.224667
+        },
+        {
+          "name": "consola",
+          "scenario": "console",
+          "round": 3,
+          "calls": 111627,
+          "elapsed_ms": 50.97449999999999,
+          "delivered": 111627,
+          "warmup_calls": 61440,
+          "warmup_ms": 35.776332999999994
+        },
+        {
+          "name": "zlog",
+          "scenario": "structured",
+          "round": 3,
+          "calls": 557290,
+          "elapsed_ms": 58.82449999999999,
+          "delivered": 557290,
+          "warmup_calls": 303104,
+          "warmup_ms": 35.352791999999994
+        },
+        {
+          "name": "zlog",
+          "scenario": "console",
+          "round": 3,
+          "calls": 3771748,
+          "elapsed_ms": 58.450708999999996,
+          "delivered": 3771748,
+          "warmup_calls": 2031616,
+          "warmup_ms": 35.011624999999995
+        },
+        {
+          "name": "pino",
+          "scenario": "structured",
+          "round": 3,
+          "calls": 284018,
+          "elapsed_ms": 56.2985,
+          "delivered": 284018,
+          "warmup_calls": 155648,
+          "warmup_ms": 35.621458
+        },
+        {
+          "name": "debug",
+          "scenario": "console",
+          "round": 3,
+          "calls": 246282,
+          "elapsed_ms": 63.548708000000005,
+          "delivered": 246282,
+          "warmup_calls": 135168,
+          "warmup_ms": 35.674291000000004
+        },
+        {
+          "name": "tslog",
+          "scenario": "console",
+          "round": 3,
+          "calls": 42729,
+          "elapsed_ms": 52.8225,
+          "delivered": 42729,
+          "warmup_calls": 24576,
+          "warmup_ms": 37.385666
+        },
+        {
+          "name": "tslog",
+          "scenario": "filtered",
+          "round": 3,
+          "calls": 22764966,
+          "elapsed_ms": 50.83362499999999,
+          "delivered": 0,
+          "warmup_calls": 12259328,
+          "warmup_ms": 35.003625
+        },
+        {
+          "name": "loglevel",
+          "scenario": "console",
+          "round": 3,
+          "calls": 16062470,
+          "elapsed_ms": 59.587833,
+          "delivered": 16062470,
+          "warmup_calls": 8650752,
+          "warmup_ms": 35.007
+        },
+        {
+          "name": "pino",
+          "scenario": "filtered",
+          "round": 3,
+          "calls": 50000000,
+          "elapsed_ms": 5.972583,
+          "delivered": 0,
+          "warmup_calls": 50003968,
+          "warmup_ms": 7.3309169999999995
+        },
+        {
+          "name": "@logtape/logtape",
+          "scenario": "structured",
+          "round": 3,
+          "calls": 51081,
+          "elapsed_ms": 44.901624999999996,
+          "delivered": 51081,
+          "warmup_calls": 28672,
+          "warmup_ms": 36.48475
+        },
+        {
+          "name": "@logtape/logtape",
+          "scenario": "filtered",
+          "round": 3,
+          "calls": 1593422,
+          "elapsed_ms": 55.362208,
+          "delivered": 0,
+          "warmup_calls": 860160,
+          "warmup_ms": 35.088249999999995
+        },
+        {
+          "name": "consola",
+          "scenario": "filtered",
+          "round": 3,
+          "calls": 50000000,
+          "elapsed_ms": 36.988834,
+          "delivered": 0,
+          "warmup_calls": 41865216,
+          "warmup_ms": 35.002666
+        },
+        {
+          "name": "@logtape/logtape",
+          "scenario": "console",
+          "round": 3,
+          "calls": 74467,
+          "elapsed_ms": 49.203250000000004,
+          "delivered": 74467,
+          "warmup_calls": 40960,
+          "warmup_ms": 35.752916
+        },
+        {
+          "name": "debug",
+          "scenario": "filtered",
+          "round": 3,
+          "calls": 16085056,
+          "elapsed_ms": 58.21750000000001,
+          "delivered": 0,
+          "warmup_calls": 8663040,
+          "warmup_ms": 35.0075
+        },
+        {
+          "name": "tslog",
+          "scenario": "structured",
+          "round": 3,
+          "calls": 65183,
+          "elapsed_ms": 49.268457999999995,
+          "delivered": 65183,
+          "warmup_calls": 36864,
+          "warmup_ms": 36.760334
+        },
+        {
+          "name": "loglevel",
+          "scenario": "filtered",
+          "round": 3,
+          "calls": 50000000,
+          "elapsed_ms": 5.974584,
+          "delivered": 0,
+          "warmup_calls": 50003968,
+          "warmup_ms": 7.448582999999999
+        },
+        {
+          "name": "zlog",
+          "scenario": "filtered",
+          "round": 4,
+          "calls": 50000000,
+          "elapsed_ms": 5.939832999999997,
+          "delivered": 0,
+          "warmup_calls": 50003968,
+          "warmup_ms": 8.021792000000001
+        },
+        {
+          "name": "zlog",
+          "scenario": "structured",
+          "round": 4,
+          "calls": 529999,
+          "elapsed_ms": 55.46525,
+          "delivered": 529999,
+          "warmup_calls": 286720,
+          "warmup_ms": 35.163834
+        },
+        {
+          "name": "loglevel",
+          "scenario": "filtered",
+          "round": 4,
+          "calls": 50000000,
+          "elapsed_ms": 6.0120830000000005,
+          "delivered": 0,
+          "warmup_calls": 50003968,
+          "warmup_ms": 7.504125000000002
+        },
+        {
+          "name": "loglevel",
+          "scenario": "console",
+          "round": 4,
+          "calls": 16276388,
+          "elapsed_ms": 60.689167000000005,
+          "delivered": 16276388,
+          "warmup_calls": 8765440,
+          "warmup_ms": 35.004917
+        },
+        {
+          "name": "consola",
+          "scenario": "console",
+          "round": 4,
+          "calls": 132456,
+          "elapsed_ms": 52.342957999999996,
+          "delivered": 132456,
+          "warmup_calls": 73728,
+          "warmup_ms": 36.180375
+        },
+        {
+          "name": "pino",
+          "scenario": "structured",
+          "round": 4,
+          "calls": 285095,
+          "elapsed_ms": 56.753541000000006,
+          "delivered": 285095,
+          "warmup_calls": 155648,
+          "warmup_ms": 35.486833000000004
+        },
+        {
+          "name": "tslog",
+          "scenario": "console",
+          "round": 4,
+          "calls": 43299,
+          "elapsed_ms": 51.568541,
+          "delivered": 43299,
+          "warmup_calls": 24576,
+          "warmup_ms": 36.893291000000005
+        },
+        {
+          "name": "@logtape/logtape",
+          "scenario": "filtered",
+          "round": 4,
+          "calls": 1341503,
+          "elapsed_ms": 59.223499999999994,
+          "delivered": 0,
+          "warmup_calls": 724992,
+          "warmup_ms": 35.128125
+        },
+        {
+          "name": "debug",
+          "scenario": "filtered",
+          "round": 4,
+          "calls": 15847238,
+          "elapsed_ms": 57.06125000000001,
+          "delivered": 0,
+          "warmup_calls": 8536064,
+          "warmup_ms": 35.012042
+        },
+        {
+          "name": "tslog",
+          "scenario": "filtered",
+          "round": 4,
+          "calls": 22345408,
+          "elapsed_ms": 49.91470900000001,
+          "delivered": 0,
+          "warmup_calls": 12034048,
+          "warmup_ms": 35.005542
+        },
+        {
+          "name": "consola",
+          "scenario": "filtered",
+          "round": 4,
+          "calls": 50000000,
+          "elapsed_ms": 36.833417,
+          "delivered": 0,
+          "warmup_calls": 42676224,
+          "warmup_ms": 35.001875
+        },
+        {
+          "name": "zlog",
+          "scenario": "console",
+          "round": 4,
+          "calls": 3777123,
+          "elapsed_ms": 58.594292,
+          "delivered": 3777123,
+          "warmup_calls": 2035712,
+          "warmup_ms": 35.032292
+        },
+        {
+          "name": "debug",
+          "scenario": "console",
+          "round": 4,
+          "calls": 255960,
+          "elapsed_ms": 61.320291000000005,
+          "delivered": 255960,
+          "warmup_calls": 139264,
+          "warmup_ms": 35.365542000000005
+        },
+        {
+          "name": "@logtape/logtape",
+          "scenario": "console",
+          "round": 4,
+          "calls": 76059,
+          "elapsed_ms": 50.124584,
+          "delivered": 76059,
+          "warmup_calls": 40960,
+          "warmup_ms": 35.004290999999995
+        },
+        {
+          "name": "pino",
+          "scenario": "filtered",
+          "round": 4,
+          "calls": 50000000,
+          "elapsed_ms": 6.077833000000002,
+          "delivered": 0,
+          "warmup_calls": 50003968,
+          "warmup_ms": 7.418915999999999
+        },
+        {
+          "name": "tslog",
+          "scenario": "structured",
+          "round": 4,
+          "calls": 64414,
+          "elapsed_ms": 48.592082999999995,
+          "delivered": 64414,
+          "warmup_calls": 36864,
+          "warmup_ms": 37.199583000000004
+        },
+        {
+          "name": "@logtape/logtape",
+          "scenario": "structured",
+          "round": 4,
+          "calls": 59200,
+          "elapsed_ms": 49.353291999999996,
+          "delivered": 59200,
+          "warmup_calls": 32768,
+          "warmup_ms": 35.978459
+        },
+        {
+          "name": "zlog",
+          "scenario": "filtered",
+          "round": 5,
+          "calls": 50000000,
+          "elapsed_ms": 6.078832999999996,
+          "delivered": 0,
+          "warmup_calls": 50003968,
+          "warmup_ms": 8.090458000000002
+        },
+        {
+          "name": "pino",
+          "scenario": "structured",
+          "round": 5,
+          "calls": 285760,
+          "elapsed_ms": 58.36225,
+          "delivered": 285760,
+          "warmup_calls": 155648,
+          "warmup_ms": 35.40425
+        },
+        {
+          "name": "debug",
+          "scenario": "console",
+          "round": 5,
+          "calls": 254119,
+          "elapsed_ms": 61.430167,
+          "delivered": 254119,
+          "warmup_calls": 139264,
+          "warmup_ms": 35.621667
+        },
+        {
+          "name": "loglevel",
+          "scenario": "filtered",
+          "round": 5,
+          "calls": 50000000,
+          "elapsed_ms": 5.931625,
+          "delivered": 0,
+          "warmup_calls": 50003968,
+          "warmup_ms": 7.406374999999997
+        },
+        {
+          "name": "zlog",
+          "scenario": "structured",
+          "round": 5,
+          "calls": 560671,
+          "elapsed_ms": 57.312290999999995,
+          "delivered": 560671,
+          "warmup_calls": 303104,
+          "warmup_ms": 35.139625
+        },
+        {
+          "name": "zlog",
+          "scenario": "console",
+          "round": 5,
+          "calls": 3737012,
+          "elapsed_ms": 58.057041000000005,
+          "delivered": 3737012,
+          "warmup_calls": 2019328,
+          "warmup_ms": 35.123333
+        },
+        {
+          "name": "loglevel",
+          "scenario": "console",
+          "round": 5,
+          "calls": 16171411,
+          "elapsed_ms": 59.915917,
+          "delivered": 16171411,
+          "warmup_calls": 8712192,
+          "warmup_ms": 35.018125
+        },
+        {
+          "name": "@logtape/logtape",
+          "scenario": "console",
+          "round": 5,
+          "calls": 79508,
+          "elapsed_ms": 52.132208,
+          "delivered": 79508,
+          "warmup_calls": 45056,
+          "warmup_ms": 36.834625
+        },
+        {
+          "name": "@logtape/logtape",
+          "scenario": "structured",
+          "round": 5,
+          "calls": 59011,
+          "elapsed_ms": 49.841834,
+          "delivered": 59011,
+          "warmup_calls": 32768,
+          "warmup_ms": 36.0935
+        },
+        {
+          "name": "debug",
+          "scenario": "filtered",
+          "round": 5,
+          "calls": 16300137,
+          "elapsed_ms": 58.343999999999994,
+          "delivered": 0,
+          "warmup_calls": 8777728,
+          "warmup_ms": 35.002916
+        },
+        {
+          "name": "consola",
+          "scenario": "console",
+          "round": 5,
+          "calls": 127496,
+          "elapsed_ms": 50.735917,
+          "delivered": 127496,
+          "warmup_calls": 69632,
+          "warmup_ms": 35.499916999999996
+        },
+        {
+          "name": "tslog",
+          "scenario": "console",
+          "round": 5,
+          "calls": 43279,
+          "elapsed_ms": 51.45079199999999,
+          "delivered": 43279,
+          "warmup_calls": 24576,
+          "warmup_ms": 36.910542
+        },
+        {
+          "name": "pino",
+          "scenario": "filtered",
+          "round": 5,
+          "calls": 50000000,
+          "elapsed_ms": 5.831333999999998,
+          "delivered": 0,
+          "warmup_calls": 50003968,
+          "warmup_ms": 7.347041999999998
+        },
+        {
+          "name": "tslog",
+          "scenario": "filtered",
+          "round": 5,
+          "calls": 21966093,
+          "elapsed_ms": 47.316250000000004,
+          "delivered": 0,
+          "warmup_calls": 11829248,
+          "warmup_ms": 35.004
+        },
+        {
+          "name": "@logtape/logtape",
+          "scenario": "filtered",
+          "round": 5,
+          "calls": 1350219,
+          "elapsed_ms": 58.364292,
+          "delivered": 0,
+          "warmup_calls": 729088,
+          "warmup_ms": 35.098542
+        },
+        {
+          "name": "tslog",
+          "scenario": "structured",
+          "round": 5,
+          "calls": 64619,
+          "elapsed_ms": 48.762709,
+          "delivered": 64619,
+          "warmup_calls": 36864,
+          "warmup_ms": 37.081417
+        },
+        {
+          "name": "consola",
+          "scenario": "filtered",
+          "round": 5,
+          "calls": 50000000,
+          "elapsed_ms": 37.18145799999999,
+          "delivered": 0,
+          "warmup_calls": 41717760,
+          "warmup_ms": 35.000375000000005
+        },
+        {
+          "name": "pino",
+          "scenario": "structured",
+          "round": 6,
+          "calls": 283540,
+          "elapsed_ms": 56.553542,
+          "delivered": 283540,
+          "warmup_calls": 155648,
+          "warmup_ms": 35.6815
+        },
+        {
+          "name": "consola",
+          "scenario": "console",
+          "round": 6,
+          "calls": 111639,
+          "elapsed_ms": 49.866167,
+          "delivered": 111639,
+          "warmup_calls": 61440,
+          "warmup_ms": 35.772542
+        },
+        {
+          "name": "zlog",
+          "scenario": "structured",
+          "round": 6,
+          "calls": 526954,
+          "elapsed_ms": 57.350750000000005,
+          "delivered": 526954,
+          "warmup_calls": 286720,
+          "warmup_ms": 35.367042
+        },
+        {
+          "name": "zlog",
+          "scenario": "console",
+          "round": 6,
+          "calls": 3710927,
+          "elapsed_ms": 58.38333299999999,
+          "delivered": 3710927,
+          "warmup_calls": 1998848,
+          "warmup_ms": 35.0115
+        },
+        {
+          "name": "@logtape/logtape",
+          "scenario": "filtered",
+          "round": 6,
+          "calls": 1344394,
+          "elapsed_ms": 59.543084,
+          "delivered": 0,
+          "warmup_calls": 724992,
+          "warmup_ms": 35.052583
+        },
+        {
+          "name": "loglevel",
+          "scenario": "filtered",
+          "round": 6,
+          "calls": 50000000,
+          "elapsed_ms": 5.993458,
+          "delivered": 0,
+          "warmup_calls": 50003968,
+          "warmup_ms": 7.513167000000003
+        },
+        {
+          "name": "tslog",
+          "scenario": "console",
+          "round": 6,
+          "calls": 43283,
+          "elapsed_ms": 51.55375,
+          "delivered": 43283,
+          "warmup_calls": 24576,
+          "warmup_ms": 36.906875
+        },
+        {
+          "name": "pino",
+          "scenario": "filtered",
+          "round": 6,
+          "calls": 50000000,
+          "elapsed_ms": 6.049292000000001,
+          "delivered": 0,
+          "warmup_calls": 50003968,
+          "warmup_ms": 7.514959000000001
+        },
+        {
+          "name": "@logtape/logtape",
+          "scenario": "console",
+          "round": 6,
+          "calls": 79337,
+          "elapsed_ms": 52.124459,
+          "delivered": 79337,
+          "warmup_calls": 45056,
+          "warmup_ms": 36.913916
+        },
+        {
+          "name": "debug",
+          "scenario": "console",
+          "round": 6,
+          "calls": 256778,
+          "elapsed_ms": 61.61816700000001,
+          "delivered": 256778,
+          "warmup_calls": 139264,
+          "warmup_ms": 35.25283399999999
+        },
+        {
+          "name": "tslog",
+          "scenario": "filtered",
+          "round": 6,
+          "calls": 22468356,
+          "elapsed_ms": 47.43987500000001,
+          "delivered": 0,
+          "warmup_calls": 12099584,
+          "warmup_ms": 35.003583
+        },
+        {
+          "name": "debug",
+          "scenario": "filtered",
+          "round": 6,
+          "calls": 16267078,
+          "elapsed_ms": 64.45333299999999,
+          "delivered": 0,
+          "warmup_calls": 8761344,
+          "warmup_ms": 35.008584
+        },
+        {
+          "name": "@logtape/logtape",
+          "scenario": "structured",
+          "round": 6,
+          "calls": 60031,
+          "elapsed_ms": 51.124666000000005,
+          "delivered": 60031,
+          "warmup_calls": 32768,
+          "warmup_ms": 35.480166000000004
+        },
+        {
+          "name": "consola",
+          "scenario": "filtered",
+          "round": 6,
+          "calls": 50000000,
+          "elapsed_ms": 37.180792,
+          "delivered": 0,
+          "warmup_calls": 41705472,
+          "warmup_ms": 35.000625
+        },
+        {
+          "name": "loglevel",
+          "scenario": "console",
+          "round": 6,
+          "calls": 15980561,
+          "elapsed_ms": 59.529875000000004,
+          "delivered": 15980561,
+          "warmup_calls": 8605696,
+          "warmup_ms": 35.003167000000005
+        },
+        {
           "name": "tslog",
           "scenario": "structured",
           "round": 6,
-          "calls": 67513,
-          "elapsed_ms": 49.204625,
-          "delivered": 67513,
-          "warmup_calls": 36864,
-          "warmup_ms": 35.491625
+          "calls": 70363,
+          "elapsed_ms": 50.727292,
+          "delivered": 70363,
+          "warmup_calls": 40960,
+          "warmup_ms": 37.837917
         },
         {
           "name": "zlog",
           "scenario": "filtered",
           "round": 6,
           "calls": 50000000,
-          "elapsed_ms": 11.359458000000004,
+          "elapsed_ms": 5.930250000000001,
           "delivered": 0,
           "warmup_calls": 50003968,
-          "warmup_ms": 13.102332999999998
+          "warmup_ms": 7.927125
         }
       ]
     },
     {
       "runtime": "chrome",
-      "version": "Google Chrome 158.0.8127.109",
+      "version": "Google Chrome 159.0.8154.110",
       "samples": [
         {
           "name": "debug",
           "scenario": "console",
           "round": 0,
-          "calls": 136533,
-          "elapsed_ms": 59.19999999925494,
-          "delivered": 136533,
-          "warmup_calls": 73728,
-          "warmup_ms": 35.100000001490116
+          "calls": 139739,
+          "elapsed_ms": 60.80000001192093,
+          "delivered": 139739,
+          "warmup_calls": 77824,
+          "warmup_ms": 36.20000001788139
         },
         {
           "name": "pino",
           "scenario": "console",
           "round": 0,
-          "calls": 1513765,
-          "elapsed_ms": 64.19999999925494,
-          "delivered": 1513765,
-          "warmup_calls": 815104,
-          "warmup_ms": 35
+          "calls": 1494281,
+          "elapsed_ms": 63.900000005960464,
+          "delivered": 1494281,
+          "warmup_calls": 806912,
+          "warmup_ms": 35.099999994039536
         },
         {
           "name": "tslog",
           "scenario": "structured",
           "round": 0,
-          "calls": 70063,
-          "elapsed_ms": 57.5,
-          "delivered": 70063,
-          "warmup_calls": 40960,
-          "warmup_ms": 38
+          "calls": 68267,
+          "elapsed_ms": 56.70000001788139,
+          "delivered": 68267,
+          "warmup_calls": 36864,
+          "warmup_ms": 35.099999994039536
         },
         {
           "name": "tslog",
           "scenario": "filtered",
           "round": 0,
-          "calls": 14574738,
-          "elapsed_ms": 67.40000000223517,
+          "calls": 13852087,
+          "elapsed_ms": 62.099999994039536,
           "delivered": 0,
-          "warmup_calls": 7847936,
+          "warmup_calls": 7458816,
           "warmup_ms": 35
         },
         {
           "name": "tslog",
           "scenario": "console",
           "round": 0,
-          "calls": 40036,
-          "elapsed_ms": 60.600000001490116,
-          "delivered": 40036,
-          "warmup_calls": 24576,
-          "warmup_ms": 39.899999998509884
+          "calls": 37605,
+          "elapsed_ms": 59.19999998807907,
+          "delivered": 37605,
+          "warmup_calls": 20480,
+          "warmup_ms": 35.400000005960464
         },
         {
           "name": "loglevel",
           "scenario": "filtered",
           "round": 0,
           "calls": 50000000,
-          "elapsed_ms": 13.700000002980232,
+          "elapsed_ms": 14.900000005960464,
           "delivered": 0,
           "warmup_calls": 50003968,
-          "warmup_ms": 18.900000002235174
+          "warmup_ms": 20.100000023841858
         },
         {
           "name": "consola",
           "scenario": "console",
           "round": 0,
-          "calls": 398608,
-          "elapsed_ms": 60.400000002235174,
-          "delivered": 398608,
-          "warmup_calls": 217088,
-          "warmup_ms": 35.400000002235174
+          "calls": 385745,
+          "elapsed_ms": 58.29999998211861,
+          "delivered": 385745,
+          "warmup_calls": 208896,
+          "warmup_ms": 35.19999998807907
         },
         {
           "name": "pino",
           "scenario": "filtered",
           "round": 0,
           "calls": 50000000,
-          "elapsed_ms": 13.5,
+          "elapsed_ms": 14.400000005960464,
           "delivered": 0,
           "warmup_calls": 50003968,
-          "warmup_ms": 18.699999999254942
+          "warmup_ms": 19.69999998807907
         },
         {
           "name": "@logtape/logtape",
           "scenario": "console",
           "round": 0,
-          "calls": 50643,
-          "elapsed_ms": 57.599999997764826,
-          "delivered": 50643,
+          "calls": 50370,
+          "elapsed_ms": 58.80000001192093,
+          "delivered": 50370,
           "warmup_calls": 28672,
-          "warmup_ms": 36.80000000074506
+          "warmup_ms": 37
         },
         {
           "name": "zlog",
           "scenario": "console",
           "round": 0,
-          "calls": 1126982,
-          "elapsed_ms": 62.5,
-          "delivered": 1126982,
-          "warmup_calls": 610304,
-          "warmup_ms": 35.19999999925494
+          "calls": 5446510,
+          "elapsed_ms": 61.5,
+          "delivered": 5446510,
+          "warmup_calls": 2932736,
+          "warmup_ms": 35
         },
         {
           "name": "loglevel",
           "scenario": "console",
           "round": 0,
-          "calls": 15632091,
-          "elapsed_ms": 63.100000001490116,
-          "delivered": 15632091,
-          "warmup_calls": 8417280,
+          "calls": 15168073,
+          "elapsed_ms": 63.10000002384186,
+          "delivered": 15168073,
+          "warmup_calls": 8167424,
           "warmup_ms": 35
         },
         {
           "name": "debug",
           "scenario": "filtered",
           "round": 0,
-          "calls": 33508206,
-          "elapsed_ms": 62.599999997764826,
+          "calls": 32960512,
+          "elapsed_ms": 61.599999994039536,
           "delivered": 0,
-          "warmup_calls": 18042880,
+          "warmup_calls": 17747968,
           "warmup_ms": 35
         },
         {
@@ -2544,219 +2544,219 @@
           "scenario": "filtered",
           "round": 0,
           "calls": 50000000,
-          "elapsed_ms": 50.400000002235174,
+          "elapsed_ms": 14.599999994039536,
           "delivered": 0,
-          "warmup_calls": 31801344,
+          "warmup_calls": 38006784,
           "warmup_ms": 35
         },
         {
           "name": "consola",
           "scenario": "filtered",
           "round": 0,
-          "calls": 14529097,
-          "elapsed_ms": 64.30000000074506,
+          "calls": 14194395,
+          "elapsed_ms": 64.2000000178814,
           "delivered": 0,
-          "warmup_calls": 7823360,
+          "warmup_calls": 7643136,
           "warmup_ms": 35
         },
         {
           "name": "@logtape/logtape",
           "scenario": "filtered",
           "round": 0,
-          "calls": 5028133,
-          "elapsed_ms": 54.599999997764826,
+          "calls": 5469330,
+          "elapsed_ms": 59.400000005960464,
           "delivered": 0,
-          "warmup_calls": 2707456,
+          "warmup_calls": 2945024,
           "warmup_ms": 35
         },
         {
           "name": "@logtape/logtape",
           "scenario": "structured",
           "round": 0,
-          "calls": 37765,
-          "elapsed_ms": 62.400000002235174,
-          "delivered": 37765,
+          "calls": 36471,
+          "elapsed_ms": 60.79999998211861,
+          "delivered": 36471,
           "warmup_calls": 24576,
-          "warmup_ms": 42.30000000074506
+          "warmup_ms": 43.79999998211861
         },
         {
           "name": "zlog",
           "scenario": "structured",
           "round": 0,
-          "calls": 133491,
-          "elapsed_ms": 65.40000000223517,
-          "delivered": 133491,
-          "warmup_calls": 73728,
-          "warmup_ms": 35.899999998509884
+          "calls": 139739,
+          "elapsed_ms": 66.19999998807907,
+          "delivered": 139739,
+          "warmup_calls": 77824,
+          "warmup_ms": 36.19999998807907
         },
         {
           "name": "zlog",
           "scenario": "filtered",
           "round": 1,
           "calls": 50000000,
-          "elapsed_ms": 50.399999998509884,
+          "elapsed_ms": 15.200000017881393,
           "delivered": 0,
-          "warmup_calls": 31813632,
+          "warmup_calls": 38031360,
           "warmup_ms": 35
         },
         {
           "name": "@logtape/logtape",
           "scenario": "console",
           "round": 1,
-          "calls": 53650,
-          "elapsed_ms": 60.399999998509884,
-          "delivered": 53650,
-          "warmup_calls": 32768,
-          "warmup_ms": 39.69999999925494
+          "calls": 51625,
+          "elapsed_ms": 62.099999994039536,
+          "delivered": 51625,
+          "warmup_calls": 28672,
+          "warmup_ms": 36.099999994039536
         },
         {
           "name": "zlog",
           "scenario": "structured",
           "round": 1,
           "calls": 136145,
-          "elapsed_ms": 65.69999999925494,
+          "elapsed_ms": 65.59999999403954,
           "delivered": 136145,
           "warmup_calls": 73728,
-          "warmup_ms": 35.19999999925494
+          "warmup_ms": 35.19999998807907
         },
         {
           "name": "@logtape/logtape",
           "scenario": "filtered",
           "round": 1,
-          "calls": 5834459,
-          "elapsed_ms": 66.19999999925494,
+          "calls": 5545399,
+          "elapsed_ms": 63.5,
           "delivered": 0,
-          "warmup_calls": 3141632,
+          "warmup_calls": 2985984,
           "warmup_ms": 35
         },
         {
           "name": "loglevel",
           "scenario": "console",
           "round": 1,
-          "calls": 18081499,
-          "elapsed_ms": 71.39999999850988,
-          "delivered": 18081499,
-          "warmup_calls": 9736192,
+          "calls": 17701157,
+          "elapsed_ms": 69,
+          "delivered": 17701157,
+          "warmup_calls": 9531392,
           "warmup_ms": 35
         },
         {
           "name": "consola",
           "scenario": "filtered",
           "round": 1,
-          "calls": 14932261,
-          "elapsed_ms": 64.19999999925494,
+          "calls": 14209609,
+          "elapsed_ms": 64,
           "delivered": 0,
-          "warmup_calls": 8040448,
+          "warmup_calls": 7651328,
           "warmup_ms": 35
         },
         {
           "name": "consola",
           "scenario": "console",
           "round": 1,
-          "calls": 423564,
-          "elapsed_ms": 62.5,
-          "delivered": 423564,
-          "warmup_calls": 229376,
-          "warmup_ms": 35.19999999925494
+          "calls": 410770,
+          "elapsed_ms": 61.69999998807907,
+          "delivered": 410770,
+          "warmup_calls": 221184,
+          "warmup_ms": 35
         },
         {
           "name": "pino",
           "scenario": "filtered",
           "round": 1,
           "calls": 50000000,
-          "elapsed_ms": 13.100000001490116,
+          "elapsed_ms": 14.900000005960464,
           "delivered": 0,
           "warmup_calls": 50003968,
-          "warmup_ms": 18.800000000745058
+          "warmup_ms": 20
         },
         {
           "name": "tslog",
           "scenario": "structured",
           "round": 1,
           "calls": 75852,
-          "elapsed_ms": 59.80000000074506,
+          "elapsed_ms": 59.5,
           "delivered": 75852,
           "warmup_calls": 40960,
-          "warmup_ms": 35.100000001490116
+          "warmup_ms": 35.099999994039536
         },
         {
           "name": "loglevel",
           "scenario": "filtered",
           "round": 1,
           "calls": 50000000,
-          "elapsed_ms": 13.600000001490116,
+          "elapsed_ms": 14.300000011920929,
           "delivered": 0,
           "warmup_calls": 50003968,
-          "warmup_ms": 18.400000002235174
+          "warmup_ms": 19.69999998807907
         },
         {
           "name": "debug",
           "scenario": "filtered",
           "round": 1,
-          "calls": 33858121,
-          "elapsed_ms": 63.19999999925494,
+          "calls": 33432137,
+          "elapsed_ms": 62.5,
           "delivered": 0,
-          "warmup_calls": 18231296,
+          "warmup_calls": 18001920,
           "warmup_ms": 35
         },
         {
           "name": "tslog",
           "scenario": "filtered",
           "round": 1,
-          "calls": 14879013,
-          "elapsed_ms": 65.90000000223517,
+          "calls": 14445422,
+          "elapsed_ms": 64.59999999403954,
           "delivered": 0,
-          "warmup_calls": 8011776,
+          "warmup_calls": 7778304,
           "warmup_ms": 35
         },
         {
           "name": "debug",
           "scenario": "console",
           "round": 1,
-          "calls": 156174,
-          "elapsed_ms": 65.10000000149012,
-          "delivered": 156174,
-          "warmup_calls": 86016,
-          "warmup_ms": 35.80000000074506
+          "calls": 148737,
+          "elapsed_ms": 64.19999998807907,
+          "delivered": 148737,
+          "warmup_calls": 81920,
+          "warmup_ms": 35.80000001192093
         },
         {
           "name": "zlog",
           "scenario": "console",
           "round": 1,
-          "calls": 1179063,
-          "elapsed_ms": 63.19999999925494,
-          "delivered": 1179063,
-          "warmup_calls": 634880,
+          "calls": 5849673,
+          "elapsed_ms": 66.2000000178814,
+          "delivered": 5849673,
+          "warmup_calls": 3149824,
           "warmup_ms": 35
         },
         {
           "name": "tslog",
           "scenario": "console",
           "round": 1,
-          "calls": 41492,
-          "elapsed_ms": 62.69999999925494,
-          "delivered": 41492,
+          "calls": 40339,
+          "elapsed_ms": 63.099999994039536,
+          "delivered": 40339,
           "warmup_calls": 24576,
-          "warmup_ms": 38.5
+          "warmup_ms": 39.599999994039536
         },
         {
           "name": "@logtape/logtape",
           "scenario": "structured",
           "round": 1,
-          "calls": 40238,
-          "elapsed_ms": 66.69999999925494,
-          "delivered": 40238,
+          "calls": 40137,
+          "elapsed_ms": 67.30000001192093,
+          "delivered": 40137,
           "warmup_calls": 24576,
-          "warmup_ms": 39.69999999925494
+          "warmup_ms": 39.80000001192093
         },
         {
           "name": "pino",
           "scenario": "console",
           "round": 1,
-          "calls": 1726757,
-          "elapsed_ms": 68.30000000074506,
-          "delivered": 1726757,
-          "warmup_calls": 929792,
+          "calls": 1681115,
+          "elapsed_ms": 68.5,
+          "delivered": 1681115,
+          "warmup_calls": 905216,
           "warmup_ms": 35
         },
         {
@@ -2764,29 +2764,29 @@
           "scenario": "filtered",
           "round": 2,
           "calls": 50000000,
-          "elapsed_ms": 50.600000001490116,
+          "elapsed_ms": 14.799999982118607,
           "delivered": 0,
-          "warmup_calls": 31850496,
+          "warmup_calls": 38068224,
           "warmup_ms": 35
         },
         {
           "name": "consola",
           "scenario": "console",
           "round": 2,
-          "calls": 429906,
-          "elapsed_ms": 62.600000001490116,
-          "delivered": 429906,
-          "warmup_calls": 233472,
-          "warmup_ms": 35.30000000074506
+          "calls": 416000,
+          "elapsed_ms": 62.10000002384186,
+          "delivered": 416000,
+          "warmup_calls": 225280,
+          "warmup_ms": 35.20000001788139
         },
         {
           "name": "consola",
           "scenario": "filtered",
           "round": 2,
-          "calls": 14879013,
-          "elapsed_ms": 64.30000000074506,
+          "calls": 14818158,
+          "elapsed_ms": 64.2999999821186,
           "delivered": 0,
-          "warmup_calls": 8011776,
+          "warmup_calls": 7979008,
           "warmup_ms": 35
         },
         {
@@ -2794,119 +2794,119 @@
           "scenario": "filtered",
           "round": 2,
           "calls": 50000000,
-          "elapsed_ms": 13.5,
+          "elapsed_ms": 14.699999988079071,
           "delivered": 0,
           "warmup_calls": 50003968,
-          "warmup_ms": 18.699999999254942
+          "warmup_ms": 20
         },
         {
           "name": "tslog",
           "scenario": "structured",
           "round": 2,
-          "calls": 77069,
-          "elapsed_ms": 60.600000001490116,
-          "delivered": 77069,
-          "warmup_calls": 45056,
-          "warmup_ms": 38
+          "calls": 74997,
+          "elapsed_ms": 59.30000001192093,
+          "delivered": 74997,
+          "warmup_calls": 40960,
+          "warmup_ms": 35.5
         },
         {
           "name": "zlog",
           "scenario": "console",
           "round": 2,
-          "calls": 1160533,
-          "elapsed_ms": 62.19999999925494,
-          "delivered": 1160533,
-          "warmup_calls": 626688,
-          "warmup_ms": 35.099999997764826
+          "calls": 6146341,
+          "elapsed_ms": 66.40000000596046,
+          "delivered": 6146341,
+          "warmup_calls": 3309568,
+          "warmup_ms": 35
         },
         {
           "name": "loglevel",
           "scenario": "console",
           "round": 2,
-          "calls": 18020645,
-          "elapsed_ms": 71.20000000298023,
-          "delivered": 18020645,
-          "warmup_calls": 9703424,
+          "calls": 17815259,
+          "elapsed_ms": 71.2000000178814,
+          "delivered": 17815259,
+          "warmup_calls": 9592832,
           "warmup_ms": 35
         },
         {
           "name": "tslog",
           "scenario": "filtered",
           "round": 2,
-          "calls": 14688841,
-          "elapsed_ms": 63.30000000074506,
+          "calls": 13783625,
+          "elapsed_ms": 63.10000002384186,
           "delivered": 0,
-          "warmup_calls": 7909376,
+          "warmup_calls": 7421952,
           "warmup_ms": 35
         },
         {
           "name": "zlog",
           "scenario": "structured",
           "round": 2,
-          "calls": 133864,
-          "elapsed_ms": 64.10000000149012,
-          "delivered": 133864,
+          "calls": 136533,
+          "elapsed_ms": 67.2000000178814,
+          "delivered": 136533,
           "warmup_calls": 73728,
-          "warmup_ms": 35.80000000074506
+          "warmup_ms": 35.10000002384186
         },
         {
           "name": "tslog",
           "scenario": "console",
           "round": 2,
-          "calls": 41065,
-          "elapsed_ms": 61.600000001490116,
-          "delivered": 41065,
+          "calls": 40751,
+          "elapsed_ms": 62.599999994039536,
+          "delivered": 40751,
           "warmup_calls": 24576,
-          "warmup_ms": 38.899999998509884
+          "warmup_ms": 39.19999998807907
         },
         {
           "name": "@logtape/logtape",
           "scenario": "console",
           "round": 2,
-          "calls": 53786,
-          "elapsed_ms": 60.70000000298023,
-          "delivered": 53786,
-          "warmup_calls": 32768,
-          "warmup_ms": 39.600000001490116
+          "calls": 51913,
+          "elapsed_ms": 59.5,
+          "delivered": 51913,
+          "warmup_calls": 28672,
+          "warmup_ms": 35.89999997615814
         },
         {
           "name": "pino",
           "scenario": "filtered",
           "round": 2,
           "calls": 50000000,
-          "elapsed_ms": 13.699999999254942,
+          "elapsed_ms": 14.899999976158142,
           "delivered": 0,
           "warmup_calls": 50003968,
-          "warmup_ms": 19.200000002980232
+          "warmup_ms": 20.400000005960464
         },
         {
           "name": "debug",
           "scenario": "console",
           "round": 2,
-          "calls": 158386,
-          "elapsed_ms": 65.09999999776483,
-          "delivered": 158386,
+          "calls": 152761,
+          "elapsed_ms": 64.09999999403954,
+          "delivered": 152761,
           "warmup_calls": 86016,
-          "warmup_ms": 35.30000000074506
+          "warmup_ms": 36.60000002384186
         },
         {
           "name": "debug",
           "scenario": "filtered",
           "round": 2,
-          "calls": 33721198,
-          "elapsed_ms": 63,
+          "calls": 33280000,
+          "elapsed_ms": 62.599999994039536,
           "delivered": 0,
-          "warmup_calls": 18157568,
+          "warmup_calls": 17920000,
           "warmup_ms": 35
         },
         {
           "name": "@logtape/logtape",
           "scenario": "filtered",
           "round": 2,
-          "calls": 5279159,
-          "elapsed_ms": 61.400000002235174,
+          "calls": 5902921,
+          "elapsed_ms": 68.19999998807907,
           "delivered": 0,
-          "warmup_calls": 2842624,
+          "warmup_calls": 3178496,
           "warmup_ms": 35
         },
         {
@@ -2914,19 +2914,19 @@
           "scenario": "structured",
           "round": 2,
           "calls": 41384,
-          "elapsed_ms": 65.10000000149012,
+          "elapsed_ms": 66.7000000178814,
           "delivered": 41384,
           "warmup_calls": 24576,
-          "warmup_ms": 38.599999997764826
+          "warmup_ms": 38.60000002384186
         },
         {
           "name": "pino",
           "scenario": "console",
           "round": 2,
-          "calls": 1696329,
-          "elapsed_ms": 65.19999999925494,
-          "delivered": 1696329,
-          "warmup_calls": 913408,
+          "calls": 1681115,
+          "elapsed_ms": 66.80000001192093,
+          "delivered": 1681115,
+          "warmup_calls": 905216,
           "warmup_ms": 35
         },
         {
@@ -2934,89 +2934,89 @@
           "scenario": "filtered",
           "round": 3,
           "calls": 50000000,
-          "elapsed_ms": 51,
+          "elapsed_ms": 14.900000005960464,
           "delivered": 0,
-          "warmup_calls": 31756288,
+          "warmup_calls": 38117376,
           "warmup_ms": 35
         },
         {
           "name": "consola",
           "scenario": "console",
           "round": 3,
-          "calls": 427484,
-          "elapsed_ms": 62.600000001490116,
-          "delivered": 427484,
-          "warmup_calls": 233472,
-          "warmup_ms": 35.5
+          "calls": 422364,
+          "elapsed_ms": 62.10000002384186,
+          "delivered": 422364,
+          "warmup_calls": 229376,
+          "warmup_ms": 35.30000001192093
         },
         {
           "name": "zlog",
           "scenario": "structured",
           "round": 3,
-          "calls": 134239,
-          "elapsed_ms": 64.89999999850988,
-          "delivered": 134239,
+          "calls": 136533,
+          "elapsed_ms": 65.7999999821186,
+          "delivered": 136533,
           "warmup_calls": 73728,
-          "warmup_ms": 35.69999999925494
+          "warmup_ms": 35.099999994039536
         },
         {
           "name": "zlog",
           "scenario": "console",
           "round": 3,
-          "calls": 1183289,
-          "elapsed_ms": 63.20000000298023,
-          "delivered": 1183289,
-          "warmup_calls": 638976,
-          "warmup_ms": 35.100000001490116
+          "calls": 5864887,
+          "elapsed_ms": 66.5,
+          "delivered": 5864887,
+          "warmup_calls": 3158016,
+          "warmup_ms": 35
         },
         {
           "name": "pino",
           "scenario": "console",
           "round": 3,
-          "calls": 1741970,
-          "elapsed_ms": 68.80000000074506,
-          "delivered": 1741970,
-          "warmup_calls": 937984,
+          "calls": 1681115,
+          "elapsed_ms": 66.5,
+          "delivered": 1681115,
+          "warmup_calls": 905216,
           "warmup_ms": 35
         },
         {
           "name": "debug",
           "scenario": "console",
           "round": 3,
-          "calls": 158386,
-          "elapsed_ms": 65.30000000074506,
-          "delivered": 158386,
+          "calls": 159744,
+          "elapsed_ms": 64.5,
+          "delivered": 159744,
           "warmup_calls": 86016,
-          "warmup_ms": 35.30000000074506
+          "warmup_ms": 35
         },
         {
           "name": "@logtape/logtape",
           "scenario": "console",
           "round": 3,
-          "calls": 53516,
-          "elapsed_ms": 60.899999998509884,
-          "delivered": 53516,
-          "warmup_calls": 32768,
-          "warmup_ms": 39.80000000074506
+          "calls": 52646,
+          "elapsed_ms": 60.19999998807907,
+          "delivered": 52646,
+          "warmup_calls": 28672,
+          "warmup_ms": 35.39999997615814
         },
         {
           "name": "@logtape/logtape",
           "scenario": "filtered",
           "round": 3,
-          "calls": 5256338,
-          "elapsed_ms": 62.099999997764826,
+          "calls": 5355227,
+          "elapsed_ms": 61.5,
           "delivered": 0,
-          "warmup_calls": 2830336,
+          "warmup_calls": 2883584,
           "warmup_ms": 35
         },
         {
           "name": "loglevel",
           "scenario": "console",
           "round": 3,
-          "calls": 17480558,
-          "elapsed_ms": 67.29999999701977,
-          "delivered": 17480558,
-          "warmup_calls": 9412608,
+          "calls": 16955685,
+          "elapsed_ms": 68.7999999821186,
+          "delivered": 16955685,
+          "warmup_calls": 9129984,
           "warmup_ms": 35
         },
         {
@@ -3024,469 +3024,469 @@
           "scenario": "filtered",
           "round": 3,
           "calls": 50000000,
-          "elapsed_ms": 13.399999998509884,
+          "elapsed_ms": 15,
           "delivered": 0,
           "warmup_calls": 50003968,
-          "warmup_ms": 18.899999998509884
+          "warmup_ms": 20.200000017881393
         },
         {
           "name": "tslog",
           "scenario": "structured",
           "round": 3,
-          "calls": 75636,
-          "elapsed_ms": 60.69999999925494,
-          "delivered": 75636,
+          "calls": 73547,
+          "elapsed_ms": 59.5,
+          "delivered": 73547,
           "warmup_calls": 40960,
-          "warmup_ms": 35.19999999925494
+          "warmup_ms": 36.19999998807907
         },
         {
           "name": "tslog",
           "scenario": "filtered",
           "round": 3,
+          "calls": 14217216,
+          "elapsed_ms": 63.19999998807907,
+          "delivered": 0,
+          "warmup_calls": 7655424,
+          "warmup_ms": 35
+        },
+        {
+          "name": "consola",
+          "scenario": "filtered",
+          "round": 3,
+          "calls": 14422601,
+          "elapsed_ms": 64,
+          "delivered": 0,
+          "warmup_calls": 7766016,
+          "warmup_ms": 35
+        },
+        {
+          "name": "tslog",
+          "scenario": "console",
+          "round": 3,
+          "calls": 40647,
+          "elapsed_ms": 62.400000005960464,
+          "delivered": 40647,
+          "warmup_calls": 24576,
+          "warmup_ms": 39.29999998211861
+        },
+        {
+          "name": "debug",
+          "scenario": "filtered",
+          "round": 3,
+          "calls": 33211538,
+          "elapsed_ms": 62.30000001192093,
+          "delivered": 0,
+          "warmup_calls": 17883136,
+          "warmup_ms": 35
+        },
+        {
+          "name": "@logtape/logtape",
+          "scenario": "structured",
+          "round": 3,
+          "calls": 39836,
+          "elapsed_ms": 66.2999999821186,
+          "delivered": 39836,
+          "warmup_calls": 24576,
+          "warmup_ms": 40.099999994039536
+        },
+        {
+          "name": "loglevel",
+          "scenario": "filtered",
+          "round": 3,
+          "calls": 50000000,
+          "elapsed_ms": 14.699999988079071,
+          "delivered": 0,
+          "warmup_calls": 50003968,
+          "warmup_ms": 20.100000023841858
+        },
+        {
+          "name": "zlog",
+          "scenario": "filtered",
+          "round": 4,
+          "calls": 50000000,
+          "elapsed_ms": 14.300000011920929,
+          "delivered": 0,
+          "warmup_calls": 38055936,
+          "warmup_ms": 35
+        },
+        {
+          "name": "zlog",
+          "scenario": "structured",
+          "round": 4,
+          "calls": 136533,
+          "elapsed_ms": 65.30000001192093,
+          "delivered": 136533,
+          "warmup_calls": 73728,
+          "warmup_ms": 35.10000002384186
+        },
+        {
+          "name": "loglevel",
+          "scenario": "filtered",
+          "round": 4,
+          "calls": 50000000,
+          "elapsed_ms": 15,
+          "delivered": 0,
+          "warmup_calls": 50003968,
+          "warmup_ms": 20.099999994039536
+        },
+        {
+          "name": "loglevel",
+          "scenario": "console",
+          "round": 4,
+          "calls": 17404489,
+          "elapsed_ms": 68.2999999821186,
+          "delivered": 17404489,
+          "warmup_calls": 9371648,
+          "warmup_ms": 35
+        },
+        {
+          "name": "consola",
+          "scenario": "console",
+          "round": 4,
+          "calls": 400873,
+          "elapsed_ms": 61.5,
+          "delivered": 400873,
+          "warmup_calls": 217088,
+          "warmup_ms": 35.20000001788139
+        },
+        {
+          "name": "pino",
+          "scenario": "console",
+          "round": 4,
+          "calls": 1650688,
+          "elapsed_ms": 66.7000000178814,
+          "delivered": 1650688,
+          "warmup_calls": 888832,
+          "warmup_ms": 35
+        },
+        {
+          "name": "@logtape/logtape",
+          "scenario": "console",
+          "round": 4,
+          "calls": 51341,
+          "elapsed_ms": 59.5,
+          "delivered": 51341,
+          "warmup_calls": 28672,
+          "warmup_ms": 36.29999998211861
+        },
+        {
+          "name": "tslog",
+          "scenario": "filtered",
+          "round": 4,
+          "calls": 14202002,
+          "elapsed_ms": 63.5,
+          "delivered": 0,
+          "warmup_calls": 7647232,
+          "warmup_ms": 35
+        },
+        {
+          "name": "debug",
+          "scenario": "filtered",
+          "round": 4,
+          "calls": 33150683,
+          "elapsed_ms": 62.19999998807907,
+          "delivered": 0,
+          "warmup_calls": 17850368,
+          "warmup_ms": 35
+        },
+        {
+          "name": "@logtape/logtape",
+          "scenario": "filtered",
+          "round": 4,
+          "calls": 5826853,
+          "elapsed_ms": 65.5,
+          "delivered": 0,
+          "warmup_calls": 3137536,
+          "warmup_ms": 35
+        },
+        {
+          "name": "consola",
+          "scenario": "filtered",
+          "round": 4,
           "calls": 14605166,
-          "elapsed_ms": 64.10000000149012,
+          "elapsed_ms": 65.69999998807907,
           "delivered": 0,
           "warmup_calls": 7864320,
           "warmup_ms": 35
         },
         {
-          "name": "consola",
-          "scenario": "filtered",
-          "round": 3,
-          "calls": 14666021,
-          "elapsed_ms": 60.399999998509884,
-          "delivered": 0,
-          "warmup_calls": 7897088,
+          "name": "zlog",
+          "scenario": "console",
+          "round": 4,
+          "calls": 5971383,
+          "elapsed_ms": 66.10000002384186,
+          "delivered": 5971383,
+          "warmup_calls": 3215360,
           "warmup_ms": 35
+        },
+        {
+          "name": "debug",
+          "scenario": "console",
+          "round": 4,
+          "calls": 155307,
+          "elapsed_ms": 64.40000000596046,
+          "delivered": 155307,
+          "warmup_calls": 86016,
+          "warmup_ms": 36
         },
         {
           "name": "tslog",
           "scenario": "console",
-          "round": 3,
-          "calls": 41818,
-          "elapsed_ms": 62.5,
-          "delivered": 41818,
+          "round": 4,
+          "calls": 40960,
+          "elapsed_ms": 63.099999994039536,
+          "delivered": 40960,
           "warmup_calls": 24576,
-          "warmup_ms": 38.19999999925494
+          "warmup_ms": 39
         },
         {
-          "name": "debug",
+          "name": "pino",
           "scenario": "filtered",
-          "round": 3,
-          "calls": 33607095,
-          "elapsed_ms": 62.80000000074506,
+          "round": 4,
+          "calls": 50000000,
+          "elapsed_ms": 14.599999994039536,
           "delivered": 0,
-          "warmup_calls": 18096128,
-          "warmup_ms": 35
+          "warmup_calls": 50003968,
+          "warmup_ms": 20.200000017881393
         },
         {
           "name": "@logtape/logtape",
           "scenario": "structured",
-          "round": 3,
-          "calls": 41171,
-          "elapsed_ms": 77.69999999925494,
-          "delivered": 41171,
-          "warmup_calls": 24576,
-          "warmup_ms": 38.79999999701977
-        },
-        {
-          "name": "loglevel",
-          "scenario": "filtered",
-          "round": 3,
-          "calls": 50000000,
-          "elapsed_ms": 13.800000000745058,
-          "delivered": 0,
-          "warmup_calls": 50003968,
-          "warmup_ms": 18.900000002235174
-        },
-        {
-          "name": "zlog",
-          "scenario": "filtered",
           "round": 4,
-          "calls": 50000000,
-          "elapsed_ms": 50.19999999925494,
-          "delivered": 0,
-          "warmup_calls": 31911936,
+          "calls": 38034,
+          "elapsed_ms": 64.90000000596046,
+          "delivered": 38034,
+          "warmup_calls": 20480,
           "warmup_ms": 35
         },
         {
-          "name": "zlog",
+          "name": "tslog",
           "scenario": "structured",
           "round": 4,
-          "calls": 132385,
-          "elapsed_ms": 64.69999999925494,
-          "delivered": 132385,
-          "warmup_calls": 73728,
-          "warmup_ms": 36.19999999925494
-        },
-        {
-          "name": "loglevel",
-          "scenario": "filtered",
-          "round": 4,
-          "calls": 50000000,
-          "elapsed_ms": 13.800000000745058,
-          "delivered": 0,
-          "warmup_calls": 50003968,
-          "warmup_ms": 19.099999997764826
-        },
-        {
-          "name": "loglevel",
-          "scenario": "console",
-          "round": 4,
-          "calls": 17936969,
-          "elapsed_ms": 71.5,
-          "delivered": 17936969,
-          "warmup_calls": 9658368,
+          "calls": 76069,
+          "elapsed_ms": 59.5,
+          "delivered": 76069,
+          "warmup_calls": 40960,
           "warmup_ms": 35
         },
         {
-          "name": "consola",
-          "scenario": "console",
-          "round": 4,
-          "calls": 423564,
-          "elapsed_ms": 62.899999998509884,
-          "delivered": 423564,
-          "warmup_calls": 229376,
-          "warmup_ms": 35.20000000298023
+          "name": "zlog",
+          "scenario": "filtered",
+          "round": 5,
+          "calls": 50000000,
+          "elapsed_ms": 14.300000011920929,
+          "delivered": 0,
+          "warmup_calls": 38060032,
+          "warmup_ms": 35
         },
         {
           "name": "pino",
           "scenario": "console",
-          "round": 4,
-          "calls": 1714252,
-          "elapsed_ms": 69.39999999850988,
-          "delivered": 1714252,
-          "warmup_calls": 925696,
-          "warmup_ms": 35.099999997764826
-        },
-        {
-          "name": "@logtape/logtape",
-          "scenario": "console",
-          "round": 4,
-          "calls": 53248,
-          "elapsed_ms": 60.30000000074506,
-          "delivered": 53248,
-          "warmup_calls": 28672,
-          "warmup_ms": 35
-        },
-        {
-          "name": "tslog",
-          "scenario": "filtered",
-          "round": 4,
-          "calls": 14840978,
-          "elapsed_ms": 65.10000000149012,
-          "delivered": 0,
-          "warmup_calls": 7991296,
+          "round": 5,
+          "calls": 1726757,
+          "elapsed_ms": 68.19999998807907,
+          "delivered": 1726757,
+          "warmup_calls": 929792,
           "warmup_ms": 35
         },
         {
           "name": "debug",
-          "scenario": "filtered",
-          "round": 4,
-          "calls": 33918976,
-          "elapsed_ms": 63.19999999925494,
-          "delivered": 0,
-          "warmup_calls": 18264064,
-          "warmup_ms": 35
+          "scenario": "console",
+          "round": 5,
+          "calls": 157939,
+          "elapsed_ms": 64.59999999403954,
+          "delivered": 157939,
+          "warmup_calls": 86016,
+          "warmup_ms": 35.400000005960464
         },
         {
-          "name": "@logtape/logtape",
+          "name": "loglevel",
           "scenario": "filtered",
-          "round": 4,
-          "calls": 5248731,
-          "elapsed_ms": 58.5,
+          "round": 5,
+          "calls": 50000000,
+          "elapsed_ms": 14.400000005960464,
           "delivered": 0,
-          "warmup_calls": 2826240,
-          "warmup_ms": 35
+          "warmup_calls": 50003968,
+          "warmup_ms": 19.80000001192093
         },
         {
-          "name": "consola",
-          "scenario": "filtered",
-          "round": 4,
-          "calls": 14932261,
-          "elapsed_ms": 64.5,
-          "delivered": 0,
-          "warmup_calls": 8040448,
-          "warmup_ms": 35
+          "name": "zlog",
+          "scenario": "structured",
+          "round": 5,
+          "calls": 136533,
+          "elapsed_ms": 63.19999998807907,
+          "delivered": 136533,
+          "warmup_calls": 73728,
+          "warmup_ms": 35.099999994039536
         },
         {
           "name": "zlog",
           "scenario": "console",
-          "round": 4,
-          "calls": 1202618,
-          "elapsed_ms": 65.10000000149012,
-          "delivered": 1202618,
-          "warmup_calls": 651264,
-          "warmup_ms": 35.19999999925494
+          "round": 5,
+          "calls": 6077879,
+          "elapsed_ms": 65.5,
+          "delivered": 6077879,
+          "warmup_calls": 3272704,
+          "warmup_ms": 35
         },
         {
-          "name": "debug",
+          "name": "loglevel",
           "scenario": "console",
-          "round": 4,
-          "calls": 157939,
-          "elapsed_ms": 65.10000000149012,
-          "delivered": 157939,
-          "warmup_calls": 86016,
-          "warmup_ms": 35.400000002235174
+          "round": 5,
+          "calls": 17366455,
+          "elapsed_ms": 68,
+          "delivered": 17366455,
+          "warmup_calls": 9351168,
+          "warmup_ms": 35
         },
         {
           "name": "tslog",
           "scenario": "console",
-          "round": 4,
+          "round": 5,
+          "calls": 42149,
+          "elapsed_ms": 64,
+          "delivered": 42149,
+          "warmup_calls": 24576,
+          "warmup_ms": 37.900000005960464
+        },
+        {
+          "name": "tslog",
+          "scenario": "structured",
+          "round": 5,
+          "calls": 77069,
+          "elapsed_ms": 61.19999998807907,
+          "delivered": 77069,
+          "warmup_calls": 45056,
+          "warmup_ms": 38
+        },
+        {
+          "name": "debug",
+          "scenario": "filtered",
+          "round": 5,
+          "calls": 33569061,
+          "elapsed_ms": 62.400000005960464,
+          "delivered": 0,
+          "warmup_calls": 18075648,
+          "warmup_ms": 35
+        },
+        {
+          "name": "consola",
+          "scenario": "console",
+          "round": 5,
+          "calls": 427484,
+          "elapsed_ms": 62.900000005960464,
+          "delivered": 427484,
+          "warmup_calls": 233472,
+          "warmup_ms": 35.5
+        },
+        {
+          "name": "@logtape/logtape",
+          "scenario": "console",
+          "round": 5,
+          "calls": 52204,
+          "elapsed_ms": 59,
+          "delivered": 52204,
+          "warmup_calls": 28672,
+          "warmup_ms": 35.70000001788139
+        },
+        {
+          "name": "pino",
+          "scenario": "filtered",
+          "round": 5,
+          "calls": 50000000,
+          "elapsed_ms": 14.900000005960464,
+          "delivered": 0,
+          "warmup_calls": 50003968,
+          "warmup_ms": 20.099999994039536
+        },
+        {
+          "name": "@logtape/logtape",
+          "scenario": "filtered",
+          "round": 5,
+          "calls": 5796425,
+          "elapsed_ms": 67.5,
+          "delivered": 0,
+          "warmup_calls": 3121152,
+          "warmup_ms": 35
+        },
+        {
+          "name": "tslog",
+          "scenario": "filtered",
+          "round": 5,
+          "calls": 14491063,
+          "elapsed_ms": 63.900000005960464,
+          "delivered": 0,
+          "warmup_calls": 7802880,
+          "warmup_ms": 35
+        },
+        {
+          "name": "@logtape/logtape",
+          "scenario": "structured",
+          "round": 5,
           "calls": 41492,
-          "elapsed_ms": 62.69999999925494,
+          "elapsed_ms": 65.2000000178814,
           "delivered": 41492,
           "warmup_calls": 24576,
           "warmup_ms": 38.5
         },
         {
-          "name": "pino",
-          "scenario": "filtered",
-          "round": 4,
-          "calls": 50000000,
-          "elapsed_ms": 13.599999997764826,
-          "delivered": 0,
-          "warmup_calls": 50003968,
-          "warmup_ms": 19
-        },
-        {
-          "name": "@logtape/logtape",
-          "scenario": "structured",
-          "round": 4,
-          "calls": 41171,
-          "elapsed_ms": 64.60000000149012,
-          "delivered": 41171,
-          "warmup_calls": 24576,
-          "warmup_ms": 38.80000000074506
-        },
-        {
-          "name": "tslog",
-          "scenario": "structured",
-          "round": 4,
-          "calls": 77273,
-          "elapsed_ms": 60.399999998509884,
-          "delivered": 77273,
-          "warmup_calls": 45056,
-          "warmup_ms": 37.900000002235174
-        },
-        {
-          "name": "zlog",
-          "scenario": "filtered",
-          "round": 5,
-          "calls": 50000000,
-          "elapsed_ms": 50,
-          "delivered": 0,
-          "warmup_calls": 31842304,
-          "warmup_ms": 35
-        },
-        {
-          "name": "pino",
-          "scenario": "console",
-          "round": 5,
-          "calls": 1749577,
-          "elapsed_ms": 68.80000000074506,
-          "delivered": 1749577,
-          "warmup_calls": 942080,
-          "warmup_ms": 35
-        },
-        {
-          "name": "debug",
-          "scenario": "console",
-          "round": 5,
-          "calls": 158836,
-          "elapsed_ms": 65.09999999776483,
-          "delivered": 158836,
-          "warmup_calls": 86016,
-          "warmup_ms": 35.19999999925494
-        },
-        {
-          "name": "loglevel",
-          "scenario": "filtered",
-          "round": 5,
-          "calls": 50000000,
-          "elapsed_ms": 13.599999997764826,
-          "delivered": 0,
-          "warmup_calls": 50003968,
-          "warmup_ms": 18.800000000745058
-        },
-        {
-          "name": "zlog",
-          "scenario": "structured",
-          "round": 5,
-          "calls": 135376,
-          "elapsed_ms": 65.39999999850988,
-          "delivered": 135376,
-          "warmup_calls": 73728,
-          "warmup_ms": 35.399999998509884
-        },
-        {
-          "name": "zlog",
-          "scenario": "console",
-          "round": 5,
-          "calls": 1168119,
-          "elapsed_ms": 63.80000000074506,
-          "delivered": 1168119,
-          "warmup_calls": 630784,
-          "warmup_ms": 35.099999997764826
-        },
-        {
-          "name": "loglevel",
-          "scenario": "console",
-          "round": 5,
-          "calls": 13806446,
-          "elapsed_ms": 78.30000000074506,
-          "delivered": 13806446,
-          "warmup_calls": 7434240,
-          "warmup_ms": 35
-        },
-        {
-          "name": "tslog",
-          "scenario": "console",
-          "round": 5,
-          "calls": 41171,
-          "elapsed_ms": 62,
-          "delivered": 41171,
-          "warmup_calls": 24576,
-          "warmup_ms": 38.80000000074506
-        },
-        {
-          "name": "tslog",
-          "scenario": "structured",
-          "round": 5,
-          "calls": 74997,
-          "elapsed_ms": 61.399999998509884,
-          "delivered": 74997,
-          "warmup_calls": 40960,
-          "warmup_ms": 35.5
-        },
-        {
-          "name": "debug",
-          "scenario": "filtered",
-          "round": 5,
-          "calls": 33401710,
-          "elapsed_ms": 62.80000000074506,
-          "delivered": 0,
-          "warmup_calls": 17985536,
-          "warmup_ms": 35
-        },
-        {
-          "name": "consola",
-          "scenario": "console",
-          "round": 5,
-          "calls": 424770,
-          "elapsed_ms": 62.400000002235174,
-          "delivered": 424770,
-          "warmup_calls": 229376,
-          "warmup_ms": 35.099999997764826
-        },
-        {
-          "name": "@logtape/logtape",
-          "scenario": "console",
-          "round": 5,
-          "calls": 52646,
-          "elapsed_ms": 61.69999999925494,
-          "delivered": 52646,
-          "warmup_calls": 28672,
-          "warmup_ms": 35.399999998509884
-        },
-        {
-          "name": "pino",
-          "scenario": "filtered",
-          "round": 5,
-          "calls": 50000000,
-          "elapsed_ms": 14.5,
-          "delivered": 0,
-          "warmup_calls": 50003968,
-          "warmup_ms": 20.199999999254942
-        },
-        {
-          "name": "@logtape/logtape",
-          "scenario": "filtered",
-          "round": 5,
-          "calls": 5697536,
-          "elapsed_ms": 63.19999999925494,
-          "delivered": 0,
-          "warmup_calls": 3067904,
-          "warmup_ms": 35
-        },
-        {
-          "name": "tslog",
-          "scenario": "filtered",
-          "round": 5,
-          "calls": 14293285,
-          "elapsed_ms": 64.5,
-          "delivered": 0,
-          "warmup_calls": 7696384,
-          "warmup_ms": 35
-        },
-        {
-          "name": "@logtape/logtape",
-          "scenario": "structured",
-          "round": 5,
-          "calls": 39836,
-          "elapsed_ms": 64.69999999925494,
-          "delivered": 39836,
-          "warmup_calls": 24576,
-          "warmup_ms": 40.099999997764826
-        },
-        {
           "name": "consola",
           "scenario": "filtered",
           "round": 5,
-          "calls": 14772517,
-          "elapsed_ms": 64.39999999850988,
+          "calls": 14757303,
+          "elapsed_ms": 64.2999999821186,
           "delivered": 0,
-          "warmup_calls": 7954432,
+          "warmup_calls": 7946240,
           "warmup_ms": 35
         },
         {
           "name": "pino",
           "scenario": "console",
           "round": 6,
-          "calls": 1653570,
-          "elapsed_ms": 66.79999999701977,
-          "delivered": 1653570,
-          "warmup_calls": 892928,
-          "warmup_ms": 35.099999997764826
+          "calls": 1683911,
+          "elapsed_ms": 66,
+          "delivered": 1683911,
+          "warmup_calls": 909312,
+          "warmup_ms": 35.099999994039536
         },
         {
           "name": "consola",
           "scenario": "console",
           "round": 6,
-          "calls": 416000,
-          "elapsed_ms": 61.80000000074506,
-          "delivered": 416000,
+          "calls": 418377,
+          "elapsed_ms": 61.900000005960464,
+          "delivered": 418377,
           "warmup_calls": 225280,
-          "warmup_ms": 35.19999999925494
+          "warmup_ms": 35
         },
         {
           "name": "zlog",
           "scenario": "structured",
           "round": 6,
-          "calls": 137088,
-          "elapsed_ms": 66.30000000074506,
-          "delivered": 137088,
-          "warmup_calls": 77824,
-          "warmup_ms": 36.900000002235174
+          "calls": 135760,
+          "elapsed_ms": 65.2000000178814,
+          "delivered": 135760,
+          "warmup_calls": 73728,
+          "warmup_ms": 35.30000001192093
         },
         {
           "name": "zlog",
           "scenario": "console",
           "round": 6,
-          "calls": 1164800,
-          "elapsed_ms": 62.399999998509884,
-          "delivered": 1164800,
-          "warmup_calls": 630784,
-          "warmup_ms": 35.19999999925494
+          "calls": 6017024,
+          "elapsed_ms": 66.5,
+          "delivered": 6017024,
+          "warmup_calls": 3239936,
+          "warmup_ms": 35
         },
         {
           "name": "tslog",
           "scenario": "filtered",
           "round": 6,
-          "calls": 14894226,
-          "elapsed_ms": 65,
+          "calls": 13479351,
+          "elapsed_ms": 61.10000002384186,
           "delivered": 0,
-          "warmup_calls": 8019968,
+          "warmup_calls": 7258112,
           "warmup_ms": 35
         },
         {
@@ -3494,119 +3494,119 @@
           "scenario": "filtered",
           "round": 6,
           "calls": 50000000,
-          "elapsed_ms": 13.600000001490116,
+          "elapsed_ms": 14.299999982118607,
           "delivered": 0,
           "warmup_calls": 50003968,
-          "warmup_ms": 18.699999999254942
+          "warmup_ms": 20.400000005960464
         },
         {
           "name": "@logtape/logtape",
           "scenario": "console",
           "round": 6,
-          "calls": 51913,
-          "elapsed_ms": 59.600000001490116,
-          "delivered": 51913,
+          "calls": 52795,
+          "elapsed_ms": 60.79999998211861,
+          "delivered": 52795,
           "warmup_calls": 28672,
-          "warmup_ms": 35.899999998509884
+          "warmup_ms": 35.29999998211861
         },
         {
           "name": "pino",
           "scenario": "filtered",
           "round": 6,
           "calls": 50000000,
-          "elapsed_ms": 14.100000001490116,
+          "elapsed_ms": 14.800000011920929,
           "delivered": 0,
           "warmup_calls": 50003968,
-          "warmup_ms": 19.399999998509884
+          "warmup_ms": 20.599999994039536
         },
         {
           "name": "tslog",
           "scenario": "console",
           "round": 6,
-          "calls": 41278,
-          "elapsed_ms": 63.29999999701977,
-          "delivered": 41278,
+          "calls": 40036,
+          "elapsed_ms": 62.400000005960464,
+          "delivered": 40036,
           "warmup_calls": 24576,
-          "warmup_ms": 38.69999999925494
+          "warmup_ms": 39.900000005960464
         },
         {
           "name": "debug",
           "scenario": "console",
           "round": 6,
-          "calls": 157052,
-          "elapsed_ms": 65.40000000223517,
-          "delivered": 157052,
+          "calls": 155307,
+          "elapsed_ms": 64.30000001192093,
+          "delivered": 155307,
           "warmup_calls": 86016,
-          "warmup_ms": 35.599999997764826
+          "warmup_ms": 36
         },
         {
           "name": "@logtape/logtape",
           "scenario": "filtered",
           "round": 6,
-          "calls": 5811639,
-          "elapsed_ms": 66.19999999925494,
+          "calls": 4807534,
+          "elapsed_ms": 65.59999999403954,
           "delivered": 0,
-          "warmup_calls": 3129344,
+          "warmup_calls": 2588672,
           "warmup_ms": 35
         },
         {
           "name": "debug",
           "scenario": "filtered",
           "round": 6,
-          "calls": 33470171,
-          "elapsed_ms": 62.79999999701977,
+          "calls": 24090917,
+          "elapsed_ms": 52.599999994039536,
           "delivered": 0,
-          "warmup_calls": 18022400,
+          "warmup_calls": 12972032,
           "warmup_ms": 35
         },
         {
           "name": "tslog",
           "scenario": "structured",
           "round": 6,
-          "calls": 74577,
-          "elapsed_ms": 61.100000001490116,
-          "delivered": 74577,
-          "warmup_calls": 40960,
-          "warmup_ms": 35.69999999925494
+          "calls": 57565,
+          "elapsed_ms": 53,
+          "delivered": 57565,
+          "warmup_calls": 32768,
+          "warmup_ms": 37
         },
         {
           "name": "consola",
           "scenario": "filtered",
           "round": 6,
-          "calls": 15076791,
-          "elapsed_ms": 65.60000000149012,
+          "calls": 13918815,
+          "elapsed_ms": 66.19999998807907,
           "delivered": 0,
-          "warmup_calls": 8118272,
-          "warmup_ms": 35
+          "warmup_calls": 7516160,
+          "warmup_ms": 35.10000002384186
         },
         {
           "name": "loglevel",
           "scenario": "console",
           "round": 6,
-          "calls": 17640302,
-          "elapsed_ms": 72.60000000149012,
-          "delivered": 17640302,
-          "warmup_calls": 9498624,
+          "calls": 14582345,
+          "elapsed_ms": 69.30000001192093,
+          "delivered": 14582345,
+          "warmup_calls": 7852032,
           "warmup_ms": 35
         },
         {
           "name": "@logtape/logtape",
           "scenario": "structured",
           "round": 6,
-          "calls": 38773,
-          "elapsed_ms": 61.899999998509884,
-          "delivered": 38773,
-          "warmup_calls": 24576,
-          "warmup_ms": 41.20000000298023
+          "calls": 30532,
+          "elapsed_ms": 96.89999997615814,
+          "delivered": 30532,
+          "warmup_calls": 20480,
+          "warmup_ms": 43.599999994039536
         },
         {
           "name": "zlog",
           "scenario": "filtered",
           "round": 6,
           "calls": 50000000,
-          "elapsed_ms": 50.599999997764826,
+          "elapsed_ms": 15.399999976158142,
           "delivered": 0,
-          "warmup_calls": 31776768,
+          "warmup_calls": 38096896,
           "warmup_ms": 35
         }
       ]

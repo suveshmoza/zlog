@@ -5,14 +5,14 @@ It measures filtered calls, console handoff, and JSON serialization using in-mem
 
 ## Benchmark environment
 
-- Measured 2026-12-15T11:28:22.455Z.
+- Measured 2026-12-18T19:23:02.031Z.
 - Apple M4 with 10 logical cores, running darwin 27.3.0 on arm64.
-- Runtimes used were Node.js 26.15.0, Bun 1.5.0 (174554cc2), Google Chrome 158.0.8127.109.
+- Runtimes used were Node.js 26.15.1, Bun 1.4.5 (a7733435c), Google Chrome 159.0.8154.110.
 - 7 samples per case with shuffle seed 24819, a 35 ms warmup, and a 65 ms timing target.
 
 Package versions
 
-- `zlog` 0.1.0
+- `zlog` 0.1.2
 - `consola` 3.4.2
 - `pino` 10.4.0
 - `loglevel` 1.9.2
@@ -42,34 +42,34 @@ Node.js is absent. A dash indicates a missing measurement.
 
 | Logger | Node.js | Bun | Chrome |
 | --- | ---: | ---: | ---: |
-| `loglevel` | 0.27 | 0.11 | 0.27 |
-| `zlog` | 2.95 | 0.23 | 1.01 |
-| `pino` | 3.23 | 0.12 | 0.27 |
-| `tslog` | 4.11 | 2.17 | 4.39 |
-| `debug` | 4.43 | 3.75 | 1.87 |
-| `consola` | 5.02 | 0.71 | 4.32 |
-| `@logtape/logtape` | 19.23 | 42.01 | 11.35 |
+| `zlog` | 0.27 | 0.12 | 0.30 |
+| `loglevel` | 0.27 | 0.12 | 0.29 |
+| `pino` | 3.23 | 0.12 | 0.30 |
+| `tslog` | 4.17 | 2.14 | 4.47 |
+| `debug` | 4.65 | 3.60 | 1.88 |
+| `consola` | 5.05 | 0.74 | 4.50 |
+| `@logtape/logtape` | 19.34 | 43.23 | 11.48 |
 
 ### Console to memory
 
 | Logger | Node.js | Bun | Chrome |
 | --- | ---: | ---: | ---: |
-| `loglevel` | 4.52 | 3.75 | 3.99 |
-| `zlog` | 53.47 | 36.46 | 53.60 |
-| `consola` | 243.04 | 268.15 | 147.56 |
-| `debug` | 549.37 | 207.14 | 412.28 |
-| `@logtape/logtape` | 1671.33 | 610.31 | 1137.37 |
-| `tslog` | 1874.55 | 950.70 | 1511.13 |
-| `pino` | — | — | 39.55 |
+| `loglevel` | 4.51 | 3.71 | 4.00 |
+| `zlog` | 10.31 | 15.54 | 11.07 |
+| `consola` | 240.94 | 397.94 | 149.28 |
+| `debug` | 547.31 | 239.97 | 414.66 |
+| `@logtape/logtape` | 1670.01 | 655.69 | 1151.62 |
+| `tslog` | 1854.73 | 1190.99 | 1540.53 |
+| `pino` | — | — | 39.74 |
 
 ### JSON to memory
 
 | Logger | Node.js | Bun | Chrome |
 | --- | ---: | ---: | ---: |
-| `pino` | 303.38 | 164.03 | — |
-| `zlog` | 564.27 | 494.39 | 483.47 |
-| `tslog` | 1012.67 | 762.09 | 802.53 |
-| `@logtape/logtape` | 2212.39 | 838.84 | 1624.16 |
+| `zlog` | 158.40 | 104.65 | 480.26 |
+| `pino` | 310.10 | 200.38 | — |
+| `tslog` | 1019.96 | 743.31 | 794.09 |
+| `@logtape/logtape` | 2329.06 | 844.62 | 1667.08 |
 
 ## Workloads
 
