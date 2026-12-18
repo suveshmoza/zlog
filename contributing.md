@@ -22,7 +22,11 @@ and type-checks the project.
 Run `bun test test/console.test.ts` for a focused check. Before opening a pull request, run
 `bun run verify` for type checking, lint, formatting, tests, and the build.
 
+After building, run `node scripts/check-node.mjs` to check all four package entry points.
+CI runs this check on Node.js 18.0.0, the minimum supported version.
+
 For performance changes, use the reproduction commands in the [benchmark guide](benchmark/results.md).
+The Node.js benchmarks require Node.js 22+ because they also run `tslog`.
 
 ## Commits and pull requests
 

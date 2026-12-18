@@ -2,7 +2,7 @@
 
 # zlog
 
-A small, dependency-free logger for Bun, Node.js 22+, and evergreen browsers. `ESM only`.
+A small, dependency-free logger for Bun, Node.js 18+, and evergreen browsers. `ESM only`.
 
 ```sh
 npm install @suveshmoza/zlog

@@ -78,7 +78,7 @@
         "tslog": "5.5.1"
     },
     "engines": {
-        "node": ">=22"
+        "node": ">=18"
     },
     "packageManager": "bun@1.4.5"
 }
