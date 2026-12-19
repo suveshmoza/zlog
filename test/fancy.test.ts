@@ -22,6 +22,7 @@ test('renders an icon for each level and keeps native console routing', () => {
     const target = {
         debug: capture('debug'),
         info: capture('info'),
+        log: capture('log'),
         warn: capture('warn'),
         error: capture('error'),
     };
@@ -35,8 +36,10 @@ test('renders an icon for each level and keeps native console routing', () => {
     logger.info('Starting worker');
     logger.log('Waiting for jobs');
     logger.success('Finished job');
+    logger.fail('Cleanup failed');
     logger.warn('One job is delayed');
     logger.error('One job failed');
+    logger.fatal('Worker stopped');
 
     assert.deepEqual(
         calls.map(({ method, text }) => [method, text]),
@@ -44,10 +47,12 @@ test('renders an icon for each level and keeps native console routing', () => {
             ['debug', '↳ Opened scheduler'],
             ['debug', '• Queue size is 2'],
             ['info', 'ℹ Starting worker'],
-            ['info', 'ℹ Waiting for jobs'],
+            ['log', 'Waiting for jobs'],
             ['info', '✔ Finished job'],
+            ['info', '✗ Cleanup failed'],
             ['warn', '⚠ One job is delayed'],
             ['error', '✖ One job failed'],
+            ['error', '‼ Worker stopped'],
         ],
     );
     for (const { receiver } of calls) {

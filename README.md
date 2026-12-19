@@ -20,14 +20,23 @@ request.warn('Retrying request');
 
 ## Log levels
 
-- `trace`
-- `debug`
-- `info` (default)
-- `success` (same threshold as `info`)
-- `warn`
-- `error`
+A threshold includes its own row and every row below it. Set `log.level = 'silent'` to disable logging.
 
-`log()` is an alias for `info()`. Set `log.level = 'silent'` to disable logging.
+| Threshold        | Methods                         |
+| ---------------- | ------------------------------- |
+| `trace`          | `trace()`                       |
+| `debug`          | `debug()`                       |
+| `info` (default) | `info()`, `success()`, `fail()` |
+| `log`            | `log()`                         |
+| `warn`           | `warn()`                        |
+| `error`          | `error()`, `fatal()`            |
+
+Use `log()` for plain output, `fail()` for a failed operation and `error()` or `fatal()` for
+diagnostics. `fatal()` leaves process exit decisions to the caller.
+
+**Migrating from 0.1.x** — `log()` now prints without a level prefix. Use `info()` to retain
+the old output. JSON and custom reporters receive `'log'` as the level for plain messages.
+Update filters and exhaustive level maps to handle `'log'`, `'fail'` and `'fatal'`.
 
 `createLogger({ console: { prefix: 'label' } })` adds labels like `[INFO]` to console messages.
 

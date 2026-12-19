@@ -57,6 +57,26 @@ test('prepares partial themes and treats custom icons as literal text', () => {
     );
 });
 
+test('plain log preserves native arguments, caller placeholders and child metadata', () => {
+    const calls: unknown[][] = [];
+    const target = { log: (...args: unknown[]) => calls.push(args) };
+    const logger = createLogger({
+        reporters: [createConsoleReporter(target, { prefix: 'both' })],
+    });
+    const detail = { target: 'chrome' };
+    logger.log();
+    logger.log('100% ready');
+    logger.log('%s %o', 'result', detail);
+    logger.child({ scope: 'build', context: detail }).log('Done in %d ms', 5);
+    assert.deepEqual(calls, [
+        [],
+        ['100% ready'],
+        ['%s %o', 'result', detail],
+        ['[%s] %O Done in %d ms', 'build', detail, 5],
+    ]);
+    assert.equal(calls[2]?.[2], detail);
+});
+
 test('an empty icon leaves no separator before native text or scope', () => {
     const calls: unknown[][] = [];
     const target = {

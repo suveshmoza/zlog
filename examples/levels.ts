@@ -8,9 +8,12 @@ const logger = createLogger({
 logger.trace('Entering the job scheduler');
 logger.debug('Loaded the retry schedule');
 logger.info('Job scheduler started');
-logger.log('Workers are accepting jobs'); // Uses the same [INFO] label as info().
+logger.log('Workers are accepting jobs'); // Plain output, even with labels enabled.
+logger.fail('Job failed after 245 ms');
 logger.warn('A job needs a retry');
 logger.error('A job reached its retry limit');
 
-logger.level = 'warn';
-logger.debug('Checked the retry queue'); // Filtered at the warn threshold.
+logger.level = 'log';
+logger.info('Checked the retry queue'); // Filtered at the log threshold.
+logger.log('No workers available');
+logger.fatal('The scheduler cannot continue');

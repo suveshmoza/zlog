@@ -71,6 +71,27 @@ function runProbe(source: string) {
     return result;
 }
 
+test('keeps plain output and failure status separate from fatal diagnostics', () => {
+    const { stdout, stderr } = runProbe(`
+        import { createLogger } from './src/index.ts';
+        import { createConsoleReporter } from './src/console.ts';
+        const defaults = createLogger();
+        defaults.log('WXT %s', '0.21.5');
+        defaults.fail('Build failed');
+        defaults.fatal('No entrypoint');
+        const routed = createLogger({
+            reporters: [createConsoleReporter(undefined, {
+                streams: { log: 'stderr', fail: 'stderr', fatal: 'stdout' },
+            })],
+        });
+        routed.log('WXT');
+        routed.fail('Failed');
+        routed.fatal('Stopped');
+    `);
+    assert.equal(stdout, 'WXT 0.21.5\n✗ Build failed\n[FATAL] Stopped\n');
+    assert.equal(stderr, '‼ No entrypoint\nWXT\n[FAIL] Failed\n');
+});
+
 test('routes both reporters to real streams and colors only the destination TTY', () => {
     const { stdout, stderr } = runProbe(`
         import { createLogger } from './src/index.ts';

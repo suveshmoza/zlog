@@ -9,16 +9,19 @@ import type {
     Reporter,
 } from './index.js';
 
-const levelDefaults = {
+export const levelDefaults = {
     trace: ['debug', '↳', 'gray'],
     debug: ['debug', '•', 'magenta'],
     info: ['info', 'ℹ', 'cyan'],
     success: ['info', '✔', 'green'],
+    fail: ['info', '✗', 'red'],
+    log: ['log', '', 'white'],
     warn: ['warn', '⚠', 'yellow'],
     error: ['error', '✖', 'red'],
+    fatal: ['error', '‼', 'red'],
 } as const;
 
-const palette = {
+export const palette = {
     black: [30, 0x000000],
     red: [31, 0xef4444],
     green: [32, 0x22c55e],
@@ -66,7 +69,8 @@ function preparePrefix(
         throw new TypeError(`Console icon for ${level} must be plain text`);
     }
 
-    const label = prefix === 'icon' ? '' : `[${level.toUpperCase()}]`;
+    const label =
+        prefix === 'icon' || level === 'log' ? '' : `[${level.toUpperCase()}]`;
     const glyph = prefix === 'label' ? '' : icon;
     const text = glyph && label ? `${glyph} ${label}` : glyph || label;
     const color = override?.color ?? defaultColor;
@@ -173,6 +177,9 @@ interface ConsoleFormat {
 }
 
 function formatMessage(prefix: ConsoleFormat, template: string): string {
+    if (!prefix.text) {
+        return template;
+    }
     if (prefix.template === template) {
         return prefix.formatted;
     }
@@ -200,7 +207,11 @@ function writeValue(
     message?: string,
 ): void {
     const prefix = prepared.prefixValues;
-    if (scope === undefined && context === undefined && prepared.text) {
+    if (scope === undefined && context === undefined) {
+        if (message === undefined && !prepared.text) {
+            Reflect.apply(write, output, [value]);
+            return;
+        }
         const format =
             message !== undefined
                 ? formatMessage(prepared, message)

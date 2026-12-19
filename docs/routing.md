@@ -1,8 +1,9 @@
 # Route console output by log type
 
-The console and fancy reporters send warnings and errors to stderr by default. Other
-messages go to stdout. Pass `streams` to either reporter to change where a type goes
-without changing its threshold, label, icon, or color theme.
+The console and fancy reporters send `warn()`, `error()` and `fatal()` to stderr by default.
+Other messages, including `log()` and `fail()`, go to stdout.
+Pass `streams` to either reporter to change where a type goes without changing its
+threshold, label, icon, or color theme.
 
 ```ts
 import { createLogger } from '@suveshmoza/zlog';

@@ -16,10 +16,21 @@ for (const createReporter of [createConsoleReporter, createFancyReporter]) {
     });
     logger.debug('filtered');
     logger.info('item %d', 1);
+    logger.fail('failed');
+    logger.level = LogLevels.log;
+    logger.fail('filtered');
+    logger.log('plain');
+    logger.fatal('stopped');
 }
 assert.deepEqual(calls, [
     ['[INFO] item %d', 1],
+    ['[FAIL] %s', 'failed'],
+    ['plain'],
+    ['[FATAL] %s', 'stopped'],
     ['ℹ item %d', 1],
+    ['✗ %s', 'failed'],
+    ['plain'],
+    ['‼ %s', 'stopped'],
 ]);
 
 const warnings = [];
