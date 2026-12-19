@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { createLogger } from '@suveshmoza/zlog';
 import { createLogger as createCliLogger } from '@suveshmoza/zlog/cli';
 import { createConsoleReporter } from '@suveshmoza/zlog/console';
+import { formatError } from '@suveshmoza/zlog/errors';
 import { createFancyReporter } from '@suveshmoza/zlog/fancy';
 import { createJsonReporter } from '@suveshmoza/zlog/json';
 import { LogLevels } from '@suveshmoza/zlog/levels';
@@ -62,3 +63,5 @@ assert.equal(createLogger({ level: LogLevels.warn }).level, 'warn');
 
 const custom = createCliLogger({ types: { box: { level: 'info' } } });
 assert.equal(custom.child().isEnabled('box'), true);
+
+assert.equal(formatError(new Error('failed'), { stack: false }), 'failed');
