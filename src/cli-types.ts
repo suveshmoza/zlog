@@ -1,5 +1,6 @@
 import { levelDefaults, type palette } from './console-reporter.js';
 import type { LogLevel, LogRecord } from './index.js';
+import type { CliMessage } from './message.js';
 
 export const levels = Object.freeze({
     silent: -Infinity,
@@ -32,6 +33,7 @@ export function threshold(value: CliThreshold): number {
 export interface CliRecord extends LogRecord {
     /** The method name, including custom types. level remains a built-in name. */
     readonly type: string;
+    readonly message?: CliMessage;
     readonly severity: number;
 }
 

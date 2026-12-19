@@ -55,3 +55,18 @@ unprefixed text. Disabling color alone keeps the chosen format.
 
 Set `reporter` to `'basic'`, `'fancy'` or `'json'` to override detection. JSON emits a complete
 record per line. A supplied `reporters` array replaces this selection, including an empty array.
+
+## Structured messages
+
+Pass a single plain object with a string `message` to a CLI method. Its optional `args`
+supply format values and `additional` supplies lines after the message. JSON and custom
+reporters receive the full object as `record.message`, including other fields such as a code.
+Errors, variadic calls and ordinary objects still pass through as arguments.
+
+```ts
+logger.warn({
+    message: 'Missing entrypoint',
+    additional: ['Expected background.ts', 'Check your entrypoints directory'],
+    code: 'WXT_MISSING',
+});
+```
