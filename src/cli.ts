@@ -50,6 +50,9 @@ export type CliLogger<Name extends string = never> = Record<
     warnOnce: Method;
     logOnce: Method;
     resetOnce(): void;
+    pause(): void;
+    resume(): void;
+    flush(): void;
     get level(): number;
     set level(value: CliThreshold);
     child(options?: ChildOptions): CliLogger<Name>;
@@ -93,10 +96,46 @@ export function createLogger<Name extends string = never>(
         }
     }
 
+    // Buffer after throttling, so a timer cannot interrupt an active prompt.
+    let paused = false;
+    let draining = false;
+    let queue: CliRecord[] | undefined;
+    function output(record: CliRecord) {
+        if (paused || draining) {
+            (queue ??= []).push(record);
+        } else {
+            deliver(record);
+        }
+    }
+
+    function flush() {
+        if (draining) {
+            throttle?.flush();
+            return;
+        }
+        draining = true;
+        try {
+            throttle?.flush();
+            // Separate each batch so a new pause holds a reporter's nested logs.
+            while (queue) {
+                const batch = queue;
+                queue = undefined;
+                for (const record of batch) {
+                    deliver(record);
+                }
+                if (paused) {
+                    break;
+                }
+            }
+        } finally {
+            draining = false;
+        }
+    }
+
     const throttle = options.throttle
-        ? createThrottle(options.throttle, deliver)
+        ? createThrottle(options.throttle, output)
         : undefined;
-    const dispatch = throttle?.write ?? deliver;
+    const dispatch = throttle?.write ?? output;
     const shared = options.once?.scope === 'family';
     if (options.once && !shared && options.once.scope !== 'logger') {
         throw new TypeError('Invalid once scope');
@@ -119,6 +158,16 @@ export function createLogger<Name extends string = never>(
             };
         }
         const logger = {
+            pause() {
+                paused = true;
+            },
+            resume() {
+                if (paused) {
+                    paused = false;
+                    flush();
+                }
+            },
+            flush,
             warnOnce: once('warn'),
             logOnce: once('log'),
             resetOnce() {
