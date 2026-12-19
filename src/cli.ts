@@ -10,6 +10,7 @@ import {
 import type { ChildOptions, LogContext, LogLevel } from './index.js';
 import { type CliMessage, readMessage } from './message.js';
 import { createOnceCache } from './once.js';
+import { createThrottle } from './throttle.js';
 
 export {
     levels,
@@ -31,6 +32,7 @@ interface Method {
 export interface CliOptions<Name extends string = never> extends OutputOptions {
     level?: CliThreshold;
     env?: LevelEnvironment;
+    throttle?: { interval: number; limit: number };
     once?: { scope: 'logger' | 'family' };
     types?: Record<Name, CliType>;
     reporters?: readonly CliReporter[];
@@ -77,7 +79,7 @@ export function createLogger<Name extends string = never>(
         throw new TypeError('Expected CLI reporter functions');
     }
 
-    function dispatch(record: CliRecord) {
+    function deliver(record: CliRecord) {
         for (const reporter of reporters) {
             try {
                 reporter(record);
@@ -91,6 +93,10 @@ export function createLogger<Name extends string = never>(
         }
     }
 
+    const throttle = options.throttle
+        ? createThrottle(options.throttle, deliver)
+        : undefined;
+    const dispatch = throttle?.write ?? deliver;
     const shared = options.once?.scope === 'family';
     if (options.once && !shared && options.once.scope !== 'logger') {
         throw new TypeError('Invalid once scope');
