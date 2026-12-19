@@ -76,6 +76,7 @@ test('passes the same CLI record to each reporter and keeps custom identity in J
 test('routes custom status and diagnostics to the configured streams', () => {
     const lines: string[] = [];
     const logger = createLogger({
+        reporter: 'fancy',
         color: false,
         types: {
             notice: { level: 'info', label: 'NOTE', stream: 'stderr' },
@@ -121,6 +122,7 @@ test('rejects collisions and invalid thresholds before changing shared state', (
 test('uses explicit labels and keeps context out of caller format slots', () => {
     const lines: string[] = [];
     const logger = createLogger({
+        reporter: 'fancy',
         color: false,
         target: { log: (...args) => lines.push(format(...args)) },
         types: { fatal: { level: 'error', label: 'FATAL' } },
@@ -133,6 +135,7 @@ test('keeps start and ready distinct while filtering them with info', () => {
     const lines: string[] = [];
     const logger = createLogger({
         level: 'log',
+        reporter: 'fancy',
         color: false,
         target: { log: (...args) => lines.push(format(...args)) },
     });

@@ -16,6 +16,8 @@ export {
     type CliType,
 } from './cli-types.js';
 
+export type { CliOutput } from './cli-output.js';
+
 export type CliReporter = (record: CliRecord) => void;
 type Builtin = LogLevel | 'start' | 'ready';
 type Method = (...args: unknown[]) => void;

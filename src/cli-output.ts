@@ -1,9 +1,33 @@
 import type { CliRecord, ResolvedType } from './cli-types.js';
-import { resolveConsoleColor } from './console-color.js';
+import { isCi, resolveConsoleColor } from './console-color.js';
 import { palette } from './console-reporter.js';
 import type { ConsoleReporterOptions, ConsoleTarget } from './index.js';
+import { createJsonReporter } from './json.js';
+
+export type CliOutput = 'auto' | 'basic' | 'fancy' | 'json';
+
+export function useBasicOutput(mode: CliOutput) {
+    if (mode === 'basic') {
+        return true;
+    }
+    if (mode !== 'auto') {
+        if (mode !== 'fancy' && mode !== 'json') {
+            throw new TypeError(`Invalid CLI reporter: ${mode}`);
+        }
+        return false;
+    }
+    const env = typeof process === 'undefined' ? undefined : process.env;
+    return Boolean(
+        env &&
+        (isCi(env) ||
+            env.NODE_ENV === 'test' ||
+            env.NODE_TEST_CONTEXT ||
+            (env.TEST && env.TEST !== 'false' && env.TEST !== '0')),
+    );
+}
 
 export interface OutputOptions {
+    reporter?: CliOutput;
     target?: ConsoleTarget;
     color?: ConsoleReporterOptions['color'];
 }
@@ -13,10 +37,20 @@ export function createOutput(
     types: Map<string, ResolvedType>,
 ) {
     const { target } = options;
-    const depths = resolveConsoleColor(options, target);
+    const mode = options.reporter ?? 'auto';
+    const basic = useBasicOutput(mode);
+    if (mode === 'json') {
+        return createJsonReporter((line) =>
+            (target ?? globalThis.console).log?.(line),
+        );
+    }
+    const depths = basic
+        ? { stdout: 0, stderr: 0 }
+        : resolveConsoleColor(options, target);
     const prefixes = new Map<string, string>();
     for (const { name, icon, label, stream, color } of types.values()) {
-        const prefix = name === 'log' ? '' : icon || label;
+        const prefix =
+            name === 'log' ? '' : basic ? '[' + name + ']' : icon || label;
         if (color !== false && !Object.hasOwn(palette, color)) {
             throw new TypeError(`Invalid color for ${name}`);
         }
