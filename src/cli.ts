@@ -1,5 +1,3 @@
-import { type CliMessage, readMessage } from './message.js';
-export type { CliMessage } from './message.js';
 import { environmentLevel, type LevelEnvironment } from './cli-env.js';
 import { createOutput, type OutputOptions } from './cli-output.js';
 import {
@@ -10,6 +8,8 @@ import {
     threshold,
 } from './cli-types.js';
 import type { ChildOptions, LogContext, LogLevel } from './index.js';
+import { type CliMessage, readMessage } from './message.js';
+import { createOnceCache } from './once.js';
 
 export {
     levels,
@@ -18,6 +18,7 @@ export {
     type CliType,
 } from './cli-types.js';
 
+export type { CliMessage } from './message.js';
 export type { CliOutput } from './cli-output.js';
 
 export type CliReporter = (record: CliRecord) => void;
@@ -30,6 +31,7 @@ interface Method {
 export interface CliOptions<Name extends string = never> extends OutputOptions {
     level?: CliThreshold;
     env?: LevelEnvironment;
+    once?: { scope: 'logger' | 'family' };
     types?: Record<Name, CliType>;
     reporters?: readonly CliReporter[];
     onReporterError?(
@@ -43,6 +45,9 @@ export type CliLogger<Name extends string = never> = Record<
     Builtin | Name,
     Method
 > & {
+    warnOnce: Method;
+    logOnce: Method;
+    resetOnce(): void;
     get level(): number;
     set level(value: CliThreshold);
     child(options?: ChildOptions): CliLogger<Name>;
@@ -86,8 +91,33 @@ export function createLogger<Name extends string = never>(
         }
     }
 
+    const shared = options.once?.scope === 'family';
+    if (options.once && !shared && options.once.scope !== 'logger') {
+        throw new TypeError('Invalid once scope');
+    }
+    let familyCache: ReturnType<typeof createOnceCache> | undefined;
+
     function build(scope?: string, context?: LogContext): CliLogger<Name> {
+        let localCache: ReturnType<typeof createOnceCache> | undefined;
+        function once(name: 'warn' | 'log'): Method {
+            return (...args: unknown[]) => {
+                if (!logger.isEnabled(name)) {
+                    return;
+                }
+                const cache = shared
+                    ? (familyCache ??= createOnceCache())
+                    : (localCache ??= createOnceCache());
+                if (cache.first(name, args)) {
+                    (logger as CliLogger<Name>)[name](...args);
+                }
+            };
+        }
         const logger = {
+            warnOnce: once('warn'),
+            logOnce: once('log'),
+            resetOnce() {
+                (shared ? familyCache : localCache)?.reset();
+            },
             get level() {
                 return limit;
             },

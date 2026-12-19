@@ -76,3 +76,11 @@ logger.warn({
 The CLI [formats errors and nested causes](errors.md) in text output. Use
 `errors: { stack: false }` to hide all stack frames or `errors: { cwd: '/project' }` to
 shorten paths. JSON and custom reporters still receive the original errors.
+
+## Log once
+
+`logger.warnOnce(...args)` and `logger.logOnce(...args)` remember each distinct argument
+sequence separately. Objects match by identity. Calls filtered by the level do not count.
+By default each logger has a separate cache. With `once: { scope: 'family' }` children and
+their parent share a cache. Use `logger.resetOnce()` to clear it, for example at the end of a
+build. Primitive keys stay in memory until reset or the logger is released.
