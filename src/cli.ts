@@ -1,3 +1,4 @@
+import { environmentLevel, type LevelEnvironment } from './cli-env.js';
 import { createOutput, type OutputOptions } from './cli-output.js';
 import {
     type CliRecord,
@@ -21,6 +22,7 @@ type Method = (...args: unknown[]) => void;
 
 export interface CliOptions<Name extends string = never> extends OutputOptions {
     level?: CliThreshold;
+    env?: LevelEnvironment;
     types?: Record<Name, CliType>;
     reporters?: readonly CliReporter[];
     onReporterError?(
@@ -44,7 +46,7 @@ export function createLogger<Name extends string = never>(
     options: CliOptions<Name> = {},
 ): CliLogger<Name> {
     const types = resolveTypes(options.types);
-    let limit = threshold(options.level ?? 'info');
+    let limit = threshold(options.level ?? environmentLevel(options.env));
     const { onReporterError } = options;
     if (
         onReporterError !== undefined &&

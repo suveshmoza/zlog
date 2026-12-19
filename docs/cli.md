@@ -31,7 +31,7 @@ output or `verbose` to allow every finite severity.
 | 4        | debug                                       |
 | 5        | trace                                       |
 
-The CLI exports the numeric mapping as `levels`. A custom type accepts a built-in event name or
+The CLI exports the numeric mapping as `levels`. A custom type accepts a root logger event name or
 a finite number. CLI reporters receive `type` (the method name), `severity` (the numeric value)
 and the standard log record. The standard `level` field uses the built-in method or the custom
 type's base event, falling back to `info` for numeric types. Pass an array of `reporters` to
@@ -39,3 +39,10 @@ replace console output, or a console `target` with `log` and `error` methods to 
 
 Use `logger.start('Building')` and `logger.ready('Listening')` for lifecycle updates.
 They share the info threshold and have distinct icons and record types.
+
+## Read the level from the environment
+
+Pass `env: {}` to read `ZLOG_LEVEL` and `DEBUG` once at creation. Configure other names with
+`env: { level: 'APP_LOG_LEVEL', debug: 'DEBUG', fallback: 'warn' }`. An explicit `level` wins.
+Next come the named or numeric environment threshold, the debug flag and finally the fallback
+(default `info`). Empty, `0` and `false` disable the debug flag. Child loggers share the result.
