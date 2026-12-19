@@ -1,3 +1,5 @@
+import { type CliMessage, readMessage } from './message.js';
+export type { CliMessage } from './message.js';
 import { environmentLevel, type LevelEnvironment } from './cli-env.js';
 import { createOutput, type OutputOptions } from './cli-output.js';
 import {
@@ -20,7 +22,10 @@ export type { CliOutput } from './cli-output.js';
 
 export type CliReporter = (record: CliRecord) => void;
 type Builtin = LogLevel | 'start' | 'ready';
-type Method = (...args: unknown[]) => void;
+interface Method {
+    (message: CliMessage): void;
+    (...args: unknown[]): void;
+}
 
 export interface CliOptions<Name extends string = never> extends OutputOptions {
     level?: CliThreshold;
@@ -127,6 +132,7 @@ export function createLogger<Name extends string = never>(
                         level,
                         severity,
                         args,
+                        ...readMessage(args),
                         scope,
                         context,
                         timestamp: Date.now(),

@@ -3,6 +3,7 @@ import { isCi, resolveConsoleColor } from './console-color.js';
 import { palette } from './console-reporter.js';
 import type { ConsoleReporterOptions, ConsoleTarget } from './index.js';
 import { createJsonReporter } from './json.js';
+import { withAdditional } from './message.js';
 
 export type CliOutput = 'auto' | 'basic' | 'fancy' | 'json';
 
@@ -63,7 +64,13 @@ export function createOutput(
         );
     }
     return (record: CliRecord) => {
-        const { type, scope, context, args } = record;
+        const { type, scope, context } = record;
+        const additional = record.message?.additional;
+        const lines =
+            typeof additional === 'string'
+                ? additional
+                : additional?.join('\n');
+        const args = lines ? withAdditional(record.args, lines) : record.args;
         const output = target ?? globalThis.console;
         const write =
             types.get(type)!.stream === 'stderr'
