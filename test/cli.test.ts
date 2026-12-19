@@ -128,3 +128,19 @@ test('uses explicit labels and keeps context out of caller format slots', () => 
     logger.child({ context: { id: 1 } }).fatal('missing %s');
     assert.deepEqual(lines, ['FATAL { id: 1 } missing %s']);
 });
+
+test('keeps start and ready distinct while filtering them with info', () => {
+    const lines: string[] = [];
+    const logger = createLogger({
+        level: 'log',
+        color: false,
+        target: { log: (...args) => lines.push(format(...args)) },
+    });
+    const { start, ready } = logger.child();
+    start('hidden');
+    assert.equal(logger.isEnabled('ready'), false);
+    logger.level = 3;
+    start('building');
+    ready('listening');
+    assert.deepEqual(lines, ['◐ building', '✔ listening']);
+});
