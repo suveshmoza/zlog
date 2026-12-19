@@ -46,3 +46,12 @@ Pass `env: {}` to read `ZLOG_LEVEL` and `DEBUG` once at creation. Configure othe
 `env: { level: 'APP_LOG_LEVEL', debug: 'DEBUG', fallback: 'warn' }`. An explicit `level` wins.
 Next come the named or numeric environment threshold, the debug flag and finally the fallback
 (default `info`). Empty, `0` and `false` disable the debug flag. Child loggers share the result.
+
+## Select output
+
+The CLI defaults to `reporter: 'auto'`. CI and test environments get lowercase labels such as
+`[success] Built extension`. Other environments get fancy output. Plain `log()` keeps its
+unprefixed text. Disabling color alone keeps the chosen format.
+
+Set `reporter` to `'basic'`, `'fancy'` or `'json'` to override detection. JSON emits a complete
+record per line. A supplied `reporters` array replaces this selection, including an empty array.

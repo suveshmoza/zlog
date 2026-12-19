@@ -10,7 +10,7 @@ type Stream = {
 const plain = { stdout: 0, stderr: 0 };
 const emptyEnv: Environment = Object.freeze({});
 
-function isCi(env: Environment): boolean {
+export function isCi(env: Environment): boolean {
     if (env.CI === 'false') {
         return false;
     }
