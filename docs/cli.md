@@ -95,3 +95,12 @@ For example, 18 calls produce six lines and one summary ending in `(repeated 12 
 A run matches the type, scope, context and ordered arguments. Objects and structured
 messages match by identity. Filtered calls do not interrupt a run. Only a pending summary
 uses a timer.
+
+## Pause for a prompt
+
+Call `logger.pause()` before an interactive prompt and `logger.resume()` in a `finally`
+block. These calls affect the whole logger family. Pending repeat summaries and new messages
+stay in memory until delivery. Keep pauses short. Resuming drains the queue in order.
+
+Call `logger.flush()` before exiting to deliver pending summaries and queued output immediately.
+A flush during a pause keeps subsequent messages paused. Repeated flushes do not replay messages.
