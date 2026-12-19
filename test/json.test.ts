@@ -23,6 +23,21 @@ test('passes a single JSON string to a custom writer', () => {
     assert.equal(lines[0]?.includes('\n'), false);
 });
 
+test('keeps plain output, failure status and diagnostics distinct in JSON', () => {
+    const levels: string[] = [];
+    const reporter = createJsonReporter((line) =>
+        levels.push(JSON.parse(line).level),
+    );
+    for (const reporters of [[reporter], [reporter, () => {}]]) {
+        const logger = createLogger({ reporters });
+        logger.log('banner');
+        logger.fail('status');
+        logger.error('diagnostic');
+        logger.fatal('critical');
+        assert.deepEqual(levels.splice(0), ['log', 'fail', 'error', 'fatal']);
+    }
+});
+
 test('logs current fields as native JSON and handles later cycles and errors', () => {
     const lines: string[] = [];
     const logger = createLogger({

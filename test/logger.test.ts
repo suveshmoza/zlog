@@ -6,16 +6,18 @@ import { createConsoleReporter } from '../src/console.ts';
 import { createLogger, type LogRecord, type Reporter } from '../src/index.ts';
 import * as zlog from '../src/index.ts';
 
-const levels = ['trace', 'debug', 'info', 'warn', 'error'] as const;
+const levels = ['trace', 'debug', 'info', 'log', 'warn', 'error'] as const;
 const thresholds = [...levels, 'silent'] as const;
-const METHOD_LEVELS = [
+const methodThresholds = [
     ['trace', 'trace'],
     ['debug', 'debug'],
     ['info', 'info'],
-    ['log', 'info'],
-    ['success', 'success'],
+    ['success', 'info'],
+    ['fail', 'info'],
+    ['log', 'log'],
     ['warn', 'warn'],
     ['error', 'error'],
+    ['fatal', 'error'],
 ] as const;
 
 const LITERAL_SCOPE_PATTERN = /^\[WARN\] \[db%s\] /;
@@ -43,7 +45,7 @@ test('exports only createLogger and creates an info-level logger', () => {
     assert.equal(logger.isEnabled('info'), true);
     assert.equal(logger.isEnabled('success'), true);
     assert.equal(logger.isEnabled('error'), true);
-    for (const [method] of METHOD_LEVELS) {
+    for (const [method] of methodThresholds) {
         assert.equal(typeof logger[method], 'function');
     }
 });
@@ -59,26 +61,19 @@ test('applies every threshold to the log methods and isEnabled', () => {
         logger.level = threshold;
         records.length = 0;
 
-        for (const [method] of METHOD_LEVELS) {
+        const enabledLevels = levels.slice(minimumIndex);
+        for (const [method, methodThreshold] of methodThresholds) {
+            assert.equal(
+                logger.isEnabled(method),
+                enabledLevels.includes(methodThreshold),
+            );
             logger[method](method, value);
         }
-
-        const enabledLevels = levels.slice(minimumIndex);
-        for (const level of levels) {
-            assert.equal(
-                logger.isEnabled(level),
-                enabledLevels.includes(level),
-            );
-        }
-        assert.equal(
-            logger.isEnabled('success'),
-            enabledLevels.includes('info'),
-        );
         assert.deepEqual(
             records.map((record) => [record.args[0], record.level]),
-            METHOD_LEVELS.filter(([, level]) =>
-                enabledLevels.includes(level === 'success' ? 'info' : level),
-            ),
+            methodThresholds
+                .filter(([, level]) => enabledLevels.includes(level))
+                .map(([method]) => [method, method]),
         );
         for (const record of records) {
             assert.equal(record.args[1], value);
@@ -86,14 +81,14 @@ test('applies every threshold to the log methods and isEnabled', () => {
     }
 });
 
-test('detached child methods and the log alias follow shared level changes', () => {
+test('detached child methods keep their identity across shared threshold changes', () => {
     const records: LogRecord[] = [];
     const root = createLogger({
         reporters: [(record) => records.push(record)],
     });
     const child = root.child({ scope: 'api' });
-    const { debug, info, log, isEnabled } = child;
-    assert.equal(log, info);
+    const { debug, info, log, fail, fatal, isEnabled } = child;
+    assert.notEqual(log, info);
 
     root.level = 'silent';
     log('filtered');
@@ -103,12 +98,26 @@ test('detached child methods and the log alias follow shared level changes', () 
     log('response');
     root.level = 'info';
     debug('filtered');
+    fail('status');
+    child.level = 'log';
+    assert.equal(root.level, 'log');
+    assert.equal(isEnabled('log'), true);
+    assert.equal(isEnabled('fail'), false);
+    log('banner');
+    info('filtered');
+    fail('filtered');
+    root.level = 'error';
+    log('filtered');
+    fatal('diagnostic');
 
     assert.deepEqual(
         records.map(({ level, scope, args }) => [level, scope, args[0]]),
         [
             ['debug', 'api', 'request'],
-            ['info', 'api', 'response'],
+            ['log', 'api', 'response'],
+            ['fail', 'api', 'status'],
+            ['log', 'api', 'banner'],
+            ['fatal', 'api', 'diagnostic'],
         ],
     );
 });
@@ -354,28 +363,52 @@ test('displays level labels and routes original values to native console methods
     logger.info('item %s', 'one', value);
     logger.log(value);
     logger.success('success');
+    logger.fail('command failed');
     logger.warn('warn');
     logger.error(error);
+    logger.fatal('stopped');
 
     assert.deepEqual(
         calls.map(({ method }) => method),
-        ['debug', 'debug', 'info', 'info', 'info', 'warn', 'error'],
+        [
+            'debug',
+            'debug',
+            'info',
+            'log',
+            'info',
+            'info',
+            'warn',
+            'error',
+            'error',
+        ],
     );
     for (const { receiver } of calls) {
         assert.equal(receiver, target);
     }
-    const [trace, debug, info, log, success, warn, formattedError] =
-        calls.map(formatConsoleCall);
+    const [
+        trace,
+        debug,
+        info,
+        log,
+        success,
+        fail,
+        warn,
+        formattedError,
+        fatal,
+    ] = calls.map(formatConsoleCall);
     assert.equal(trace, '[TRACE] trace');
     assert.equal(debug, '[DEBUG] placeholder %s and %%');
     assert.match(info ?? '', /^\[INFO\] item one /);
-    assert.match(log ?? '', /^\[INFO\] .*inspect me/);
+    assert.match(log ?? '', /inspect me/);
+    assert.deepEqual(calls[3]?.logArguments, [value]);
     assert.equal(success, '[SUCCESS] success');
+    assert.equal(fail, '[FAIL] command failed');
+    assert.equal(fatal, '[FATAL] stopped');
     assert.equal(warn, '[WARN] warn');
     assert.match(formattedError ?? '', /^\[ERROR\] Error: inspect my stack/);
     assert.ok(calls[2]?.logArguments.includes(value));
-    assert.ok(calls[3]?.logArguments.includes(value));
-    assert.ok(calls[6]?.logArguments.includes(error));
+    assert.equal(calls[3]?.logArguments[0], value);
+    assert.ok(calls[7]?.logArguments.includes(error));
 });
 
 test('preserves placeholders in scoped console output and falls back to console.log', () => {

@@ -2,10 +2,17 @@ import { createPrefixedConsoleReporter } from './console-reporter.js';
 import { directWriters, type Emit } from './direct.js';
 
 // Inline these positions in the method guards so filtered calls can be elided.
-const thresholdLevels = ['trace', 'debug', 'info', 'warn', 'error'] as const;
+const thresholdLevels = [
+    'trace',
+    'debug',
+    'info',
+    'log',
+    'warn',
+    'error',
+] as const;
 type ThresholdLevel = (typeof thresholdLevels)[number];
 
-export type LogLevel = ThresholdLevel | 'success';
+export type LogLevel = ThresholdLevel | 'success' | 'fail' | 'fatal';
 export type LogThreshold = ThresholdLevel | 'silent';
 export type LogContext = Readonly<Record<string, unknown>>;
 
@@ -82,9 +89,11 @@ export interface Logger {
     debug(...logArguments: unknown[]): void;
     info(...logArguments: unknown[]): void;
     success(...logArguments: unknown[]): void;
+    fail(...logArguments: unknown[]): void;
     log(...logArguments: unknown[]): void;
     warn(...logArguments: unknown[]): void;
     error(...logArguments: unknown[]): void;
+    fatal(...logArguments: unknown[]): void;
 }
 
 export interface ConsoleTarget {
@@ -161,7 +170,10 @@ function getThresholdLevelIndex(level: ThresholdLevel): number {
 }
 
 function getLogLevelIndex(level: LogLevel): number {
-    return getThresholdLevelIndex(level === 'success' ? 'info' : level);
+    if (level === 'success' || level === 'fail') {
+        return 2;
+    }
+    return level === 'fatal' ? 5 : getThresholdLevelIndex(level);
 }
 
 function getThresholdIndex(level: LogThreshold): number {
@@ -252,11 +264,6 @@ function createFamily(thresholdIndex: number, emit: Emit | undefined): Logger {
     }
 
     function buildLogger(scope?: string, context?: LogContext): Logger {
-        const info: Logger['info'] = (...args) => {
-            if (state.thresholdIndex <= 2) {
-                emit?.('info', args, scope, context);
-            }
-        };
         const logger = {
             isEnabled,
             child({ scope: name, context: fields }: ChildOptions = {}) {
@@ -283,21 +290,39 @@ function createFamily(thresholdIndex: number, emit: Emit | undefined): Logger {
                     emit?.('debug', args, scope, context);
                 }
             },
-            info,
+            info(...args: unknown[]) {
+                if (state.thresholdIndex <= 2) {
+                    emit?.('info', args, scope, context);
+                }
+            },
             success(...args: unknown[]) {
                 if (state.thresholdIndex <= 2) {
                     emit?.('success', args, scope, context);
                 }
             },
-            log: info,
-            warn(...args: unknown[]) {
+            fail(...args: unknown[]) {
+                if (state.thresholdIndex <= 2) {
+                    emit?.('fail', args, scope, context);
+                }
+            },
+            log(...args: unknown[]) {
                 if (state.thresholdIndex <= 3) {
+                    emit?.('log', args, scope, context);
+                }
+            },
+            warn(...args: unknown[]) {
+                if (state.thresholdIndex <= 4) {
                     emit?.('warn', args, scope, context);
                 }
             },
             error(...args: unknown[]) {
-                if (state.thresholdIndex <= 4) {
+                if (state.thresholdIndex <= 5) {
                     emit?.('error', args, scope, context);
+                }
+            },
+            fatal(...args: unknown[]) {
+                if (state.thresholdIndex <= 5) {
+                    emit?.('fatal', args, scope, context);
                 }
             },
         };
