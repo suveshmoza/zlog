@@ -1,28 +1,45 @@
 # CLI logging
 
-Import `createLogger` from `@suveshmoza/zlog/cli` for numeric thresholds and custom methods.
-Ordinary loggers keep their existing string thresholds.
+Use `createLogger` from `@suveshmoza/zlog/cli` for custom methods, numeric thresholds and
+terminal output. The [standard logger](getting-started.md) uses string thresholds.
+
+## Add a custom method
+
+Define a method in `types`. Here, `box()` has severity `3`, the same as `info()`. The
+first `box()` call is hidden because the logger starts at level `2`.
 
 ```ts
 import { createLogger } from '@suveshmoza/zlog/cli';
 
 const logger = createLogger({
+    reporter: 'fancy',
     level: 2,
     types: {
         box: { level: 'info', label: 'BOX', color: 'cyan', stream: 'stdout' },
     },
 });
-logger.log('WXT'); // plain text
+
+logger.log('Building assets');
 logger.box('hidden');
 logger.level = 'info';
 logger.child({ scope: 'build' }).box('ready');
 ```
 
-The logger reads back its level as a number. Setting it on a child updates the whole family.
-A type prints when its severity is at most the current level. Use `silent` to suppress all
-output or `verbose` to allow every finite severity.
+```text
+Building assets
+BOX [build] ready
+```
 
-| Severity | Types                                       |
+For lifecycle updates, `logger.start('Building')` and `logger.ready('Listening')` already
+have distinct icons and record types. Both use the `info` threshold.
+
+## Choose a threshold
+
+A method emits when its severity is at most the current threshold. You can assign a name or
+number to `logger.level`. Reading it returns a number. Changing it on a [child](children.md)
+updates the whole family.
+
+| Severity | Methods                                     |
 | -------- | ------------------------------------------- |
 | 0        | fatal, error                                |
 | 1        | warn                                        |
@@ -31,45 +48,76 @@ output or `verbose` to allow every finite severity.
 | 4        | debug                                       |
 | 5        | trace                                       |
 
-The CLI exports the numeric mapping as `levels`. A custom type accepts a root logger event name or
-a finite number. CLI reporters receive `type` (the method name), `severity` (the numeric value)
-and the standard log record. The standard `level` field uses the built-in method or the custom
-type's base event, falling back to `info` for numeric types. Pass an array of `reporters` to
-replace console output, or a console `target` with `log` and `error` methods to redirect it.
+Use `silent` to suppress all output or `verbose` to allow every finite severity.
+Import `levels` from `@suveshmoza/zlog/cli` for the numeric mapping.
 
-Use `logger.start('Building')` and `logger.ready('Listening')` for lifecycle updates.
-They share the info threshold and have distinct icons and record types.
+A custom type accepts a [standard log method](levels.md) or a finite number as its
+`level`. CLI reporters receive the method name in `record.type` and its numeric value
+in `record.severity`. For a custom method, `record.level` holds the base method name
+or `info` for a numeric level.
 
 ## Read the level from the environment
 
-Pass `env: {}` to read `ZLOG_LEVEL` and `DEBUG` once at creation. Configure other names with
-`env: { level: 'APP_LOG_LEVEL', debug: 'DEBUG', fallback: 'warn' }`. An explicit `level` wins.
-Next come the named or numeric environment threshold, the debug flag and finally the fallback
-(default `info`). Empty, `0` and `false` disable the debug flag. Child loggers share the result.
+Pass `env: {}` to read `ZLOG_LEVEL` and `DEBUG` once at creation. To use your own variable
+names and fallback, configure `env` on the logger.
+
+```ts
+import { createLogger } from '@suveshmoza/zlog/cli';
+
+const logger = createLogger({
+    env: { level: 'APP_LOG_LEVEL', debug: 'DEBUG', fallback: 'warn' },
+});
+
+logger.debug('Loaded configuration');
+```
+
+An explicit `level` wins. Next come the named or numeric environment threshold, the debug
+flag and finally the fallback (default `info`). An empty string, `0` and `false` disable
+the debug flag. Children share the result.
 
 ## Select output
 
-The CLI defaults to `reporter: 'auto'`. CI and test environments get lowercase labels such as
-`[success] Built extension`. Other environments get fancy output. Plain `log()` keeps its
-unprefixed text. Disabling color alone keeps the chosen format.
+| `reporter`         | Behavior                                                              |
+| ------------------ | --------------------------------------------------------------------- |
+| `'auto'` (default) | Selects basic output in CI and tests, fancy output elsewhere.         |
+| `'basic'`          | Prints method names in brackets, such as `[success] Built assets`.    |
+| `'fancy'`          | Uses icons, diagnostic badges and [terminal formatting](terminal.md). |
+| `'json'`           | Writes one [JSON record](json.md) per line through `target.log`.      |
 
-Set `reporter` to `'basic'`, `'fancy'` or `'json'` to override detection. JSON emits a complete
-record per line. A supplied `reporters` array replaces this selection, including an empty array.
+In both text formats, `log()` omits the level prefix. Disabling color keeps the chosen format.
+Pass a `target` with `log` and `error` methods to redirect text output, or set the
+[stream for a specific method](routing.md#route-cli-messages).
+
+A `reporters` array replaces the built-in output. An empty array disables all delivery.
+See [reporters](reporters.md) to send records to multiple destinations.
 
 ## Structured messages
 
-Pass a single plain object with a string `message` to a CLI method. Its optional `args`
-supply format values and `additional` supplies lines after the message. JSON and custom
-reporters receive the full object as `record.message`, including other fields such as a code.
-Errors, variadic calls and ordinary objects still pass through as arguments.
+Pass one plain object with a string `message` to a CLI method. Use `args` for format
+values and `additional` for one or more lines after the message.
 
 ```ts
+import { createLogger } from '@suveshmoza/zlog/cli';
+
+const logger = createLogger({ reporter: 'basic' });
+
 logger.warn({
-    message: 'Missing entrypoint',
-    additional: ['Expected background.ts', 'Check your entrypoints directory'],
-    code: 'WXT_MISSING',
+    message: 'Missing %s',
+    args: ['source map'],
+    additional: ['Expected app.js.map', 'Check the output directory'],
+    code: 'SOURCE_MAP_MISSING',
 });
 ```
+
+```text
+[warn] Missing source map
+Expected app.js.map
+Check the output directory
+```
+
+JSON and custom reporters receive the full object as `record.message`, including `code`.
+Errors, calls with multiple arguments and objects without a string `message` pass through
+as ordinary arguments.
 
 ## Errors
 
@@ -79,11 +127,24 @@ shorten paths. JSON and custom reporters still receive the original errors.
 
 ## Log once
 
-`logger.warnOnce(...args)` and `logger.logOnce(...args)` remember each distinct argument
-sequence separately. Objects match by identity. Calls filtered by the level do not count.
-By default each logger has a separate cache. With `once: { scope: 'family' }` children and
-their parent share a cache. Use `logger.resetOnce()` to clear it, for example at the end of a
-build. Primitive keys stay in memory until reset or the logger is released.
+Use `warnOnce()` or `logOnce()` to print a warning or message once per distinct sequence of
+arguments. The two methods keep separate histories. Objects match by identity. Calls
+filtered by the level do not count.
+
+```ts
+import { createLogger } from '@suveshmoza/zlog/cli';
+
+const logger = createLogger({ once: { scope: 'family' } });
+
+logger.warnOnce('Using default config');
+logger.child({ scope: 'build' }).warnOnce('Using default config'); // Skipped
+logger.resetOnce();
+logger.warnOnce('Using default config'); // Printed again
+```
+
+Each logger has its own cache by default. With `once: { scope: 'family' }` children and
+their parent share a cache. Primitive keys stay in memory until you call `resetOnce()` or
+release the logger.
 
 ## Suppress repeated messages
 
@@ -107,7 +168,6 @@ A flush during a pause keeps subsequent messages paused. Repeated flushes do not
 
 ## Terminal formatting
 
-Fancy CLI output uses [terminal formatting](terminal.md). Timestamps are off by default.
-Set `terminal: { timestamps: true }` to show the local time when the output width is known.
-For a standard zlog logger, import `createTerminalReporter` from `@suveshmoza/zlog/cli`.
-The separate `/fancy` entry point keeps native console formatting.
+Timestamps are off by default. Set `terminal: { timestamps: true }` to show local time
+when the output width is known. See [terminal formatting](terminal.md) to adjust spacing,
+customize icons or use the terminal reporter with a standard logger.
