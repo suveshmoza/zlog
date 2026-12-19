@@ -2,7 +2,10 @@
 import assert from 'node:assert/strict';
 
 import { createLogger } from '@suveshmoza/zlog';
-import { createLogger as createCliLogger } from '@suveshmoza/zlog/cli';
+import {
+    createLogger as createCliLogger,
+    createTerminalReporter,
+} from '@suveshmoza/zlog/cli';
 import { createConsoleReporter } from '@suveshmoza/zlog/console';
 import { formatError } from '@suveshmoza/zlog/errors';
 import { createFancyReporter } from '@suveshmoza/zlog/fancy';
@@ -34,6 +37,22 @@ assert.deepEqual(calls, [
     ['plain'],
     ['‼ %s', 'stopped'],
 ]);
+
+const terminalLines = [];
+const terminalTarget = { log: (line) => terminalLines.push(line) };
+const terminal = { columns: 100, unicode: true };
+const reporter = createTerminalReporter(terminalTarget, {
+    color: false,
+    terminal,
+});
+createLogger({ reporters: [reporter] }).success('built `%s`', 'manifest.json');
+createCliLogger({
+    reporter: 'fancy',
+    target: terminalTarget,
+    color: false,
+    terminal,
+}).success('ready');
+assert.deepEqual(terminalLines, ['✔ built manifest.json', '✔ ready']);
 
 const warnings = [];
 const filtered = createLogger({
