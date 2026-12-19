@@ -72,6 +72,12 @@
                 "types": "./dist/cli.d.ts",
                 "default": "./dist/cli.js"
             }
+        },
+        "./errors": {
+            "import": {
+                "types": "./dist/errors.d.ts",
+                "default": "./dist/errors.js"
+            }
         }
     },
     "publishConfig": {

@@ -70,3 +70,9 @@ logger.warn({
     code: 'WXT_MISSING',
 });
 ```
+
+## Errors
+
+The CLI [formats errors and nested causes](errors.md) in text output. Use
+`errors: { stack: false }` to hide all stack frames or `errors: { cwd: '/project' }` to
+shorten paths. JSON and custom reporters still receive the original errors.

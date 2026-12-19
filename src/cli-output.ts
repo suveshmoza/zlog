@@ -1,6 +1,7 @@
 import type { CliRecord, ResolvedType } from './cli-types.js';
 import { isCi, resolveConsoleColor } from './console-color.js';
 import { palette } from './console-reporter.js';
+import { type ErrorFormatOptions, formatError } from './errors.js';
 import type { ConsoleReporterOptions, ConsoleTarget } from './index.js';
 import { createJsonReporter } from './json.js';
 import { withAdditional } from './message.js';
@@ -29,6 +30,7 @@ export function useBasicOutput(mode: CliOutput) {
 
 export interface OutputOptions {
     reporter?: CliOutput;
+    errors?: Pick<ErrorFormatOptions, 'stack' | 'cwd'>;
     target?: ConsoleTarget;
     color?: ConsoleReporterOptions['color'];
 }
@@ -45,6 +47,7 @@ export function createOutput(
             (target ?? globalThis.console).log?.(line),
         );
     }
+    const errors = { ...options.errors, basic };
     const depths = basic
         ? { stdout: 0, stderr: 0 }
         : resolveConsoleColor(options, target);
@@ -70,7 +73,12 @@ export function createOutput(
             typeof additional === 'string'
                 ? additional
                 : additional?.join('\n');
-        const args = lines ? withAdditional(record.args, lines) : record.args;
+        const valuesToPrint = lines
+            ? withAdditional(record.args, lines)
+            : record.args;
+        const args = valuesToPrint.map((value) =>
+            value instanceof Error ? formatError(value, errors) : value,
+        );
         const output = target ?? globalThis.console;
         const write =
             types.get(type)!.stream === 'stderr'
