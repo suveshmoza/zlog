@@ -22,17 +22,20 @@ The logger reads back its level as a number. Setting it on a child updates the w
 A type prints when its severity is at most the current level. Use `silent` to suppress all
 output or `verbose` to allow every finite severity.
 
-| Severity | Types                         |
-| -------- | ----------------------------- |
-| 0        | fatal, error                  |
-| 1        | warn                          |
-| 2        | log                           |
-| 3        | info (default), success, fail |
-| 4        | debug                         |
-| 5        | trace                         |
+| Severity | Types                                       |
+| -------- | ------------------------------------------- |
+| 0        | fatal, error                                |
+| 1        | warn                                        |
+| 2        | log                                         |
+| 3        | info (default), success, fail, start, ready |
+| 4        | debug                                       |
+| 5        | trace                                       |
 
 The CLI exports the numeric mapping as `levels`. A custom type accepts a built-in event name or
 a finite number. CLI reporters receive `type` (the method name), `severity` (the numeric value)
 and the standard log record. The standard `level` field uses the built-in method or the custom
 type's base event, falling back to `info` for numeric types. Pass an array of `reporters` to
 replace console output, or a console `target` with `log` and `error` methods to redirect it.
+
+Use `logger.start('Building')` and `logger.ready('Listening')` for lifecycle updates.
+They share the info threshold and have distinct icons and record types.

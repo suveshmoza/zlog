@@ -16,6 +16,7 @@ export {
 } from './cli-types.js';
 
 export type CliReporter = (record: CliRecord) => void;
+type Builtin = LogLevel | 'start' | 'ready';
 type Method = (...args: unknown[]) => void;
 
 export interface CliOptions<Name extends string = never> extends OutputOptions {
@@ -30,13 +31,13 @@ export interface CliOptions<Name extends string = never> extends OutputOptions {
 }
 
 export type CliLogger<Name extends string = never> = Record<
-    LogLevel | Name,
+    Builtin | Name,
     Method
 > & {
     get level(): number;
     set level(value: CliThreshold);
     child(options?: ChildOptions): CliLogger<Name>;
-    isEnabled(name: LogLevel | Name): boolean;
+    isEnabled(name: Builtin | Name): boolean;
 };
 
 export function createLogger<Name extends string = never>(
@@ -84,7 +85,7 @@ export function createLogger<Name extends string = never>(
             set level(value: CliThreshold) {
                 limit = threshold(value);
             },
-            isEnabled(name: LogLevel | Name) {
+            isEnabled(name: Builtin | Name) {
                 const type = types.get(name);
                 if (!type) {
                     throw new RangeError(`Unknown log type: ${name}`);

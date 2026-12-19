@@ -10,6 +10,8 @@ export const levels = Object.freeze({
     info: 3,
     success: 3,
     fail: 3,
+    start: 3,
+    ready: 3,
     debug: 4,
     trace: 5,
     verbose: Infinity,
@@ -77,7 +79,13 @@ const reserved = new Set([
     'verbose',
 ]);
 
-export function resolveTypes(types: Record<string, CliType> = {}) {
+const lifecycle = {
+    start: { level: 'info', icon: '◐' },
+    ready: { level: 'info', icon: '✔', color: 'green' },
+} satisfies Record<string, CliType>;
+
+export function resolveTypes(overrides: Record<string, CliType> = {}) {
+    const types: Record<string, CliType> = { ...lifecycle, ...overrides };
     const result = new Map<string, ResolvedType>();
     const entries = new Set([
         ...Object.keys(levelDefaults),
