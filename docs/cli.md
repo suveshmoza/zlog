@@ -84,3 +84,14 @@ sequence separately. Objects match by identity. Calls filtered by the level do n
 By default each logger has a separate cache. With `once: { scope: 'family' }` children and
 their parent share a cache. Use `logger.resetOnce()` to clear it, for example at the end of a
 build. Primitive keys stay in memory until reset or the logger is released.
+
+## Suppress repeated messages
+
+Set `throttle: { interval: 1000, limit: 6 }` to print the first six consecutive matches.
+The next different record or a second of quiet prints one summary. A single hidden record
+prints unchanged. For multiple hidden records, the count includes only suppressed calls.
+For example, 18 calls produce six lines and one summary ending in `(repeated 12 times)`.
+
+A run matches the type, scope, context and ordered arguments. Objects and structured
+messages match by identity. Filtered calls do not interrupt a run. Only a pending summary
+uses a timer.
