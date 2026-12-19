@@ -1,13 +1,13 @@
-import { createPrefixedConsoleReporter } from './console-reporter.js';
+import { createRoutedConsoleReporter } from './console-routing.js';
 import type {
-    ConsoleReporterOptions,
     ConsoleTarget,
     Reporter,
+    RoutedConsoleReporterOptions,
 } from './index.js';
 
 export function createConsoleReporter(
     target?: ConsoleTarget,
-    options?: ConsoleReporterOptions,
+    options?: RoutedConsoleReporterOptions,
 ): Reporter {
-    return createPrefixedConsoleReporter('label', target, options);
+    return createRoutedConsoleReporter('label', target, options);
 }

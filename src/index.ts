@@ -54,6 +54,10 @@ export interface ConsoleReporterOptions {
     environment?: ConsoleEnvironment;
 }
 
+export interface RoutedConsoleReporterOptions extends ConsoleReporterOptions {
+    streams?: Partial<Record<LogLevel, 'stdout' | 'stderr'>>;
+}
+
 export interface LoggerOptions {
     level?: LogThreshold;
     console?: ConsoleReporterOptions;

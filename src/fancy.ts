@@ -1,13 +1,13 @@
-import { createPrefixedConsoleReporter } from './console-reporter.js';
+import { createRoutedConsoleReporter } from './console-routing.js';
 import type {
-    ConsoleReporterOptions,
     ConsoleTarget,
     Reporter,
+    RoutedConsoleReporterOptions,
 } from './index.js';
 
 export function createFancyReporter(
     target?: ConsoleTarget,
-    options?: ConsoleReporterOptions,
+    options?: RoutedConsoleReporterOptions,
 ): Reporter {
-    return createPrefixedConsoleReporter('icon', target, options);
+    return createRoutedConsoleReporter('icon', target, options);
 }
