@@ -31,6 +31,17 @@ request.warn('Retrying request');
 
 `createLogger({ console: { prefix: 'label' } })` adds labels like `[INFO]` to console messages.
 
+Import typed string constants separately if you prefer them to literal names.
+
+```ts
+import { createLogger } from '@suveshmoza/zlog';
+import { LogLevels } from '@suveshmoza/zlog/levels';
+
+const logger = createLogger({ level: LogLevels.info });
+logger.isEnabled(LogLevels.success); // true
+logger.level = LogLevels.silent;
+```
+
 A reporter is a function that receives each emitted log record. For example,
 `createLogger({ reporters: [(record) => console.log(...record.args)] })` prints the original arguments.
 
