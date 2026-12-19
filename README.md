@@ -19,6 +19,8 @@ request.warn('Retrying request');
 ```
 
 See [CLI logging](docs/cli.md) for numeric levels, custom log types and per-type output.
+The [consola migration guide](docs/migrating-from-consola.md)
+shows how to preserve WXT’s levels, output streams and CI labels.
 
 ## Log levels
 

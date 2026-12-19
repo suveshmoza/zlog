@@ -2,6 +2,7 @@
 
 Import `createLogger` from `@suveshmoza/zlog/cli` for numeric thresholds and custom methods.
 Ordinary loggers keep their existing string thresholds.
+See [Migrate a CLI from consola](migrating-from-consola.md) for a working WXT configuration.
 
 ```ts
 import { createLogger } from '@suveshmoza/zlog/cli';
@@ -38,7 +39,7 @@ type's base event, falling back to `info` for numeric types. Pass an array of `r
 replace console output, or a console `target` with `log` and `error` methods to redirect it.
 
 Use `logger.start('Building')` and `logger.ready('Listening')` for lifecycle updates.
-They share the info threshold and have distinct icons and record types.
+Both use `record.level === 'info'` by default. Check `record.type` for `'start'` or `'ready'`.
 
 ## Read the level from the environment
 
