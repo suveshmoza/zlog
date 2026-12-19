@@ -22,11 +22,29 @@ and type-checks the project.
 Run `bun test test/console.test.ts` for a focused check. Before opening a pull request, run
 `bun run verify` for type checking, lint, formatting, tests, and the build.
 
-After building, run `node scripts/check-node.mjs` to check all four package entry points.
+After building, run `node scripts/check-node.mjs` to check the public package entry points.
 CI runs this check on Node.js 18.0.0, the minimum supported version.
 
 For performance changes, use the reproduction commands in the [benchmark guide](benchmark/results.md).
 The Node.js benchmarks require Node.js 22+ because they also run `tslog`.
+
+## Work on the documentation site
+
+The site in `docs/` uses VitePress 2 with its own package and lockfile. Use Node.js 22.12+
+and Bun 1.4.5. Run these commands from the repository root.
+
+```sh
+bun install --cwd docs --frozen-lockfile --ignore-scripts
+bun run --cwd docs dev
+```
+
+Edit Markdown in `docs/` and update the navigation in `docs/.vitepress/config.ts` when
+adding a page. The homepage demo imports the logger directly from `src/`.
+
+Run `bun run --cwd docs build` to check links and write the static site to
+`docs/.vitepress/dist/`. Preview that build with `bun run --cwd docs preview`.
+For hosting under a subpath, set the base when building, for example
+`DOCS_BASE=/zlog/ bun run --cwd docs build`.
 
 ## Commits and pull requests
 

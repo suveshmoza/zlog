@@ -3,3 +3,5 @@ dist/
 /.zlog-bench-*/
 /*.tgz
 .DS_Store
+/docs/.vitepress/cache/
+/docs/.vitepress/.temp/
