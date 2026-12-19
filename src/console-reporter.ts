@@ -104,6 +104,10 @@ export function createPrefixedConsoleReporter(
     defaultPrefix: ConsolePrefix,
     target?: ConsoleTarget,
     options: ConsoleReporterOptions = {},
+    route?: (
+        level: LogLevel,
+        method: keyof ConsoleTarget,
+    ) => keyof ConsoleTarget,
 ): Reporter {
     const prefix = options.prefix ?? defaultPrefix;
     if (prefix !== 'icon' && prefix !== 'label' && prefix !== 'both') {
@@ -112,7 +116,8 @@ export function createPrefixedConsoleReporter(
     const { stdout, stderr } = resolveConsoleColor(options, target);
     const prefixes = {} as Record<LogLevel, ConsoleFormat>;
     for (const level of Object.keys(levelDefaults) as LogLevel[]) {
-        const method = levelDefaults[level][0];
+        const nativeMethod = levelDefaults[level][0];
+        const method = route ? route(level, nativeMethod) : nativeMethod;
         const depth = method === 'warn' || method === 'error' ? stderr : stdout;
         const prefixValues = preparePrefix(level, prefix, options.theme, depth);
         const text = prefixValues[0];
