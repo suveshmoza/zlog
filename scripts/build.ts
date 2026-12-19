@@ -15,6 +15,7 @@ const build = Bun.spawnSync(
         'src/fancy.ts',
         'src/json.ts',
         'src/levels.ts',
+        'src/cli.ts',
         '--target=browser',
         '--outdir=dist',
         '--splitting',

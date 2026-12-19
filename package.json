@@ -66,6 +66,12 @@
                 "types": "./dist/levels.d.ts",
                 "default": "./dist/levels.js"
             }
+        },
+        "./cli": {
+            "import": {
+                "types": "./dist/cli.d.ts",
+                "default": "./dist/cli.js"
+            }
         }
     },
     "publishConfig": {

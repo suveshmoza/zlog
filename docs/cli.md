@@ -1,0 +1,38 @@
+# CLI logging
+
+Import `createLogger` from `@suveshmoza/zlog/cli` for numeric thresholds and custom methods.
+Ordinary loggers keep their existing string thresholds.
+
+```ts
+import { createLogger } from '@suveshmoza/zlog/cli';
+
+const logger = createLogger({
+    level: 2,
+    types: {
+        box: { level: 'info', label: 'BOX', color: 'cyan', stream: 'stdout' },
+    },
+});
+logger.log('WXT'); // plain text
+logger.box('hidden');
+logger.level = 'info';
+logger.child({ scope: 'build' }).box('ready');
+```
+
+The logger reads back its level as a number. Setting it on a child updates the whole family.
+A type prints when its severity is at most the current level. Use `silent` to suppress all
+output or `verbose` to allow every finite severity.
+
+| Severity | Types                         |
+| -------- | ----------------------------- |
+| 0        | fatal, error                  |
+| 1        | warn                          |
+| 2        | log                           |
+| 3        | info (default), success, fail |
+| 4        | debug                         |
+| 5        | trace                         |
+
+The CLI exports the numeric mapping as `levels`. A custom type accepts a built-in event name or
+a finite number. CLI reporters receive `type` (the method name), `severity` (the numeric value)
+and the standard log record. The standard `level` field uses the built-in method or the custom
+type's base event, falling back to `info` for numeric types. Pass an array of `reporters` to
+replace console output, or a console `target` with `log` and `error` methods to redirect it.
