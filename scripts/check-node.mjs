@@ -6,6 +6,7 @@ import { createConsoleReporter } from '@suveshmoza/zlog/console';
 import { createFancyReporter } from '@suveshmoza/zlog/fancy';
 import { createJsonReporter } from '@suveshmoza/zlog/json';
 import { LogLevels } from '@suveshmoza/zlog/levels';
+import { filterReporter } from '@suveshmoza/zlog/reporters';
 
 const calls = [];
 const target = { log: (...args) => calls.push(args) };
@@ -20,6 +21,19 @@ assert.deepEqual(calls, [
     ['[INFO] item %d', 1],
     ['ℹ item %d', 1],
 ]);
+
+const warnings = [];
+const filtered = createLogger({
+    reporters: [
+        filterReporter(
+            (record) => warnings.push(record.args),
+            ({ level }) => level === 'warn',
+        ),
+    ],
+});
+filtered.info('skip');
+filtered.warn('missing %s', 'manifest.json');
+assert.deepEqual(warnings, [['missing %s', 'manifest.json']]);
 
 const lines = [];
 const logger = createLogger({

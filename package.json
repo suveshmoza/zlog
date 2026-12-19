@@ -37,6 +37,12 @@
                 "default": "./dist/index.js"
             }
         },
+        "./reporters": {
+            "import": {
+                "types": "./dist/reporters.d.ts",
+                "default": "./dist/reporters.js"
+            }
+        },
         "./console": {
             "import": {
                 "types": "./dist/console.d.ts",

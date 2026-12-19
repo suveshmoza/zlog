@@ -44,5 +44,6 @@ logger.level = LogLevels.silent;
 
 A reporter is a function that receives each emitted log record. For example,
 `createLogger({ reporters: [(record) => console.log(...record.args)] })` prints the original arguments.
+[Filter a reporter](docs/reporters.md) to send only matching records to one destination.
 
 [Console routing](docs/routing.md) | [Runnable examples | Benchmarks](examples/) | [Contributing](contributing.md)
