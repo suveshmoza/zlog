@@ -18,6 +18,8 @@ const request = log.child({ scope: 'http', context: { requestId: 'r17' } });
 request.warn('Retrying request');
 ```
 
+See [CLI logging](docs/cli.md) for numeric levels, custom log types and per-type output.
+
 ## Log levels
 
 A threshold includes its own row and every row below it. Set `log.level = 'silent'` to disable logging.
