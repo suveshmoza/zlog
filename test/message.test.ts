@@ -56,6 +56,7 @@ test('keeps additional lines literal after formatting all values and unmatched t
         const lines: string[] = [];
         const logger = createLogger({
             reporter,
+            terminal: { unicode: true, columns: 0 },
             color: false,
             target: { log: (...args) => lines.push(format(...args)) },
         });

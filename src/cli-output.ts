@@ -1,10 +1,11 @@
 import type { CliRecord, ResolvedType } from './cli-types.js';
-import { isCi, resolveConsoleColor } from './console-color.js';
-import { palette } from './console-reporter.js';
+import { isCi } from './console-color.js';
 import { type ErrorFormatOptions, formatError } from './errors.js';
 import type { ConsoleReporterOptions, ConsoleTarget } from './index.js';
 import { createJsonReporter } from './json.js';
 import { withAdditional } from './message.js';
+import { createTerminalReporter } from './terminal-reporter.js';
+import type { TerminalOptions } from './terminal.js';
 
 export type CliOutput = 'auto' | 'basic' | 'fancy' | 'json';
 
@@ -30,6 +31,7 @@ export function useBasicOutput(mode: CliOutput) {
 
 export interface OutputOptions {
     reporter?: CliOutput;
+    terminal?: TerminalOptions;
     errors?: Pick<ErrorFormatOptions, 'stack' | 'cwd'>;
     target?: ConsoleTarget;
     color?: ConsoleReporterOptions['color'];
@@ -47,25 +49,10 @@ export function createOutput(
             (target ?? globalThis.console).log?.(line),
         );
     }
-    const errors = { ...options.errors, basic };
-    const depths = basic
-        ? { stdout: 0, stderr: 0 }
-        : resolveConsoleColor(options, target);
-    const prefixes = new Map<string, string>();
-    for (const { name, icon, label, stream, color } of types.values()) {
-        const prefix =
-            name === 'log' ? '' : basic ? '[' + name + ']' : icon || label;
-        if (color !== false && !Object.hasOwn(palette, color)) {
-            throw new TypeError(`Invalid color for ${name}`);
-        }
-        const depth = depths[stream];
-        prefixes.set(
-            name,
-            prefix && color && depth && depth !== 'css'
-                ? `\x1b[${palette[color][0]}m${prefix}\x1b[39m`
-                : prefix,
-        );
+    if (!basic) {
+        return createTerminalReporter(types, target, options);
     }
+    const errors = { ...options.errors, basic };
     return (record: CliRecord) => {
         const { type, scope, context } = record;
         const additional = record.message?.additional;
@@ -84,7 +71,10 @@ export function createOutput(
             types.get(type)!.stream === 'stderr'
                 ? (output.error ?? output.log)
                 : output.log;
-        const prefix = [prefixes.get(type), scope && `[${scope}]`]
+        const prefix = [
+            type === 'log' ? '' : '[' + type + ']',
+            scope && `[${scope}]`,
+        ]
             .filter(Boolean)
             .join(' ');
         if (!prefix && !context) {

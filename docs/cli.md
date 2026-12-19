@@ -104,3 +104,10 @@ stay in memory until delivery. Keep pauses short. Resuming drains the queue in o
 
 Call `logger.flush()` before exiting to deliver pending summaries and queued output immediately.
 A flush during a pause keeps subsequent messages paused. Repeated flushes do not replay messages.
+
+## Terminal formatting
+
+The CLI uses [rich terminal formatting](terminal.md) for fancy output. Pass
+`terminal: { timestamps: false }` to disable timestamps, or set `terminal.columns` for a
+known width. Individual `/fancy` users can opt in with `terminal: {}`. Leaving it out keeps
+the original native console formatting on that entry point.

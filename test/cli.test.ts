@@ -77,6 +77,7 @@ test('routes custom status and diagnostics to the configured streams', () => {
     const lines: string[] = [];
     const logger = createLogger({
         reporter: 'fancy',
+        terminal: { unicode: true, columns: 0 },
         color: false,
         types: {
             notice: { level: 'info', label: 'NOTE', stream: 'stderr' },
@@ -123,12 +124,13 @@ test('uses explicit labels and keeps context out of caller format slots', () => 
     const lines: string[] = [];
     const logger = createLogger({
         reporter: 'fancy',
+        terminal: { unicode: true, columns: 0 },
         color: false,
         target: { log: (...args) => lines.push(format(...args)) },
         types: { fatal: { level: 'error', label: 'FATAL' } },
     });
     logger.child({ context: { id: 1 } }).fatal('missing %s');
-    assert.deepEqual(lines, ['FATAL { id: 1 } missing %s']);
+    assert.deepEqual(lines, ['\n FATAL  { id: 1 } missing %s\n']);
 });
 
 test('keeps start and ready distinct while filtering them with info', () => {
@@ -136,6 +138,7 @@ test('keeps start and ready distinct while filtering them with info', () => {
     const logger = createLogger({
         level: 'log',
         reporter: 'fancy',
+        terminal: { unicode: true, columns: 0 },
         color: false,
         target: { log: (...args) => lines.push(format(...args)) },
     });
