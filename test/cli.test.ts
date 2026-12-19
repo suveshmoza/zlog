@@ -77,6 +77,7 @@ test('routes custom status and diagnostics to the configured streams', () => {
     const lines: string[] = [];
     const logger = createLogger({
         reporter: 'fancy',
+        terminal: { unicode: true },
         color: false,
         types: {
             notice: { level: 'info', label: 'NOTE', stream: 'stderr' },
@@ -95,6 +96,20 @@ test('routes custom status and diagnostics to the configured streams', () => {
         'err NOTE item 1',
         'out ✖ command failed',
     ]);
+});
+
+test('validates CLI colors for both text reporters', () => {
+    for (const reporter of ['basic', 'fancy'] as const) {
+        assert.throws(
+            () =>
+                createLogger({
+                    reporter,
+                    // @ts-expect-error Unknown colors are rejected at runtime.
+                    types: { notice: { level: 'info', color: 'missing' } },
+                }),
+            /Invalid color for notice/,
+        );
+    }
 });
 
 test('rejects collisions and invalid thresholds before changing shared state', () => {
@@ -123,12 +138,13 @@ test('uses explicit labels and keeps context out of caller format slots', () => 
     const lines: string[] = [];
     const logger = createLogger({
         reporter: 'fancy',
+        terminal: { unicode: true },
         color: false,
         target: { log: (...args) => lines.push(format(...args)) },
         types: { fatal: { level: 'error', label: 'FATAL' } },
     });
     logger.child({ context: { id: 1 } }).fatal('missing %s');
-    assert.deepEqual(lines, ['FATAL { id: 1 } missing %s']);
+    assert.deepEqual(lines, ['\n FATAL  { id: 1 } missing %s\n']);
 });
 
 test('keeps start and ready distinct while filtering them with info', () => {
@@ -136,6 +152,7 @@ test('keeps start and ready distinct while filtering them with info', () => {
     const logger = createLogger({
         level: 'log',
         reporter: 'fancy',
+        terminal: { unicode: true },
         color: false,
         target: { log: (...args) => lines.push(format(...args)) },
     });

@@ -104,3 +104,10 @@ stay in memory until delivery. Keep pauses short. Resuming drains the queue in o
 
 Call `logger.flush()` before exiting to deliver pending summaries and queued output immediately.
 A flush during a pause keeps subsequent messages paused. Repeated flushes do not replay messages.
+
+## Terminal formatting
+
+Fancy CLI output uses [terminal formatting](terminal.md). Timestamps are off by default.
+Set `terminal: { timestamps: true }` to show the local time when the output width is known.
+For a standard zlog logger, import `createTerminalReporter` from `@suveshmoza/zlog/cli`.
+The separate `/fancy` entry point keeps native console formatting.

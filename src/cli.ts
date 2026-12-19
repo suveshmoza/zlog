@@ -20,6 +20,11 @@ export {
 } from './cli-types.js';
 
 export type { CliMessage } from './message.js';
+export {
+    createTerminalReporter,
+    type TerminalReporterOptions,
+} from './terminal-reporter.js';
+export type { TerminalOptions } from './terminal.js';
 export type { CliOutput } from './cli-output.js';
 
 export type CliReporter = (record: CliRecord) => void;
