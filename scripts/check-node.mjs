@@ -5,6 +5,7 @@ import { createLogger } from '@suveshmoza/zlog';
 import { createConsoleReporter } from '@suveshmoza/zlog/console';
 import { createFancyReporter } from '@suveshmoza/zlog/fancy';
 import { createJsonReporter } from '@suveshmoza/zlog/json';
+import { LogLevels } from '@suveshmoza/zlog/levels';
 
 const calls = [];
 const target = { log: (...args) => calls.push(args) };
@@ -30,3 +31,5 @@ assert.deepEqual(
     lines.map((record) => record.args),
     [['ready', { count: 1 }], [{ id: '2' }]],
 );
+
+assert.equal(createLogger({ level: LogLevels.warn }).level, 'warn');

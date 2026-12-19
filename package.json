@@ -54,6 +54,12 @@
                 "types": "./dist/json.d.ts",
                 "default": "./dist/json.js"
             }
+        },
+        "./levels": {
+            "import": {
+                "types": "./dist/levels.d.ts",
+                "default": "./dist/levels.js"
+            }
         }
     },
     "publishConfig": {
